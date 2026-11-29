@@ -2552,12 +2552,44 @@
       "sources": [
         "https://maps.app.goo.gl/zvpBaagJp6RiDijq7"
       ],
-      "visited": null,
+      "visited": "2026-11-28",
       "added": "2026-11-29",
       "starred": false,
       "google_place_id": "ChIJwSo_1b6f4jARDhTa8nRzUmU",
       "google_type": "food_court",
       "google_maps_url": "https://maps.google.com/?cid=7301024892048774158"
+    },
+    {
+      "id": "wasteland-bkk",
+      "name": "wasteland",
+      "category": "bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "3/19 Pridi Banomyong 1 (Edison Alley), Phra Khanong Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7142793,
+      "lng": 100.5942131,
+      "gmaps_query": "wasteland Pridi Banomyong 1 Bangkok",
+      "coords_precision": "exact",
+      "notes": "Epic. Thor took us there on November 28th, and it's owned or co-owned by a friend of ours. Cocktail bar in Phra Khanong, a minute's walk from W Market. Google rating 4.9 from 76 reviews.",
+      "tags": [
+        "bar",
+        "cocktail",
+        "phra-khanong",
+        "sukhumvit",
+        "been-here",
+        "friends-place"
+      ],
+      "hours": "Wed-Sun 18:00-00:00, closed Mon-Tue, per Google.",
+      "sources": [
+        "https://www.wastelandbkk.com/",
+        "https://maps.app.goo.gl/PKyErLhLCTTsxFsw9"
+      ],
+      "visited": "2026-11-28",
+      "added": "2026-11-29",
+      "starred": false,
+      "google_place_id": "ChIJCSlJJRSf4jARBFGVsVbdqfw",
+      "google_type": "cocktail_bar",
+      "google_maps_url": "https://maps.google.com/?cid=18206326333038219524"
     }
   ]
 }
