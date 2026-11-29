@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Personal places database. One entry per place. Rendered by places/build.py into places/index.html (map + location-aware cards) and exported to KML/CSV for Google My Maps.",
-    "last_updated": "2026-11-12",
+    "last_updated": "2026-11-29",
     "schema": {
       "id": "kebab-case unique id",
       "name": "display name",
@@ -2528,6 +2528,36 @@
       "google_place_id": "ChIJg3uyreOe4jARzVDUSqihjvY",
       "google_type": "lodging",
       "google_maps_url": "https://maps.google.com/?cid=17766315324205191373"
+    },
+    {
+      "id": "w-market",
+      "name": "W Market",
+      "category": "street-food",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "1599 Sukhumvit Rd, Phra Khanong Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7148329,
+      "lng": 100.594156,
+      "gmaps_query": "W Market Sukhumvit Phra Khanong Bangkok",
+      "coords_precision": "exact",
+      "notes": "Great open-air food court. The place Tiwa took me once we met the two Japanese tourists, and then took Todd and Thor there as well. Google rating 4.3 from about 4,500 reviews.",
+      "tags": [
+        "food-court",
+        "open-air",
+        "phra-khanong",
+        "sukhumvit",
+        "been-here"
+      ],
+      "hours": "Daily 11:00-00:00 per Google.",
+      "sources": [
+        "https://maps.app.goo.gl/zvpBaagJp6RiDijq7"
+      ],
+      "visited": null,
+      "added": "2026-11-29",
+      "starred": false,
+      "google_place_id": "ChIJwSo_1b6f4jARDhTa8nRzUmU",
+      "google_type": "food_court",
+      "google_maps_url": "https://maps.google.com/?cid=7301024892048774158"
     }
   ]
 }

@@ -4,6 +4,7 @@
 <Style id="cat-bar"><IconStyle><color>ff0c59e8</color></IconStyle></Style>
 <Style id="cat-rooftop-bar"><IconStyle><color>ff5c25c2</color></IconStyle></Style>
 <Style id="cat-restaurant"><IconStyle><color>ff6c33d6</color></IconStyle></Style>
+<Style id="cat-street-food"><IconStyle><color>ff008cf0</color></IconStyle></Style>
 <Style id="cat-cafe"><IconStyle><color>ff3a5b8d</color></IconStyle></Style>
 <Style id="cat-market"><IconStyle><color>ff449e2f</color></IconStyle></Style>
 <Style id="cat-mall"><IconStyle><color>ffd67e1c</color></IconStyle></Style>
@@ -134,6 +135,12 @@ https://www.google.com/maps/place/RUTUBO%E7%87%BB%E8%A3%BD%E5%B7%A5%E5%A0%B4/dat
 <Placemark><name>Fat Daddy's Smokehouse</name><styleUrl>#cat-restaurant</styleUrl><description>Restaurant
 1913 S Kihei Rd, Kihei, HI 96753, USA
 https://www.google.com/maps/place/Fat+Daddy's+Smokehouse/data=!4m2!3m1!1s0x7954d0735bcf9ac7:0x3e576d3c1d5443ed</description><Point><coordinates>-156.451948,20.731945,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>Street food</name>
+<Placemark><name>W Market</name><styleUrl>#cat-street-food</styleUrl><description>Street food
+1599 Sukhumvit Rd, Phra Khanong Nuea, Watthana, Bangkok 10110
+Great open-air food court. The place Tiwa took me once we met the two Japanese tourists, and then took Todd and Thor there as well. Google rating 4.3 from about 4,500 reviews.
+https://maps.google.com/?cid=7301024892048774158</description><Point><coordinates>100.594156,13.7148329,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Café</name>
 <Placemark><name>GHEE GELATO BAR Silom Soi 7 (3rd floor)</name><styleUrl>#cat-cafe</styleUrl><description>Café
