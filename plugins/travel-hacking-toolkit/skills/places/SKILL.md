@@ -114,6 +114,23 @@ For an event held at a venue that is already a place (open mic at a bar), add
 `"date": "YYYY-MM-DD"` instead of `days` for a one-off. The **Events** tab (deep link `#events`) lists the next
 7 days plus later one-offs; tapping an event opens its place.
 
+## Publishing (making changes show up in the live app)
+
+The live app is https://walkabout-eight.vercel.app. Vercel project `walkabout`, team `pew8`
+(`team_1A0NwvmuYMX6LjDBY2lZZAx4`), root directory `places`, no build step.
+**A git push does NOT deploy.** The project is not connected to GitHub, so every change needs a manual deploy:
+
+1. Rebuild (`python3 places/build.py`), commit, and push to `claude/places-map`. Work done on another
+   branch must be merged into `claude/places-map` first.
+2. Deploy that commit with the Vercel MCP tool `create_deployment`:
+   `{"name":"walkabout","project":"walkabout","target":"production","gitSource":{"type":"github","org":"PatrickEwers","repo":"travel-hacking-toolkit","ref":"claude/places-map","sha":"<full sha>"}}`
+   with `teamId` as above.
+3. Check `get_deployment` until `readyState` is `READY` and the alias list includes `walkabout-eight.vercel.app`.
+4. Tell the user to close and reopen the app if the old version still shows.
+
+Any session working on Walkabout may deploy this way once the user asks for a change to be live.
+The old `my-places` project is retired; do not deploy to it.
+
 ## The app (`places/index.html`)
 
 - Map pins colored by category, starred places get a gold ring. Category chips along the top

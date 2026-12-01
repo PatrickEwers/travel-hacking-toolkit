@@ -50,7 +50,7 @@ goal it genuinely serves. **Score = number of goals served (1 to 6).** Don't pad
    `--prune` to drop one-offs that ended before the trip. The script validates and regenerates
    `places/events-data.js`.
 8. **Report** a table of what's new, sorted by score, and the three best picks for the coming week.
-   Commit data only (`data/events.json`, `places/events-data.js`). Do not deploy.
+   Commit data only (`data/events.json`, `places/events-data.js`). To publish, follow "Publishing" in `skills/places/SKILL.md` (a push alone does not deploy).
 
 ## Files
 
