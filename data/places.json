@@ -458,7 +458,39 @@
       "google_type": "bar",
       "address": "28 Soi Sukhumvit 69, แขวงคลองตัน Watthana, Krung Thep Maha Nakhon 10110, Thailand",
       "source": "google-import",
-      "status": "identified"
+      "status": "identified",
+      "people": [
+        {
+          "name": "Boat",
+          "role": "boss lady",
+          "note": "Pari's sister"
+        },
+        {
+          "name": "Pen",
+          "note": "about 40, speaks Cambodian"
+        },
+        {
+          "name": "Baeng",
+          "note": "Pen's sister, liked Todd"
+        },
+        {
+          "name": "Eye",
+          "note": "gave me only water!"
+        },
+        {
+          "name": "Jane"
+        },
+        {
+          "name": "Jesse",
+          "note": "has left the bar",
+          "gone": true
+        },
+        {
+          "name": "Koi",
+          "note": "spoke the least English; has retired",
+          "gone": true
+        }
+      ]
     },
     {
       "id": "st-louis-triangle-pillows-soi-sathorn-11",
