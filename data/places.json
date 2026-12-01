@@ -4112,7 +4112,21 @@
       "source": "manual",
       "status": "visited",
       "starred": false,
-      "added": "2026-11-23"
+      "added": "2026-11-23",
+      "people": [
+        {
+          "name": "BB"
+        },
+        {
+          "name": "Mojie"
+        },
+        {
+          "name": "Nana"
+        },
+        {
+          "name": "Katun"
+        }
+      ]
     },
     {
       "id": "funkytown-bangkok",
@@ -4842,7 +4856,28 @@
       "google_type": "night_club",
       "google_maps_url": "https://maps.google.com/?cid=8014656051790792170",
       "status": "identified",
-      "source": "manual"
+      "source": "manual",
+      "people": [
+        {
+          "name": "Tan",
+          "note": "two daughters (18 and 15); has worked here a year; was away 3 months, back for a week as of early Dec 2026"
+        },
+        {
+          "name": "Ao"
+        },
+        {
+          "name": "Lattee",
+          "note": "Tan's sister"
+        },
+        {
+          "name": "Bin",
+          "note": "helped me find Lattee"
+        },
+        {
+          "name": "Pat",
+          "note": "I call her Lisa!"
+        }
+      ]
     },
     {
       "id": "craft-sukhumvit-23",
@@ -5106,7 +5141,8 @@
       "people": [
         {
           "name": "Aoy",
-          "role": "works here"
+          "role": "works here",
+          "note": "pronounced 'Oi'; the one that waved; 10 years there"
         },
         {
           "name": "Nang",
@@ -5116,7 +5152,7 @@
         {
           "name": "Lin",
           "role": "used to work here",
-          "note": "went back to Cambodia",
+          "note": "the one that forgot my iced tea! Went back to Cambodia",
           "gone": true
         }
       ]
