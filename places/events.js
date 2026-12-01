@@ -59,6 +59,7 @@ function occursOn(ev, day) {
 const shown = ev => (!ui.types.length || ui.types.includes(ev.type)) &&
   (ui.kind === 'all' || (ui.kind === 'recurring') === !!ev.recurring);
 const multiDay = ev => !ev.recurring && ev.end_date && ev.end_date !== ev.date;
+const longRun = ev => multiDay(ev) && D(ev.end_date) - D(ev.date) > 4 * 864e5;
 const allDay = ev => !ev.time || (multiDay(ev) && D(ev.end_date) - D(ev.date) > 4 * 864e5); // long runs (exhibitions) sit with the all-day items
 const byTime = (a, b) => (allDay(a) ? '' : a.time).localeCompare(allDay(b) ? '' : b.time) || score(b) - score(a) || a.title.localeCompare(b.title);
 const eventsOn = day => DATA.events.filter(ev => shown(ev) && occursOn(ev, day)).sort(byTime);
@@ -166,20 +167,36 @@ function monthView() {
     <div class="ev-dayhead"><b>${fmt(cur, { weekday:'long' })}</b> ${fmtShort(cur)}<span>${evs.length || ''}</span></div>
     ${evs.map(e => row(e, cur)).join('') || empty(cur)}`;
 }
+// One table row for the list view: Time | Event | Where | Cost | Link.
+function trow(ev, day, withDate) {
+  const t = type(ev.type), where = [ev.venue, ev.area].filter(Boolean).join(', ');
+  const time = allDay(ev) ? (ev.time || (multiDay(ev) ? 'All day' : 'TBC')) : ev.time + (ev.end_time ? `<span>${ev.end_time}</span>` : '');
+  const kind = ev.recurring ? `↻ ${esc(whenLabel(ev))}` : multiDay(ev) ? esc(whenLabel(ev)) : withDate ? esc(fmt(ev.date, { weekday:'short', month:'short', day:'numeric' })) : 'One-off';
+  return `<tr class="ev-item" style="--c:${t.color}" data-ev="${esc(ev.id)}" data-day="${day || ''}">
+    <td class="c-time">${time}</td>
+    <td class="c-ev"><b>${esc(ev.title)}</b><span class="c-sub">${t.icon} ${kind} · ${score(ev)}/${TOTAL_GOALS}${ev.confidence !== 'confirmed' ? ' · check date' : ''}</span><span class="c-wherem">${esc(where)}</span></td>
+    <td class="c-where">${esc(where)}</td>
+    <td class="c-cost"><span>${esc(ev.price || '')}</span></td>
+    <td class="c-link">${safeUrl(ev.url) ? `<a href="${esc(safeUrl(ev.url))}" target="_blank" rel="noopener" aria-label="Open the event page">Link ↗</a>` : ''}</td></tr>`;
+}
+const table = rows => `<table class="ev-table"><thead><tr><th>Time</th><th>Event</th><th class="c-where">Where</th><th>Cost</th><th>Link</th></tr></thead><tbody>${rows}</tbody></table>`;
 function listView() {
   const from = startDay(), tr = trip(), pool = DATA.events.filter(shown);
   let body = '';
   if (ui.sort === 'score') {
     const rows = pool.map(e => ({ e, next: nextOccurrences(e, from, 1)[0] })).filter(x => x.next)
       .sort((a, b) => score(b.e) - score(a.e) || a.next.localeCompare(b.next) || byTime(a.e, b.e));
-    body = rows.map(x => row(x.e, x.next, true)).join('');
+    body = rows.length ? table(rows.map(x => trow(x.e, x.next, true)).join('')) : '';
   } else {
     const last = pool.reduce((m, e) => e.recurring ? m : (e.end_date || e.date) > m ? (e.end_date || e.date) : m, tr.end);
     for (let d = from; d <= last; d = addDays(d, 1)) {
       // Multi-day events are listed once, on their first visible day.
-      const evs = pool.filter(e => occursOn(e, d) && (e.recurring || d === e.date || (d === from && e.date < from))).sort(byTime);
-      if (evs.length) body += `<div class="ev-dayhead sticky"><b>${fmt(d, { weekday:'long' })}</b> ${fmtShort(d)}<span>${evs.length}</span></div>` + evs.map(e => row(e, d)).join('');
+      const evs = pool.filter(e => !longRun(e) && occursOn(e, d) && (e.recurring || d === e.date || (d === from && e.date < from))).sort(byTime);
+      if (evs.length) body += `<div class="ev-dayhead sticky"><b>${fmt(d, { weekday:'long' })}</b> ${fmtShort(d)}<span>${evs.length}</span></div>` + table(evs.map(e => trow(e, d)).join(''));
     }
+    // Long runs (exhibitions) would repeat at the top of every day, so they get one group at the end.
+    const runs = pool.filter(e => longRun(e) && (e.end_date || e.date) >= from).sort((a, b) => a.end_date.localeCompare(b.end_date));
+    if (runs.length) body += `<div class="ev-dayhead sticky"><b>Ongoing</b> exhibitions and long runs<span>${runs.length}</span></div>` + table(runs.map(e => trow(e, from)).join(''));
   }
   return `<div class="ev-tools"><select id="ev-sort" aria-label="Sort"><option value="date">By date</option><option value="score">Best match first</option></select></div>
     ${body || '<div class="ev-empty">No events match. Clear the filters, or run the events routine to find more.</div>'}`;
@@ -265,7 +282,7 @@ function mount() {
       ui.types = !t ? [] : ui.types.includes(t) ? ui.types.filter(x => x !== t) : ui.types.concat(t);
       saveUi(); render(true);
     }
-    else if (item) showEvent(item.dataset.ev, item.dataset.day);
+    else if (item) { if (!q('a')) showEvent(item.dataset.ev, item.dataset.day); }
     else if (q('[data-today]')) { cur = startDay(); closeSheet(); render(); }
     else if (dayBtn) {
       cur = dayBtn.dataset.day; closeSheet(); render(true);

@@ -53,7 +53,7 @@ goal it genuinely serves. **Score = number of goals served (1 to 6).** Don't pad
 - `data/events.json` source of truth (trip, types, events)
 - `places/build_events.py` validate, merge, build
 - `places/events-data.js` generated; loaded by the app
-- `places/events.js`, `places/events.css` the Events tab (day / week / month calendar, list, one-off vs recurring and type filters, detail sheet)
+- `places/events.js`, `places/events.css` the Events tab (day / week / month calendar, list as a table per date with links, one-off vs recurring and type filters, detail sheet)
 - `places/app.html` only carries the nav button and the `events.js` script tag
 
 Deep link: `index.html#events`.
