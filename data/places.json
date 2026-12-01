@@ -5156,6 +5156,36 @@
           "gone": true
         }
       ]
+    },
+    {
+      "id": "sarnies-x-pimp-my-salad-emporium-tower",
+      "name": "Sarnies x Pimp My Salad Emporium Tower",
+      "category": "cafe",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Emporium Tower, 622 Sukhumvit Rd, Khlong Tan, Khlong Toei, Bangkok 10110",
+      "lat": 13.730311,
+      "lng": 100.568401,
+      "coords_precision": "exact",
+      "notes": "A great social place to work at.",
+      "tags": [
+        "work-friendly",
+        "social",
+        "cafe",
+        "phrom-phong",
+        "sukhumvit"
+      ],
+      "hours": "Daily 07:00-20:30 per Google.",
+      "sources": [
+        "https://maps.app.goo.gl/Nfdby3ZPQjMVyM1o6"
+      ],
+      "source": "manual",
+      "status": "visited",
+      "added": "2026-12-01",
+      "starred": false,
+      "google_place_id": "ChIJ2a4B2nSf4jARUcLdyaQEht8",
+      "google_type": "cafe",
+      "google_maps_url": "https://maps.google.com/?cid=16106566223145058897"
     }
   ]
 }
