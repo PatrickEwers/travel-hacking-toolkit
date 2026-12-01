@@ -1,7 +1,6 @@
 /* Walkabout Events tab. Loaded by events.js; uses the color variables defined in app.html. */
-.nav { grid-template-columns:repeat(5, 1fr); }
 body.ev-on .top { display:none; }
-#events { position:absolute; inset:0; bottom:calc(var(--nav-h) + var(--safe-b)); z-index:1001; background:var(--bg); display:none; flex-direction:column; }
+#events { position:absolute; inset:0; bottom:calc(var(--nav-h) + var(--safe-b)); z-index:1004; background:var(--bg); display:none; flex-direction:column; overflow:hidden; padding:0; }
 #events.show { display:flex; }
 .ev-head { display:flex; align-items:flex-end; justify-content:space-between; gap:10px; padding:calc(var(--safe-t) + 8px) 16px 8px; }
 .ev-title { display:flex; align-items:baseline; gap:10px; }
@@ -81,7 +80,7 @@ body.ev-on .top { display:none; }
 .ev-pips i { width:5px; height:5px; border-radius:50%; background:var(--line); }
 
 /* detail sheet */
-#ev-sheet { z-index:1004; }
+#ev-sheet { z-index:1006; }
 .ev-goals { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
 .ev-goal { display:flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; font-size:13px; border:1px solid var(--line); color:var(--muted); }
 .ev-goal.yes { color:#fff; border-color:transparent; }

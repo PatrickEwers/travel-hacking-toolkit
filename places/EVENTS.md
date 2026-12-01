@@ -24,6 +24,10 @@ goal it genuinely serves. **Score = number of goals served (1 to 6).** Don't pad
 1. **Read** `data/events.json`: trip dates, existing events, `verified` dates.
 2. **Search** each type for the window from today (or trip start) to trip end. Run the six searches in
    parallel. Sources that work for Bangkok:
+   - Meetup's own search first, it surfaces groups a web search misses: `https://www.meetup.com/find/?keywords=<words>&location=th--Bangkok&source=EVENTS`
+     (try: entrepreneur, startup, AI, nomads, social, language exchange, run, pickleball). Events sit in the page's `__NEXT_DATA__` JSON.
+     Groups worth reading in full: bangkokevents, bangkok-entrepreneurs-angel-investors-and-wantrepreneurs, bangkok-owners-club,
+     bangkok-digital-nomads, bangkok-digital-nomads-meetup, bangkok-artificial-intelligence-meetup-group
    - meetups: meetup.com, luma.com/bangkok, eventbrite.com, createwith.com/cities/bangkok, allai.events
    - tickets and nightlife: ra.co, ticketmelon.com, eventpop.me, megatix.in.th, technoairlines.com, siam2nite.com
    - editorial: Time Out Bangkok, BK Magazine, Bangkok Post, nationthailand.com
@@ -54,6 +58,7 @@ goal it genuinely serves. **Score = number of goals served (1 to 6).** Don't pad
 - `places/build_events.py` validate, merge, build
 - `places/events-data.js` generated; loaded by the app
 - `places/events.js`, `places/events.css` the Events tab (day / week / month calendar, list as a table per date with links, one-off vs recurring and type filters, detail sheet)
-- `places/app.html` only carries the nav button and the `events.js` script tag
+- `places/app.html` owns the Events nav button and the `#events` container; it only loads `events.js`, which
+  replaces the app's built-in `renderEvents()` and also shows events saved on places (`recurring` / `events` in `data/places.json`)
 
 Deep link: `index.html#events`.

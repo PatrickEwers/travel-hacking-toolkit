@@ -34,9 +34,45 @@ if (!MODES.some(m => m[0] === ui.mode)) ui.mode = 'month';
 const saveUi = () => { try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (e) {} };
 let cur = null, pane = null, sheet = null; // cur = the selected day; week and month views show the period around it
 
+// Events saved on places in data/places.json (p.recurring, p.events) join the calendar too.
+const GUESS = [['thai', /\bthai\b|language exchange/i], ['builders', /co-?working|founder|startup|\btech\b|\bai\b/i], ['travelers', /nomad|expat|exchange|social|meetup/i],
+  ['sports', /\brun\b|pickleball|football|yoga|climb|swim|muay|padel/i], ['mind', /read |class|workshop|talk|jazz|open mic|lecture/i], ['party', /salsa|bachata|latin|party|\bdj\b|jazz|open mic|club night/i]];
+function clock(text) {
+  const m = [...String(text || '').matchAll(/(\d{1,2})(?::(\d\d))?\s*(am|pm)?|(midnight)|(noon)/gi)].slice(0, 2);
+  if (!m.length) return [];
+  const mer = (m.find(x => x[3]) || [])[3];
+  return m.map(x => {
+    if (x[4]) return '00:00'; if (x[5]) return '12:00';
+    let h = +x[1] % 12; if ((x[3] || mer || '').toLowerCase() === 'pm') h += 12;
+    return String(h).padStart(2, '0') + ':' + (x[2] || '00');
+  });
+}
+const words = s => new Set(String(s || '').toLowerCase().match(/[a-z]{4,}/g) || []);
+function placeEvents() {
+  if (typeof allPlaces !== 'function' || typeof eventsOf !== 'function') return [];
+  const out = [];
+  allPlaces().forEach(p => eventsOf(p).forEach((e, i) => {
+    if (!e.date && !(e.days || []).length) return;
+    const text = [e.title, e.text, e.note, p.name].join(' ');
+    let goals = GUESS.filter(g => g[1].test(text)).map(g => g[0]);
+    if (!goals.length) goals = [/bar|club/.test(p.category) ? 'party' : p.category === 'activity' ? 'sports' : 'mind'];
+    const [t1, t2] = clock(e.time || (e.own ? String(e.text).split('·').slice(1).join(' ') : ''));
+    const ev = { id: `place:${p.id}:${i}`, title: e.title, type: goals[0], goals, time: t1, end_time: t2, venue: e.own ? null : p.name, area: p.city && p.city !== 'Bangkok' ? p.city : null,
+      address: p.address, place_id: p.id, price: null, notes: [e.text, e.note].filter(Boolean).join(' · '), confidence: 'likely', fromPlace: true,
+      url: (typeof gmaps === 'function' && gmaps(p)) || p.google_maps_url || '', verified: p.added };
+    if (e.date) ev.date = e.date; else ev.recurring = { freq: 'weekly', weekdays: e.days };
+    // Skip it when the researched list already has the same thing (same weekday, same venue or a near-identical title).
+    const w = words(e.title), dup = DATA.events.some(d => (d.place_id === p.id || words(d.venue).has((p.name.toLowerCase().match(/[a-z]{4,}/) || [''])[0]) || [...words(d.title)].filter(x => w.has(x)).length >= 2)
+      && (ev.date ? d.date === ev.date : d.recurring && (d.recurring.freq === 'daily' || (d.recurring.weekdays || []).some(x => e.days.includes(x)))));
+    if (!dup) out.push(ev);
+  }));
+  return out;
+}
+let merged = null, ready = false;
+const events = () => merged || (merged = DATA.events.concat(placeEvents()));
 const type = id => DATA.types.find(t => t.id === id) || { id, label:id, color:'#868e96', icon:'📅' };
 const score = ev => new Set(ev.goals || []).size;
-const trip = () => DATA.trip || { start:'0000-01-01', end:'9999-12-31' };
+const trip = () => DATA.trip || { start: today(), end: addDays(today(), 60) }; // no trip saved: show the next 60 days
 const inTrip = d => d >= trip().start && d <= trip().end;
 // First day worth showing: today while the trip is on, otherwise the first trip day.
 function startDay() { const t = today(); return inTrip(t) ? t : trip().start; }
@@ -62,7 +98,7 @@ const multiDay = ev => !ev.recurring && ev.end_date && ev.end_date !== ev.date;
 const longRun = ev => multiDay(ev) && D(ev.end_date) - D(ev.date) > 4 * 864e5;
 const allDay = ev => !ev.time || (multiDay(ev) && D(ev.end_date) - D(ev.date) > 4 * 864e5); // long runs (exhibitions) sit with the all-day items
 const byTime = (a, b) => (allDay(a) ? '' : a.time).localeCompare(allDay(b) ? '' : b.time) || score(b) - score(a) || a.title.localeCompare(b.title);
-const eventsOn = day => DATA.events.filter(ev => shown(ev) && occursOn(ev, day)).sort(byTime);
+const eventsOn = day => events().filter(ev => shown(ev) && occursOn(ev, day)).sort(byTime);
 function nextOccurrences(ev, from, n) {
   const out = [], end = trip().end < from ? addDays(from, 60) : trip().end;
   if (!ev.recurring) return (ev.end_date || ev.date) >= from ? [ev.date < from ? from : ev.date] : [];
@@ -99,7 +135,7 @@ function row(ev, day, withDate) {
   </div>`;
 }
 function chips() {
-  const counts = {}; DATA.events.forEach(e => counts[e.type] = (counts[e.type] || 0) + 1);
+  const counts = {}; events().forEach(e => counts[e.type] = (counts[e.type] || 0) + 1);
   return `<div class="chip kind ${ui.kind === 'oneoff' ? 'on' : ''}" data-kind="oneoff">One-off</div>
     <div class="chip kind ${ui.kind === 'recurring' ? 'on' : ''}" data-kind="recurring">↻ Recurring</div><span class="ev-div"></span>
     <div class="chip ${ui.types.length ? '' : 'on'}" data-type="">All types</div>` + DATA.types.map(t =>
@@ -181,7 +217,7 @@ function trow(ev, day, withDate) {
 }
 const table = rows => `<table class="ev-table"><thead><tr><th>Time</th><th>Event</th><th class="c-where">Where</th><th>Cost</th><th>Link</th></tr></thead><tbody>${rows}</tbody></table>`;
 function listView() {
-  const from = startDay(), tr = trip(), pool = DATA.events.filter(shown);
+  const from = startDay(), tr = trip(), pool = events().filter(shown);
   let body = '';
   if (ui.sort === 'score') {
     const rows = pool.map(e => ({ e, next: nextOccurrences(e, from, 1)[0] })).filter(x => x.next)
@@ -203,19 +239,23 @@ function listView() {
 }
 function render(keepScroll) {
   if (!pane) return;
+  shell(); merged = null;
+  if (!ready) { pane.querySelector('.ev-body').innerHTML = '<div class="ev-empty">Loading events…</div>'; return; } // the app can open this tab before events-data.js arrives
   const tr = DATA.trip, body = pane.querySelector('.ev-body'), top = body.scrollTop;
   pane.querySelector('.ev-sub').textContent = tr ? `${tr.city || ''} · ${fmtShort(tr.start)} – ${fmtShort(tr.end)}` : '';
   pane.querySelectorAll('.ev-seg.modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === ui.mode));
   pane.querySelector('.chips').innerHTML = chips();
-  body.innerHTML = !DATA.events.length ? '<div class="ev-empty">No events yet. Run the events routine (places/EVENTS.md) to search for some.</div>'
+  body.innerHTML = !events().length ? '<div class="ev-empty">No events yet. Run the events routine (places/EVENTS.md) to search for some.</div>'
     : { day: dayView, week: weekView, month: monthView, list: listView }[ui.mode]();
   body.scrollTop = keepScroll ? top : 0;
+  const anchor = !keepScroll && ui.mode === 'week' && body.querySelector(`[data-anchor="${cur}"]`);
+  if (anchor) body.scrollTop = anchor.offsetTop - body.offsetTop; // open the week at the selected day
   const sort = body.querySelector('#ev-sort');
   if (sort) { sort.value = ui.sort; sort.onchange = () => { ui.sort = sort.value; saveUi(); render(); }; }
 }
 
 function showEvent(id, day) {
-  const ev = DATA.events.find(e => e.id === id); if (!ev) return;
+  const ev = events().find(e => e.id === id); if (!ev) return;
   const t = type(ev.type), g = new Set(ev.goals || []);
   const next = nextOccurrences(ev, startDay(), 4);
   day = day || next[0] || ev.date;
@@ -237,12 +277,12 @@ function showEvent(id, day) {
     ${ev.notes ? `<p>${esc(ev.notes)}</p>` : ''}
     ${ev.confidence !== 'confirmed' ? '<div class="ev-warn">Recurring or expected event: this exact date was not seen listed. Check the event page before going.</div>' : ''}
     <div class="row">
-      ${safeUrl(ev.url) ? `<a href="${esc(safeUrl(ev.url))}" target="_blank" rel="noopener"><button class="primary">Event page</button></a>` : ''}
+      ${safeUrl(ev.url) && !ev.fromPlace ? `<a href="${esc(safeUrl(ev.url))}" target="_blank" rel="noopener"><button class="primary">Event page</button></a>` : ''}
       ${hasPlace ? '<button id="ev-place">Show on map</button>' : ''}
       ${maps ? `<a href="${esc(maps)}" target="_blank" rel="noopener"><button>Google Maps</button></a>` : ''}
       ${day ? `<a href="${esc(gcal(ev, day))}" target="_blank" rel="noopener"><button>Add to calendar</button></a>` : ''}
     </div>
-    <div class="meta" style="margin-top:10px">Checked ${esc(ev.verified || ev.added || '')}</div>`;
+    <div class="meta" style="margin-top:10px">${ev.fromPlace ? 'From your saved places' : 'Checked ' + esc(ev.verified || ev.added || '')}</div>`;
   sheet.classList.add('show'); sheet.scrollTop = 0;
   sheet.querySelector('.x').onclick = closeSheet;
   const pl = sheet.querySelector('#ev-place');
@@ -262,15 +302,20 @@ function gcal(ev, day) {
 }
 
 // ---------- wiring ----------
-function mount() {
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = BASE + 'events.css'; document.head.appendChild(css);
-  pane = document.createElement('div'); pane.id = 'events';
-  pane.innerHTML = `<div class="ev-head"><div class="ev-title">Events<span class="ev-sub"></span></div>
-</div>
+// The app (app.html) owns the #events container and the nav button; this file fills the container.
+function shell() {
+  if (pane.querySelector('.ev-body')) return;
+  pane.innerHTML = `<div class="ev-head"><div class="ev-title">Events<span class="ev-sub"></span></div></div>
     <div class="ev-seg modes">${MODES.map(([m, l]) => `<button data-mode="${m}">${l}</button>`).join('')}</div>
     <div class="chips"></div><div class="ev-body"></div>`;
+}
+function mount() {
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = BASE + 'events.css'; document.head.appendChild(css);
+  pane = document.getElementById('events');
+  if (!pane) { pane = document.createElement('div'); pane.id = 'events'; document.body.append(pane); }
+  pane.classList.add('ev-pane');
   sheet = document.createElement('div'); sheet.className = 'sheet'; sheet.id = 'ev-sheet';
-  document.body.append(pane, sheet);
+  document.body.append(sheet);
 
   pane.addEventListener('click', e => {
     const q = s => e.target.closest(s);
@@ -299,6 +344,8 @@ function mount() {
   });
 
   // The app's setView() already handles the nav highlight; add the Events pane on top of it.
+  // The app's own renderEvents() drew a plain 7-day list here; this calendar replaces it.
+  window.renderEvents = () => render();
   const appSetView = window.setView;
   window.setView = v => {
     appSetView(v);
@@ -312,7 +359,7 @@ function mount() {
 function start(data) {
   DATA = { types: data.types || [], events: data.events || [], trip: data.trip || null };
   ui.types = ui.types.filter(t => DATA.types.some(x => x.id === t));
-  cur = startDay();
+  cur = startDay(); ready = true;
   render();
 }
 
@@ -320,6 +367,6 @@ mount();
 const s = document.createElement('script');
 s.src = BASE + 'events-data.js';
 s.onload = () => start(window.WALKABOUT_EVENTS || {});
-s.onerror = () => { pane.querySelector('.ev-body').innerHTML = '<div class="ev-empty">Could not load events-data.js. Run python3 places/build_events.py.</div>'; };
+s.onerror = () => { start({}); shell(); pane.querySelector('.ev-body').innerHTML = '<div class="ev-empty">Could not load events-data.js. Run python3 places/build_events.py.</div>'; };
 document.head.appendChild(s);
 })();

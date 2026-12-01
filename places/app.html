@@ -51,12 +51,19 @@
   .star { background:none; border:0; padding:2px 4px; font-size:22px; line-height:1; color:var(--muted); }
   .star.is { color:var(--star); }
   .me { width:16px; height:16px; border-radius:50%; background:var(--accent); border:3px solid #fff; box-shadow:0 0 0 2px var(--accent); }
-  .pin { width:30px; height:30px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); display:flex; align-items:center; justify-content:center;
-         border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.4); }
-  .pin span { transform:rotate(45deg); font-size:15px; }
-  .pin.starred { border-color:var(--star); box-shadow:0 0 0 2px var(--star), 0 1px 4px rgba(0,0,0,.4); }
+  .pin { width:30px; height:30px; border-radius:50% 50% 50% 4px; transform:rotate(-45deg); display:flex; align-items:center; justify-content:center;
+         border:1.5px solid rgba(255,255,255,.95); box-shadow:0 2px 5px rgba(9,40,42,.35); }
+  .pin svg { transform:rotate(45deg); width:16px; height:16px; }
+  .pin.starred { box-shadow:0 0 0 2px var(--star), 0 2px 5px rgba(9,40,42,.35); }
   .pin-wrap { position:relative; }
-  .pin-wrap .s { position:absolute; top:-8px; right:-8px; font-size:13px; color:var(--star); text-shadow:0 0 2px #000; }
+  .gl { display:inline-flex; vertical-align:-3px; }
+  .chip .gl svg { width:15px; height:15px; }
+  .lgroup h3 .gl svg { width:15px; height:15px; }
+  select.chip.citysel, select.chip.statsel { appearance:none; -webkit-appearance:none; font:inherit; font-size:14px; font-weight:600; color:var(--fg); max-width:170px; text-overflow:ellipsis; }
+  select.chip.citysel.on, select.chip.statsel.on { background:var(--brand); color:#fff; }
+  .citybtn { min-height:0 !important; padding:6px 10px !important; font-size:14px !important; border-radius:8px; color:var(--muted); }
+  .closed { display:inline-block; padding:2px 8px; border-radius:6px; background:#f3d9d6; color:#8a2c22; font-size:12px; font-weight:600; }
+  .pin.gone { opacity:.55; filter:grayscale(1); }
   /* list view */
   #list { position:absolute; inset:0; z-index:1000; background:var(--bg); overflow:auto; display:none; padding-bottom:30px; }
   #list.show { display:block; }
@@ -68,6 +75,48 @@
   .litem .name { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .litem .meta { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .ltools { display:flex; gap:6px; padding:8px 14px; align-items:center; }
+  #recent { position:absolute; inset:0; z-index:1004; background:var(--bg); overflow:auto; display:none; padding:calc(var(--safe-t) + 8px) 0 30px; bottom:calc(var(--nav-h) + var(--safe-b)); -webkit-overflow-scrolling:touch; }
+  #recent.show { display:block; }
+  #trips { position:absolute; inset:0; z-index:1004; background:var(--bg); overflow:auto; display:none; padding:calc(var(--safe-t) + 8px) 0 30px; bottom:calc(var(--nav-h) + var(--safe-b)); -webkit-overflow-scrolling:touch; }
+  #trips.show { display:block; }
+  #events { position:absolute; inset:0; z-index:1004; background:var(--bg); overflow:auto; display:none; padding:calc(var(--safe-t) + 8px) 0 30px; bottom:calc(var(--nav-h) + var(--safe-b)); -webkit-overflow-scrolling:touch; }
+  #events.show { display:block; }
+  .evday { margin:14px 16px 6px; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .evday.today { color:var(--brand); }
+  .evnone { margin:0 16px; font-size:14px; color:var(--muted); }
+  .evcard { margin:0 16px 8px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; cursor:pointer; background:var(--card, transparent); }
+  .evcard b { display:block; font-size:16px; }
+  .evcard .when { font-weight:600; color:var(--brand); font-size:14px; margin-top:2px; }
+  .evcard .where { font-size:13px; color:var(--muted); margin-top:2px; }
+  .tcard { margin:0 16px 10px; padding:14px; border:1px solid var(--line); border-radius:14px; cursor:pointer; }
+  .tcard b { font-size:17px; } .tbar { height:6px; border-radius:3px; background:var(--bg2); margin-top:8px; overflow:hidden; } .tbar i { display:block; height:100%; background:var(--brand); }
+  .titem { display:flex; align-items:center; gap:10px; min-height:56px; padding:6px 8px 6px 16px; border-bottom:1px solid var(--line); }
+  .titem input[type=checkbox] { width:26px; height:26px; flex:none; accent-color:var(--brand); }
+  .titem .tb { flex:1; min-width:0; cursor:pointer; } .titem .tb .nm { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .titem.done .nm { text-decoration:line-through; color:var(--muted); }
+  .titem .tx { min-height:36px; width:36px; padding:0; border:0; background:none; color:var(--muted); font-size:16px; flex:none; }
+  .tadd { display:flex; gap:8px; padding:12px 16px; } .tadd input { flex:1; min-width:0; font-size:16px; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--fg); }
+  .trow { display:flex; gap:8px; padding:0 16px 10px; flex-wrap:wrap; }
+  .pick { display:flex; align-items:center; gap:12px; min-height:52px; border-bottom:1px solid var(--line); cursor:pointer; font-size:16px; }
+  .pick span.ck { width:26px; height:26px; border-radius:7px; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; color:#fff; flex:none; }
+  .pick.on span.ck { background:var(--brand); border-color:var(--brand); }
+  .rhead { padding:0 16px 8px; }
+  .rhead h1 { margin:0; font-size:24px; font-weight:800; letter-spacing:-.02em; color:var(--brand); }
+  .rfilters { display:flex; gap:6px; padding:0 16px 10px; flex-wrap:wrap; }
+  .rwrap { overflow-x:auto; padding:0 8px; }
+  table.rtable { border-collapse:collapse; width:100%; min-width:860px; font-size:14px; }
+  .rtable th { text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); padding:8px; border-bottom:1px solid var(--line); background:var(--bg2); position:sticky; top:0; }
+  .rtable td { padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .rtable td.rname { font-weight:600; min-width:150px; }
+  .rtable td.ract { white-space:nowrap; }
+  .rtable a { color:var(--brand); }
+  .rtable tr.approved td { background:rgba(11,138,74,.07); }
+  .rtable tr.removed td { opacity:.5; }
+  .rtable tr.removed td.rname { text-decoration:line-through; }
+  .rbadge { display:inline-block; font-size:11px; font-weight:600; padding:1px 7px; border-radius:999px; background:var(--bg2); color:var(--muted); margin-left:6px; vertical-align:1px; }
+  .rbadge.approved { background:#0b8a4a; color:#fff; } .rbadge.removed { background:#b42318; color:#fff; }
+  .rnote { font-size:12px; color:#b25e09; margin-top:4px; }
+  button.ok { background:#0b8a4a; border-color:#0b8a4a; color:#fff; } button.del { color:#b42318; border-color:#b42318; }
   .empty { padding:30px 14px; color:var(--muted); text-align:center; }
   /* ---------- Walkabout mobile layout ---------- */
   :root { --brand:#0f766e; --nav-h:58px; --safe-b:env(safe-area-inset-bottom, 0px); --safe-t:env(safe-area-inset-top, 0px); }
@@ -82,7 +131,7 @@
   .chip { min-height:34px; font-size:14px; padding:6px 12px; box-shadow:0 1px 6px rgba(0,0,0,.12); border-color:transparent; white-space:nowrap; flex:none; }
   .chip.on { background:var(--fg); color:var(--bg); box-shadow:none; }
   .nav { position:fixed; left:0; right:0; bottom:0; z-index:1003; height:calc(var(--nav-h) + var(--safe-b)); padding-bottom:var(--safe-b);
-         display:grid; grid-template-columns:repeat(4, 1fr); background:var(--bg); border-top:1px solid var(--line); }
+         display:grid; grid-template-columns:repeat(5, 1fr); background:var(--bg); border-top:1px solid var(--line); }
   .nav button { border:0; border-radius:0; background:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
                 font-size:20px; color:var(--muted); padding:4px 0; min-height:0; }
   .nav button span { font-size:11px; font-weight:500; }
@@ -105,6 +154,34 @@
   .leaflet-control-attribution { font-size:10px; }
   .menu button { display:flex; width:100%; align-items:center; gap:12px; min-height:52px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; font-size:16px; text-align:left; padding:0 4px; }
   .menu button:last-child { border-bottom:0; }
+  .bar #logbtn { width:46px; height:46px; padding:0; border-radius:50%; border-color:transparent; background:var(--bg); color:var(--brand); box-shadow:0 2px 10px rgba(0,0,0,.2); display:flex; align-items:center; justify-content:center; flex:none; }
+  .litem { position:relative; overflow:hidden; transition:padding-right .18s ease; touch-action:pan-y; }
+  .litem .swipe-del { position:absolute; top:0; right:0; bottom:0; width:92px; min-height:0; border:0; border-radius:0; background:#b42318; color:#fff; font-size:15px; font-weight:600;
+                      transform:translateX(100%); transition:transform .18s ease; }
+  .litem.swiped { padding-right:100px; } .litem.swiped .swipe-del { transform:none; }
+  .lhint { padding:2px 16px 6px; }
+  #toast { position:fixed; left:50%; bottom:calc(var(--nav-h) + var(--safe-b) + 14px); transform:translateX(-50%); z-index:1100; display:none; align-items:center; gap:14px;
+           max-width:calc(100vw - 24px); padding:10px 10px 10px 16px; border-radius:14px; background:#1d1d1f; color:#fff; font-size:15px; box-shadow:0 4px 18px rgba(0,0,0,.35); }
+  #toast.show { display:flex; } #toast span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #toast button { min-height:36px; padding:6px 12px; border:0; border-radius:10px; background:#3a3a3c; color:#fff; font-weight:600; flex:none; }
+  .recur { margin-top:8px; padding:8px 10px; border-radius:10px; background:var(--bg); border:1px solid var(--line); font-size:14px; font-weight:600; color:var(--brand); }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .tags .tag { min-height:32px; padding:4px 10px; border-radius:999px; font-size:13px; font-weight:600; background:var(--bg); color:var(--brand); border:1px solid var(--line); }
+  .tagline { color:var(--brand); font-weight:600; }
+  .ltag { margin:10px 14px 0; font-size:16px; display:flex; align-items:center; gap:8px; } .ltag button { margin-left:auto; min-height:32px; font-size:13px; padding:4px 10px; }
+  .seg { display:flex; margin-top:10px; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .seg button { flex:1; min-height:44px; border:0; border-radius:0; background:var(--bg); color:var(--fg); font-size:14px; padding:6px 4px; border-right:1px solid var(--line); }
+  .seg button:last-child { border-right:0; } .seg button.on { background:var(--brand); color:#fff; font-weight:600; }
+  .litem .name { display:flex; align-items:center; } .litem .name .nm { overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .litem .st { flex:none; font-size:11px; font-weight:600; padding:1px 7px; border-radius:9px; background:var(--bg2); color:var(--muted); margin-left:6px; vertical-align:middle; white-space:nowrap; }
+  .litem .st.want-to-go { background:#fdf0d5; color:#8a5a00; } .litem .st.visited { background:#d9f2e3; color:#0b6b3a; }
+  .cand { border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-top:10px; }
+  .cand.best { border-color:var(--brand); border-width:2px; }
+  .cand b { font-size:17px; } .cand a.gl, .result a.gl { font-size:14px; }
+  .cand.saved { cursor:pointer; background:var(--bg2); }
+  .result { display:flex; align-items:center; gap:10px; min-height:52px; } .result > div { flex:1; min-width:0; }
+  .mic { min-height:44px; padding:8px 14px; font-size:15px; border-radius:22px; }
+  .mic.rec { background:#b42318; border-color:#b42318; color:#fff; }
   @media (min-width:720px) {
     .sheet { left:12px; right:auto; width:400px; bottom:calc(var(--nav-h) + 12px); border-radius:18px; border-width:1px; }
     .top { right:auto; width:440px; }
@@ -114,18 +191,23 @@
 <body>
 <div id="map"></div>
 <div id="list"></div>
+<div id="recent"></div>
+<div id="trips"></div>
+<div id="events"></div>
 <div class="top">
   <div class="bar">
     <input id="q" type="search" enterkeyhint="search" placeholder="Add a place or paste a Maps link" autocomplete="off" autocapitalize="words">
     <button class="primary" id="go" aria-label="Add place">＋</button>
+    <button id="logbtn" aria-label="Log the place I am at" title="Log the place I'm at"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><path d="M12 6.8v5.4M9.3 9.5h5.4"/></svg></button>
   </div>
   <div class="chips" id="chips"></div>
 </div>
 <div class="sheet" id="sheet"></div>
+<div id="toast" role="status"><span id="toast-msg"></span><button id="toast-act"></button></div>
 <nav class="nav">
   <button data-nav="map" class="on" aria-label="Map"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></button>
   <button data-nav="list" aria-label="List"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>List</span></button>
-  <button data-nav="events" aria-label="Events"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Events</span></button>
+  <button data-nav="events" aria-label="Events"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Events</span></button>
   <button id="locate" aria-label="Near me"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Near me</span></button>
   <button data-nav="more" aria-label="More"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span>More</span></button>
 </nav>
@@ -133,8 +215,32 @@
 <script>
 const SEED = /*__PLACES__*/null;
 const NEAR_METERS = 120;
-const LS = { places:'myplaces.local.v1', over:'myplaces.overrides.v1', cats:'myplaces.cats.v1' };
-const PALETTE = ['#0ca678','#e64980','#4c6ef5','#fab005','#ae3ec9','#15aabf','#fd7e14','#82c91e','#f03e3e','#3bc9db'];
+const LS = { places:'myplaces.local.v1', over:'myplaces.overrides.v1', cats:'myplaces.cats.v1', trips:'walkabout.trips.v1' };
+// One-family palette: every category is a shade of the same deep teal; a single-colour line icon tells them apart.
+const GLYPHS = {
+  nightclub:'<path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  bar:'<path d="M5 4h14l-7 8z"/><path d="M12 12v8M8 20h8"/>',
+  'rooftop-bar':'<path d="M3 21V11l5-3v13M8 21V4l8 3v14M16 12l5 2v7M2 21h20"/>',
+  restaurant:'<path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3v10"/>',
+  'social-restaurant':'<path d="M4 20v-7h16v7M2 13h20M8 13V9M16 13V9"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="6" r="2"/>',
+  'street-food':'<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/>',
+  cafe:'<path d="M5 8h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 9h2a2 2 0 0 1 0 5h-2M6 21h10"/>',
+  market:'<path d="M4 10h16l-2 10H6z"/><path d="M8 10l4-6 4 6"/>',
+  mall:'<path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  temple:'<path d="M12 3l3 4H9zM7 11h10l-2-4H9zM6 11v9M18 11v9M4 20h16M10 20v-5h4v5"/>',
+  museum:'<path d="M3 9l9-5 9 5zM6 10v8M10 10v8M14 10v8M18 10v8M3 20h18"/>',
+  sight:'<path d="M4 21V8h2V5h2v3h3V5h2v3h3V5h2v3h2v13z"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/>',
+  park:'<circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V21M9 21h6"/>',
+  activity:'<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>',
+  spa:'<path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/>',
+  hotel:'<path d="M3 19V6M3 13h18v6M21 13a4 4 0 0 0-4-4h-6v4"/><circle cx="7" cy="10" r="1.6"/>',
+  destination:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  other:'<circle cx="12" cy="12" r="3.5"/>'
+};
+const lum = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; };
+const ink = c => lum(c.color) > 0.62 ? '#0b3b3c' : '#fff';   // icon colour that reads on this shade
+const glyph = (c, color) => `<span class="gl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color || ink(c)}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${GLYPHS[c.id] || GLYPHS.other}</svg></span>`;
+const PALETTE = ['#2b6f73','#4d8f8f','#6ea5a1','#3d6b78','#5c9c8a','#82b3aa','#527f8c','#96a8aa'];
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug = s => s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-').slice(0,60);
@@ -151,7 +257,7 @@ function allCats() {
   return cats.concat(other); // "Other" always last
 }
 const cat = id => allCats().find(c => c.id === id) || allCats().find(c => c.id === 'other');
-function allPlaces() {
+function everyPlace() {
   const seed = (SEED && SEED.places) || [];
   const ids = new Set(seed.map(p => p.id));
   const over = load(LS.over);
@@ -159,6 +265,7 @@ function allPlaces() {
     .map(p => ({ ...p, ...(over[p.id] || {}) }))
     .map(p => ({ ...p, category: allCats().some(c => c.id === p.category) ? p.category : 'other' }));
 }
+const allPlaces = () => everyPlace().filter(p => p.review !== 'removed');
 const isLocal = id => load(LS.places).some(p => p.id === id);
 function setField(id, field, value) {
   if (isLocal(id)) {
@@ -204,6 +311,84 @@ function classify({ name = '', osmType = '', osmClass = '', text = '' }) {
   return 'other';
 }
 
+// ---------- where a place was found ----------
+const SOURCES = { instagram:'Instagram find', 'google-import':'Google Maps import', manual:'Manual entry', 'gps-log':'Logged on the spot' };
+const sourceOf = p => SOURCES[p.source] ? p.source : /^instagram/.test(p.imported_from || '') ? 'instagram' : /^google/.test(p.imported_from || '') ? 'google-import' : 'manual';
+const sourceLabel = p => SOURCES[sourceOf(p)];
+
+// ---------- status: identified → want to go → visited ----------
+const STATUSES = { identified:'Identified', 'want-to-go':'Want to go', visited:'Visited' };
+const statusOf = p => STATUSES[p.status] ? p.status : p.visited ? 'visited' : 'identified';
+window.setStatus = (id, st) => { setField(id, 'status', st); renderAll(); if (shownId === id && sheet.classList.contains('show')) showPlace(id, shownHere, true); };
+
+// ---------- trip lists: temporary checklists of places and to-dos for one trip (saved on this device) ----------
+const tripById = id => load(LS.trips).find(t => t.id === id);
+const tripPlaceIds = id => new Set(((tripById(id) || {}).items || []).filter(i => i.id).map(i => i.id));
+const tripsWith = pid => load(LS.trips).filter(t => t.items.some(i => i.id === pid)).length;
+const saveTrip = t => store(LS.trips, load(LS.trips).map(x => x.id === t.id ? t : x));
+let openTrip = '';
+function newTrip(thenAddPlace) {
+  const name = (prompt('Name of the trip list (e.g. "Bangkok, December" or "Similan dive trip")') || '').trim();
+  if (!name) return null;
+  const t = { id: slug(name) + '-' + Date.now().toString(36).slice(-4), name, created: new Date().toISOString().slice(0, 10), items: thenAddPlace ? [{ id: thenAddPlace, done: false }] : [] };
+  store(LS.trips, load(LS.trips).concat(t)); return t;
+}
+window.pickTrip = pid => {
+  const p = allPlaces().find(x => x.id === pid); if (!p) return;
+  const here = shownHere, trips = load(LS.trips);
+  flowOpen = true;
+  open(`<h2>Add to a trip list</h2><div class="meta">${esc(p.name)}</div>
+    ${trips.map(t => `<div class="pick ${t.items.some(i => i.id === pid) ? 'on' : ''}" data-t="${esc(t.id)}"><span class="ck">✓</span><span>${esc(t.name)}</span></div>`).join('')}
+    ${trips.length ? '' : '<p class="meta">No trip lists yet. Create one for the trip you are on.</p>'}
+    <div class="row"><button class="primary" id="pt-new">＋ New trip list</button><button id="pt-done">Done</button></div>`);
+  sheet.querySelectorAll('.pick').forEach(el => el.onclick = () => {
+    const t = tripById(el.dataset.t), has = t.items.some(i => i.id === pid);
+    t.items = has ? t.items.filter(i => i.id !== pid) : t.items.concat({ id: pid, done: false }); saveTrip(t); pickTrip(pid);
+  });
+  document.getElementById('pt-new').onclick = () => { if (newTrip(pid)) pickTrip(pid); };
+  document.getElementById('pt-done').onclick = () => showPlace(pid, here, true);
+};
+function renderTrips() {
+  const el = document.getElementById('trips'), trips = load(LS.trips), t = openTrip && tripById(openTrip);
+  if (!t) {
+    el.innerHTML = `<div class="rhead"><h1>Trip lists</h1><div class="meta">A checklist of what you want to do on one trip. Add places from their card (🧳 Trip list), or type your own to-dos. Saved on this device.</div></div>
+      <div class="trow"><button class="primary" id="t-new">＋ New trip list</button></div>
+      ${trips.map(x => { const n = x.items.length, d = x.items.filter(i => i.done).length; return `<div class="tcard" data-t="${esc(x.id)}"><b>${esc(x.name)}</b>
+        <div class="meta">${d} of ${n} done${x.created ? ' · created ' + esc(x.created) : ''}</div><div class="tbar"><i style="width:${n ? Math.round(d / n * 100) : 0}%"></i></div></div>`; }).join('')
+        || '<div class="empty">No trip lists yet.</div>'}`;
+    document.getElementById('t-new').onclick = () => { const n = newTrip(); if (n) { openTrip = n.id; renderTrips(); } };
+    el.querySelectorAll('.tcard').forEach(c => c.onclick = () => { openTrip = c.dataset.t; renderTrips(); });
+    return;
+  }
+  const places = allPlaces(), n = t.items.length, d = t.items.filter(i => i.done).length;
+  const row = (it, i) => { const p = it.id && places.find(x => x.id === it.id);
+    if (it.id && !p) return '';
+    return `<div class="titem ${it.done ? 'done' : ''}"><input type="checkbox" data-i="${i}" ${it.done ? 'checked' : ''} aria-label="Done">
+      <div class="tb" ${p ? `data-p="${esc(p.id)}"` : ''}><div class="nm">${esc(p ? p.name : it.text)}</div>
+        ${p ? `<div class="meta">${esc(cat(p.category).label)}${p.city ? ' · ' + esc(p.city) : ''}${me ? ' · ' + fmtDist(dist(me, p)) : ''}</div>` : '<div class="meta">To-do</div>'}</div>
+      <button class="tx" data-x="${i}" aria-label="Take off the list">✕</button></div>`; };
+  const order = t.items.map((it, i) => [it, i]).sort((x, y) => x[0].done - y[0].done);
+  el.innerHTML = `<div class="rhead"><button id="t-back" style="margin-bottom:6px">‹ All trip lists</button><h1>${esc(t.name)}</h1>
+      <div class="meta">${d} of ${n} done</div><div class="tbar"><i style="width:${n ? Math.round(d / n * 100) : 0}%"></i></div></div>
+    <div class="trow"><button class="primary" id="t-map">Show on map</button><button id="t-ren">Rename</button><button class="del" id="t-del">Delete list</button></div>
+    ${order.map(([it, i]) => row(it, i)).join('') || '<div class="empty">Nothing on this list yet. Open a place and tap 🧳 Trip list, or add a to-do below.</div>'}
+    <div class="tadd"><input id="t-text" placeholder="Add a to-do (e.g. Thai massage, buy SIM)" enterkeyhint="done"><button id="t-add">Add</button></div>`;
+  document.getElementById('t-back').onclick = () => { openTrip = ''; renderTrips(); };
+  document.getElementById('t-map').onclick = () => { filter.trip = t.id; filter.city = ''; filter.status = ''; filter.cats.clear(); filter.starred = false; setView('map');
+    const here = visible(); if (here.length) map.fitBounds(L.latLngBounds(here.map(p => [p.lat, p.lng])).pad(0.2), { maxZoom:15 }); };
+  document.getElementById('t-ren').onclick = () => { const v = (prompt('Rename this trip list', t.name) || '').trim(); if (v) { t.name = v; saveTrip(t); renderTrips(); } };
+  document.getElementById('t-del').onclick = () => { if (!confirm(`Delete the trip list “${t.name}”?\n\nThe places themselves stay in Walkabout.`)) return;
+    store(LS.trips, load(LS.trips).filter(x => x.id !== t.id)); if (filter.trip === t.id) filter.trip = ''; openTrip = ''; renderTrips(); };
+  el.querySelectorAll('input[type=checkbox]').forEach(c => c.onchange = () => { const it = t.items[+c.dataset.i]; it.done = c.checked; saveTrip(t);
+    if (it.id && c.checked) setField(it.id, 'status', 'visited'); // ticking a place off marks it visited
+    renderTrips(); });
+  el.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { t.items.splice(+b.dataset.x, 1); saveTrip(t); renderTrips(); });
+  el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { setView('map'); showPlace(b.dataset.p); });
+  const add = () => { const v = document.getElementById('t-text').value.trim(); if (!v) return; t.items.push({ text: v, done: false }); saveTrip(t); renderTrips(); };
+  document.getElementById('t-add').onclick = add;
+  document.getElementById('t-text').onkeydown = e => { if (e.key === 'Enter') add(); };
+}
+
 // ---------- helpers ----------
 const gq = p => p.gmaps_query || [p.name, p.address || p.city].filter(Boolean).join(', ');
 const gmaps = p => p.google_maps_url || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(gq(p));
@@ -216,7 +401,7 @@ function dist(a, b) {
 }
 const fmtDist = m => m < 1000 ? Math.round(m) + ' m' : (m/1000).toFixed(1) + ' km';
 function catOptions(selected) {
-  return allCats().map(c => `<option value="${esc(c.id)}" ${c.id === selected ? 'selected' : ''}>${c.icon} ${esc(c.label)}</option>`).join('')
+  return allCats().map(c => `<option value="${esc(c.id)}" ${c.id === selected ? 'selected' : ''}>${esc(c.label)}</option>`).join('')
     + '<option value="__new">＋ New category…</option>';
 }
 function pickCategory(sel, onPick) {
@@ -229,9 +414,44 @@ function pickCategory(sel, onPick) {
 }
 
 // ---------- state ----------
-const filter = { cats: new Set(), starred: false };
+const filter = { cats: new Set(), starred: false, city: '', status: '', trip: '', tag: '' };
+// Tags: free labels like "superlocal". Google list names that duplicate status or source are hidden from the tag list.
+const HIDDEN_TAGS = /^(want to go$|instagram saved)/i;
+const tagsOf = p => (p.tags || []).filter(t => t && !HIDDEN_TAGS.test(t));
+window.showTag = t => { filter.tag = t; close(); setView('list'); renderAll(); };
+try { filter.city = localStorage.getItem('walkabout.city') || ''; } catch (e) {}
+const inCity = p => !filter.city || (p.city || 'Elsewhere') === filter.city;
 let view = 'map', me = null, meMarker = null, nearShownId = null;
-const visible = () => allPlaces().filter(p => (!filter.starred || p.starred) && (!filter.cats.size || filter.cats.has(p.category)));
+const inStatus = p => (!filter.status || statusOf(p) === filter.status) && (!filter.trip || tripPlaceIds(filter.trip).has(p.id)) && (!filter.tag || tagsOf(p).includes(filter.tag));
+// Regular repeating events: p.recurring = { days:['mon'], text:'Every Monday · …' }
+const DAYS = ['sun','mon','tue','wed','thu','fri','sat'];
+// p.recurring = the place itself is the event; p.events = [{ title, days:['sun'], time, note, date:'2026-12-05' }] held at a venue
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const eventsOf = p => [
+  ...(p.recurring ? [{ title: p.name, days: p.recurring.days || [], text: p.recurring.text, own: true }] : []),
+  ...(p.events || []).map(e => ({ ...e, text: e.text || [e.days && e.days.length ? 'Every ' + e.days.map(d => ({sun:'Sunday',mon:'Monday',tue:'Tuesday',wed:'Wednesday',thu:'Thursday',fri:'Friday',sat:'Saturday'})[d]).join(' & ') : e.date, e.time, e.note].filter(Boolean).join(' · ') })),
+];
+const evOn = (e, d) => e.date ? e.date === ymd(d) : (e.days || []).includes(DAYS[d.getDay()]);
+const onToday = p => eventsOf(p).some(e => evOn(e, new Date()));
+function renderEvents() {
+  const el = document.getElementById('events'), all = [];
+  allPlaces().forEach(p => eventsOf(p).forEach(e => all.push({ p, e })));
+  const card = ({ p, e }) => `<div class="evcard" data-p="${esc(p.id)}"><b>${esc(e.title)}</b><div class="when">${esc([e.time, e.note].filter(Boolean).join(' · ') || e.text)}</div><div class="where">${e.own ? esc(p.address || p.city || '') : '@ ' + esc(p.name) + (p.city ? ' · ' + esc(p.city) : '')}</div></div>`;
+  let h = `<h2 style="margin:8px 16px 0">Events</h2><div class="evnone" style="margin-top:4px">Next 7 days, from your saved regular and one-off events.</div>`;
+  const t = new Date(); t.setHours(12, 0, 0, 0);
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(t); d.setDate(t.getDate() + i);
+    const todays = all.filter(x => evOn(x.e, d));
+    h += `<div class="evday ${i ? '' : 'today'}">${d.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'short' })}${i ? '' : ' · Today'}</div>` + (todays.length ? todays.map(card).join('') : '<div class="evnone">Nothing saved</div>');
+  }
+  const end = new Date(t); end.setDate(t.getDate() + 6);
+  const later = all.filter(x => x.e.date && x.e.date > ymd(end)).sort((a, b) => a.e.date.localeCompare(b.e.date));
+  if (later.length) h += `<div class="evday">Later</div>` + later.map(x => card({ p: x.p, e: { ...x.e, time: [new Date(x.e.date + 'T12:00').toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' }), x.e.time].filter(Boolean).join(' · ') } })).join('');
+  if (!all.length) h += `<div class="evnone" style="margin-top:14px">No events yet.</div>`;
+  el.innerHTML = h;
+  el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { setView('map'); showPlace(b.dataset.p); });
+}
+const visible = () => allPlaces().filter(p => inCity(p) && inStatus(p) && (!filter.events || eventsOf(p).length) && (!filter.starred || p.starred) && (!filter.cats.size || filter.cats.has(p.category)));
 
 // ---------- map ----------
 const map = L.map('map', { zoomControl:false }).setView([13.7466, 100.5393], 13); // Bangkok
@@ -262,7 +482,7 @@ try {
 } catch (e) { rasterFallback(); }
 const layer = L.layerGroup().addTo(map);
 const pinIcon = p => { const c = cat(p.category); return L.divIcon({ className:'', iconSize:[30,30], iconAnchor:[15,30],
-  html:`<div class="pin-wrap"><div class="pin ${p.starred ? 'starred' : ''}" style="background:${c.color}"><span>${c.icon}</span></div>${p.starred ? '<span class="s">★</span>' : ''}</div>` }); };
+  html:`<div class="pin-wrap"><div class="pin ${p.starred ? 'starred' : ''} ${p.closed ? 'gone' : ''}" style="background:${c.color}">${glyph(c)}</div></div>` }); };
 let fitted = false;
 function renderMap() {
   layer.clearLayers();
@@ -271,24 +491,49 @@ function renderMap() {
   if (ps.length && !me && !fitted) { // open on the city with the most places, not the whole world
     const n = {}; ps.forEach(p => { if (p.city) n[p.city] = (n[p.city] || 0) + 1; });
     const top = Object.keys(n).sort((x, y) => n[y] - n[x])[0];
-    const home = top ? ps.filter(p => p.city === top) : ps;
+    const home = filter.city ? ps : top ? ps.filter(p => p.city === top) : ps;
     map.fitBounds(L.latLngBounds(home.map(p => [p.lat, p.lng])).pad(0.15), { maxZoom:15 }); fitted = true;
   }
 }
 
 // ---------- chips (filter + legend) ----------
 function renderChips() {
-  const ps = allPlaces();
+  const every = allPlaces();
+  const nCity = {}; every.forEach(p => { const c = p.city || 'Elsewhere'; nCity[c] = (nCity[c] || 0) + 1; });
+  if (filter.city && !nCity[filter.city]) filter.city = '';
+  const cities = Object.keys(nCity).sort((x, y) => nCity[y] - nCity[x] || x.localeCompare(y));
+  const inC = every.filter(inCity), nStat = {}; inC.forEach(p => { const k = statusOf(p); nStat[k] = (nStat[k] || 0) + 1; });
+  const ps = inC.filter(inStatus);
+  const nTag = {}; inC.forEach(p => tagsOf(p).forEach(t => nTag[t] = (nTag[t] || 0) + 1));
+  if (filter.tag && !nTag[filter.tag]) nTag[filter.tag] = 0;
+  const tagNames = Object.keys(nTag).sort((x, y) => x.localeCompare(y));
   const counts = {}; ps.forEach(p => counts[p.category] = (counts[p.category] || 0) + 1);
   const nStar = ps.filter(p => p.starred).length;
   const cats = allCats().filter(c => counts[c.id]);
   document.getElementById('chips').innerHTML =
-    `<button class="chip ${!filter.cats.size && !filter.starred ? 'on' : ''}" data-k="all">All ${ps.length}</button>` +
+    `<select class="chip citysel ${filter.city ? 'on' : ''}" id="citysel" aria-label="City"><option value="">All cities</option>${cities.map(c =>
+      `<option value="${esc(c)}" ${c === filter.city ? 'selected' : ''}>${esc(c)} (${nCity[c]})</option>`).join('')}</select>` +
+    (filter.trip && tripById(filter.trip) ? `<button class="chip on" data-k="trip">🧳 ${esc(tripById(filter.trip).name)} ✕</button>` : '') +
+    `<select class="chip statsel ${filter.status ? 'on' : ''}" id="statsel" aria-label="Status"><option value="">Any status</option>${Object.keys(STATUSES).map(k =>
+      `<option value="${k}" ${k === filter.status ? 'selected' : ''}>${STATUSES[k]} (${nStat[k] || 0})</option>`).join('')}</select>` +
+    (tagNames.length ? `<select class="chip statsel ${filter.tag ? 'on' : ''}" id="tagsel" aria-label="Tag"><option value="">Any tag</option>${tagNames.map(t =>
+      `<option value="${esc(t)}" ${t === filter.tag ? 'selected' : ''}># ${esc(t)} (${nTag[t]})</option>`).join('')}</select>` : '') +
+    `<button class="chip ${!filter.cats.size && !filter.starred && !filter.events ? 'on' : ''}" data-k="all">All ${ps.length}</button>` +
     `<button class="chip ${filter.starred ? 'on' : ''}" data-k="star">★ Starred ${nStar}</button>` +
-    cats.map(c => `<button class="chip ${filter.cats.has(c.id) ? 'on' : ''}" data-k="${esc(c.id)}"><span class="dot" style="background:${c.color}"></span>${c.icon} ${esc(c.label)} ${counts[c.id]}</button>`).join('');
-  document.querySelectorAll('#chips .chip').forEach(b => b.onclick = () => {
+    (ps.some(p => eventsOf(p).length) || filter.events ? `<button class="chip ${filter.events ? 'on' : ''}" data-k="events">🔁 Regular events ${ps.filter(p => eventsOf(p).length).length}</button>` : '') +
+    cats.map(c => `<button class="chip ${filter.cats.has(c.id) ? 'on' : ''}" data-k="${esc(c.id)}">${glyph(c, 'currentColor')} ${esc(c.label)} ${counts[c.id]}</button>`).join('');
+  document.getElementById('citysel').onchange = e => {
+    filter.city = e.target.value; try { localStorage.setItem('walkabout.city', filter.city); } catch (err) {}
+    filter.cats.clear(); close(); renderAll();
+    const here = visible(); if (here.length) map.fitBounds(L.latLngBounds(here.map(p => [p.lat, p.lng])).pad(0.15), { maxZoom:15 });
+  };
+  document.getElementById('statsel').onchange = e => { filter.status = e.target.value; close(); renderAll(); };
+  const tagSel = document.getElementById('tagsel'); if (tagSel) tagSel.onchange = e => { filter.tag = e.target.value; close(); renderAll(); };
+  document.querySelectorAll('#chips button.chip').forEach(b => b.onclick = () => {
     const k = b.dataset.k;
-    if (k === 'all') { filter.cats.clear(); filter.starred = false; }
+    if (k === 'trip') filter.trip = '';
+    else if (k === 'all') { filter.cats.clear(); filter.starred = false; filter.events = false; }
+    else if (k === 'events') filter.events = !filter.events;
     else if (k === 'star') filter.starred = !filter.starred;
     else filter.cats.has(k) ? filter.cats.delete(k) : filter.cats.add(k);
     renderAll();
@@ -303,10 +548,11 @@ function renderList() {
   const byName = (a, b) => (b.starred - a.starred) || a.name.localeCompare(b.name);
   const byDist = (a, b) => (a.d ?? 0) - (b.d ?? 0) || byName(a, b);
   const item = p => { const c = cat(p.category); return `<div class="litem" data-id="${esc(p.id)}">
-      <div class="ic" style="background:${c.color}">${c.icon}</div>
-      <div class="body"><div class="name">${esc(p.name)}</div>
-        <div class="meta">${esc(c.label)}${p.city ? ' · ' + esc(p.city) : ''}${p.d != null ? ' · ' + fmtDist(p.d) : ''}${p.address ? ' · ' + esc(p.address) : ''}</div></div>
-      <button class="star ${p.starred ? 'is' : ''}" data-star="${esc(p.id)}" title="Star">${p.starred ? '★' : '☆'}</button></div>`; };
+      <div class="ic" style="background:${c.color}">${glyph(c)}</div>
+      <div class="body"><div class="name"><span class="nm">${esc(p.name)}</span>${statusOf(p) !== 'identified' ? `<span class="st ${statusOf(p)}">${STATUSES[statusOf(p)]}</span>` : ''}</div>${p.closed ? '<span class="closed">Permanently closed</span>' : ''}
+        <div class="meta">${esc(c.label)}${p.city ? ' · ' + esc(p.city) : ''}${p.d != null ? ' · ' + fmtDist(p.d) : ''}${p.address ? ' · ' + esc(p.address) : ''}</div>${eventsOf(p).map(e => `<div class="meta tagline">🔁 ${e.own ? '' : esc(e.title) + ': '}${esc(e.text)}${evOn(e, new Date()) ? ' · On today' : ''}</div>`).join('')}${tagsOf(p).length ? `<div class="meta tagline">${tagsOf(p).map(t => '# ' + esc(t)).join('  ')}</div>` : ''}</div>
+      <button class="star ${p.starred ? 'is' : ''}" data-star="${esc(p.id)}" title="Star">${p.starred ? '★' : '☆'}</button>
+      <button class="swipe-del" data-del="${esc(p.id)}" tabindex="-1">Remove</button></div>`; };
   let body;
   if (!ps.length) body = `<div class="empty">No places match this filter.</div>`;
   else if (sortBy === 'city') {
@@ -314,17 +560,57 @@ function renderList() {
     body = Object.keys(n).sort((x, y) => n[y].length - n[x].length || x.localeCompare(y)).map(c =>
       `<div class="lgroup"><h3>${esc(c)}${n[c][0].country && c !== 'Elsewhere' ? ', ' + esc(n[c][0].country) : ''} · ${n[c].length}</h3>${n[c].sort(byName).map(item).join('')}</div>`).join('');
   }
+  else if (sortBy === 'status') {
+    body = ['want-to-go', 'identified', 'visited'].map(k => { const g = ps.filter(p => statusOf(p) === k).sort(byName); return g.length ?
+      `<div class="lgroup"><h3>${STATUSES[k]} · ${g.length}</h3>${g.map(item).join('')}</div>` : ''; }).join('');
+  }
+  else if (sortBy === 'added') {
+    const n = {}; ps.forEach(p => { const k = p.added || ''; (n[k] = n[k] || []).push(p); });
+    const fmt = k => k ? new Date(k + 'T12:00:00').toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short', year:'numeric' }) : 'No date';
+    body = Object.keys(n).sort((x, y) => y.localeCompare(x)).map(k =>
+      `<div class="lgroup"><h3>Added ${fmt(k)} · ${n[k].length}</h3>${n[k].sort(byName).map(item).join('')}</div>`).join('');
+  }
+  else if (sortBy === 'tag') {
+    const n = {}; ps.forEach(p => { const ts = tagsOf(p); (ts.length ? ts : ['']).forEach(t => (n[t] = n[t] || []).push(p)); });
+    body = Object.keys(n).sort((x, y) => (x === '') - (y === '') || x.localeCompare(y)).map(t =>
+      `<div class="lgroup"><h3>${t ? '# ' + esc(t) : 'No tag'} · ${n[t].length}</h3>${n[t].sort(byName).map(item).join('')}</div>`).join('');
+  }
+  else if (sortBy === 'source') {
+    body = Object.keys(SOURCES).map(k => { const g = ps.filter(p => sourceOf(p) === k).sort(byName); return g.length ?
+      `<div class="lgroup"><h3>${esc(SOURCES[k])} · ${g.length}</h3>${g.map(item).join('')}</div>` : ''; }).join('');
+  }
   else if (sortBy === 'category') {
     body = allCats().map(c => { const g = ps.filter(p => p.category === c.id).sort(byName); return g.length ?
-      `<div class="lgroup"><h3><span class="dot" style="background:${c.color}"></span>${c.icon} ${esc(c.label)} · ${g.length}</h3>${g.map(item).join('')}</div>` : ''; }).join('');
+      `<div class="lgroup"><h3>${glyph(c, 'currentColor')} ${esc(c.label)} · ${g.length}</h3>${g.map(item).join('')}</div>` : ''; }).join('');
   } else body = ps.sort(sortBy === 'distance' ? byDist : byName).map(item).join('');
   const topH = document.querySelector('.top').offsetHeight;
   el.innerHTML = `<div style="height:${topH}px"></div><div class="lbrand">Walkabout</div>
+    ${filter.tag ? `<div class="ltag"><b># ${esc(filter.tag)} things</b> · ${ps.length} <button id="tagclear">Show all ✕</button></div>` : ''}
     <div class="ltools"><span class="meta">Sort</span>
-      <select class="inline" id="sort">${[['category','By category'],['city','By city'],['distance','By distance'],['name','By name']].map(([v,l]) => `<option value="${v}" ${v===sortBy?'selected':''}>${l}</option>`).join('')}</select>
-      <span style="flex:1"></span><button id="import">Import…</button><button id="export">Export…</button></div>${body}`;
+      <select class="inline" id="sort">${[['category','By category'],['status','By status'],['added','By date added'],['source','By source'],['tag','By tag'],['city','By city'],['distance','By distance'],['name','By name']].map(([v,l]) => `<option value="${v}" ${v===sortBy?'selected':''}>${l}</option>`).join('')}</select>
+      <span style="flex:1"></span><button id="import">Import…</button><button id="export">Export…</button></div>
+    ${ps.length ? '<div class="meta lhint">Swipe a place to the left to remove it.</div>' : ''}${body}`;
   el.querySelectorAll('.lgroup h3').forEach(h => h.style.top = topH + 'px');
-  el.querySelectorAll('.litem').forEach(r => r.onclick = e => { if (e.target.dataset.star) return; showPlace(r.dataset.id); });
+  const tc = document.getElementById('tagclear'); if (tc) tc.onclick = () => { filter.tag = ''; renderAll(); };
+  el.querySelectorAll('.litem').forEach(r => {
+    r.onclick = e => {
+      if (e.target.dataset.star) return;
+      if (e.target.dataset.del) return removeWithUndo(e.target.dataset.del);
+      if (r.dataset.swiping) { delete r.dataset.swiping; return; }          // the tap that ends a swipe is not a tap on the row
+      if (r.classList.contains('swiped')) return r.classList.remove('swiped'); // tap an open row to close it
+      showPlace(r.dataset.id);
+    };
+    let x0 = null, y0 = null;
+    r.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive:true });
+    r.addEventListener('touchend', e => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      r.dataset.swiping = '1'; setTimeout(() => delete r.dataset.swiping, 350);
+      el.querySelectorAll('.litem.swiped').forEach(o => { if (o !== r) o.classList.remove('swiped'); });
+      r.classList.toggle('swiped', dx < 0);
+    }, { passive:true });
+  });
   el.querySelectorAll('[data-star]').forEach(b => b.onclick = () => toggleStar(b.dataset.star));
   document.getElementById('sort').onchange = e => { sortBy = e.target.value; renderList(); };
   document.getElementById('export').onclick = showExport;
@@ -335,23 +621,74 @@ function renderAll() { renderChips(); renderMap(); if (view === 'list') renderLi
 function setView(v) {
   view = v;
   document.getElementById('list').classList.toggle('show', v === 'list');
+  document.getElementById('recent').classList.toggle('show', v === 'recent');
+  document.getElementById('trips').classList.toggle('show', v === 'trips');
+  document.getElementById('events').classList.toggle('show', v === 'events');
+  if (v === 'events') renderEvents();
+  if (v === 'trips') renderTrips();
+  if (v === 'recent') renderRecent();
   document.querySelectorAll('.nav [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === v));
   close(); renderAll();
   if (v === 'map') setTimeout(() => map.invalidateSize(), 0);
 }
 document.querySelectorAll('.nav [data-nav]').forEach(b => b.onclick = () => b.dataset.nav === 'more' ? showMore() : setView(b.dataset.nav));
 function showMore() {
-  if (view === 'list') setView('map');
+  if (view !== 'map') setView('map');
   open(`<h2>Walkabout</h2>
     <div class="menu">
+      <button onclick="closeSheet();openTrip='';setView('trips')">🧳 Trip lists${load(LS.trips).length ? ' · ' + load(LS.trips).length : ''}</button>
+      <button onclick="logHere()">📍 Log the place I'm at</button>
       <button onclick="showImport()">⬇️ Import from Google Maps</button>
       <button onclick="showExport()">⬆️ Export &amp; save my changes</button>
       <button onclick="location.hash='';setView('list')">☰ All places</button>
+      <button onclick="closeSheet();setView('recent')">🆕 Recently added${pendingCount() ? ' · ' + pendingCount() + ' to review' : ''}</button>
       <button onclick="showInstall()">📲 Add Walkabout to home screen</button>
     </div>
     <div class="meta" style="margin-top:8px">${allPlaces().length} places · ${allCats().length} categories</div>`);
 }
 window.showMore = showMore;
+
+// ---------- recently added: review table with Approve / Remove ----------
+// Imports arrive with review:"pending". Approve / Remove are saved on this device like stars,
+// travel in Export → My changes, and merge_changes.py makes them permanent (Remove deletes the place).
+const reviewable = () => everyPlace().filter(p => p.review).sort((a, b) => (b.added || '').localeCompare(a.added || '') || a.name.localeCompare(b.name));
+const pendingCount = () => reviewable().filter(p => p.review === 'pending').length;
+let recentFilter = 'pending';
+function setReview(id, state) {
+  const seedP = ((SEED && SEED.places) || []).find(p => p.id === id);
+  if (state === 'pending' && seedP && !seedP.review) { // undo of a Remove on a place that was never in the review queue: just drop the override
+    const over = load(LS.over);
+    if (over[id]) { delete over[id].review; if (!Object.keys(over[id]).length) delete over[id]; store(LS.over, over); }
+  } else setField(id, 'review', state);
+  renderRecent();
+}
+window.setReview = setReview;
+function renderRecent() {
+  const all = reviewable(), n = s => all.filter(p => p.review === s).length;
+  if (recentFilter === 'pending' && !n('pending')) recentFilter = 'all';
+  const rows = all.filter(p => recentFilter === 'all' || p.review === recentFilter);
+  const host = u => { try { const x = new URL(u); return x.hostname.replace(/^www\./, '') === 'instagram.com' ? 'Instagram' + (/\/reel\//.test(x.pathname) ? ' reel' : ' post') : x.hostname; } catch (e) { return 'source'; } };
+  const tr = p => `<tr class="${esc(p.review)}">
+      <td class="rname">${esc(p.name)}${p.review !== 'pending' ? `<span class="rbadge ${esc(p.review)}">${p.review === 'approved' ? 'Approved' : 'Removed'}</span>` : ''}
+        <div class="meta">${esc(cat(p.category).label)}${p.added ? ' · added ' + esc(p.added) : ''}</div></td>
+      <td>${esc(p.notes || '')}${p.review_note ? `<div class="rnote">⚠ ${esc(p.review_note)}</div>` : ''}</td>
+      <td><b>${esc(sourceLabel(p))}</b><br>${(p.sources || []).map((u, i, a) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}${a.length > 1 ? ' ' + (i + 1) : ''}</a>`).join('<br>')}</td>
+      <td>${esc(p.address || '')}</td>
+      <td><a href="${gmaps(p)}" target="_blank" rel="noopener">Google Maps</a><br><a href="#${esc(p.id)}" onclick="event.preventDefault();location.hash='';setView('map');showPlace('${esc(p.id)}')">Pin</a></td>
+      <td class="ract">${p.review === 'pending'
+        ? `<button class="ok" onclick="setReview('${esc(p.id)}','approved')">Approve</button> <button class="del" onclick="setReview('${esc(p.id)}','removed')">Remove</button>`
+        : `<button onclick="setReview('${esc(p.id)}','pending')">Undo</button>`}</td></tr>`;
+  document.getElementById('recent').innerHTML = `
+    <div class="rhead"><h1>Recently added</h1>
+      <div class="meta">${n('pending')} to review · ${n('approved')} approved · ${n('removed')} removed. Open the Google Maps link to confirm the match, then Approve or Remove.
+        Choices are saved on this device; Export → My changes makes them permanent.</div></div>
+    <div class="rfilters">${[['pending','To review'],['approved','Approved'],['removed','Removed'],['all','All']].map(([k, l]) =>
+      `<button class="${recentFilter === k ? 'on' : ''}" data-rf="${k}">${l} ${k === 'all' ? all.length : n(k)}</button>`).join('')}
+      <span style="flex:1"></span><button onclick="showExport()">Export…</button></div>
+    ${rows.length ? `<div class="rwrap"><table class="rtable"><thead><tr><th>Name</th><th>What's said about it</th><th>Source</th><th>Address</th><th>Confirm</th><th></th></tr></thead>
+      <tbody>${rows.map(tr).join('')}</tbody></table></div>` : '<div class="empty">Nothing here.</div>'}`;
+  document.querySelectorAll('#recent [data-rf]').forEach(b => b.onclick = () => { recentFilter = b.dataset.rf; renderRecent(); });
+}
 function showInstall() {
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
   open(`<h2>Add to home screen</h2><p>${ios
@@ -364,7 +701,8 @@ window.showInstall = showInstall;
 // ---------- place card ----------
 const sheet = document.getElementById('sheet');
 const open = html => { sheet.innerHTML = '<button class="x" onclick="closeSheet()" aria-label="Close">✕</button>' + html; sheet.classList.add('show'); sheet.scrollTop = 0; };
-const close = () => sheet.classList.remove('show');
+let flowOpen = false; // true while the log / add-place form is on the sheet
+const close = () => { sheet.classList.remove('show'); flowOpen = false; };
 window.closeSheet = close;
 let touchY = null;
 sheet.addEventListener('touchstart', e => { touchY = sheet.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive:true });
@@ -376,9 +714,15 @@ function toggleStar(id) {
   renderAll(); if (shownId === id && sheet.classList.contains('show')) showPlace(id, shownHere, true);
 }
 window.toggleStar = toggleStar;
+window.editCity = id => {
+  const p = allPlaces().find(x => x.id === id);
+  const v = prompt('Which city is this place in? (e.g. Bangkok)', p.city || filter.city || 'Bangkok');
+  if (v == null) return;
+  setField(id, 'city', v.trim()); renderAll(); showPlace(id, shownHere, true);
+};
 function showPlace(id, isHere, keepView) {
   const p = allPlaces().find(x => x.id === id); if (!p) return;
-  shownId = id; shownHere = !!isHere;
+  shownId = id; shownHere = !!isHere; flowOpen = false;
   if (view === 'list' && !keepView) setView('map');
   const c = cat(p.category), d = me ? fmtDist(dist(me, p)) + ' away' : '';
   open(`
@@ -386,31 +730,100 @@ function showPlace(id, isHere, keepView) {
     <h2><span class="dot" style="background:${c.color};width:12px;height:12px"></span>${esc(p.name)}
       <button class="star ${p.starred ? 'is' : ''}" onclick="toggleStar('${esc(p.id)}')" title="Star">${p.starred ? '★' : '☆'}</button></h2>
     <div class="row" style="margin-top:4px"><select class="inline" id="p-cat" data-prev="${esc(p.category)}">${catOptions(p.category)}</select>
-      <span class="meta">${p.city ? esc(p.city) : ''}${d ? ' · ' + d : ''}</span></div>
+      <button class="citybtn" onclick="editCity('${esc(p.id)}')" title="Change city">${p.city ? esc(p.city) : 'Set city'} ✎</button>
+      <span class="meta">${d}</span></div>
+    <div class="seg" role="group" aria-label="Status">${Object.keys(STATUSES).map(k =>
+      `<button class="${statusOf(p) === k ? 'on' : ''}" onclick="setStatus('${esc(p.id)}','${k}')">${k === 'visited' ? '✓ ' : ''}${STATUSES[k]}</button>`).join('')}</div>
+    ${p.closed ? '<div style="margin-top:8px"><span class="closed">Permanently closed</span></div>' : ''}
     ${p.address ? `<div class="meta" style="margin-top:6px">${esc(p.address)}</div>` : ''}
-    ${p.notes ? `<p>${esc(p.notes)}</p>` : ''}
-    ${(p.tags||[]).length && p.imported_from ? `<div class="meta">📋 ${p.tags.map(esc).join(' · ')}</div>` : ''}
+    ${p.notes ? `<p style="white-space:pre-line">${esc(p.notes)}</p>` : ''}
+    ${p.visited ? `<div class="meta" style="margin-top:6px">✓ Visited ${esc(new Date(p.visited + 'T12:00:00').toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short', year:'numeric' }))}</div>` : ''}
+    <div class="meta" style="margin-top:6px">Source: <b>${esc(sourceLabel(p))}</b>${sourceOf(p) === 'instagram' ? (p.sources || []).filter(u => /instagram\.com/.test(u)).map((u, i, a) =>
+      ` · <a href="${esc(u)}" target="_blank" rel="noopener">open the post${a.length > 1 ? ' ' + (i + 1) : ''}</a>`).join('') : ''}${p.added ? ' · added ' + esc(p.added) : ''}</div>
+    ${tagsOf(p).length ? `<div class="tags">${tagsOf(p).map(t => `<button class="tag" data-tag="${esc(t)}"># ${esc(t)}</button>`).join('')}</div>` : ''}
     ${p.coords_precision === 'approximate' ? '<div class="meta">📍 Pin is approximate. “Open in Google Maps” goes to the exact place.</div>' : ''}
+    ${eventsOf(p).map(e => `<div class="recur">🔁 ${e.own ? '' : esc(e.title) + ': '}${esc(e.text)}${evOn(e, new Date()) ? ' <b>· On today</b>' : ''}</div>`).join('')}
     ${p.hours ? `<div class="meta">🕒 ${esc(p.hours)}</div>` : ''}
     ${(p.sources||[]).length ? `<div class="meta">${p.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname)}</a>`).join(' · ')}</div>` : ''}
     <div class="row">
       <a href="${gmaps(p)}" target="_blank" rel="noopener"><button class="primary">Open in Google Maps</button></a>
       <a href="${gdirections(p)}" target="_blank" rel="noopener"><button>Directions</button></a>
       <button onclick="sharePlace('${esc(p.id)}')">Share</button>
-      ${isLocal(p.id) ? `<button onclick="removePlace('${esc(p.id)}')">Delete</button>` : ''}
+      <button onclick="pickTrip('${esc(p.id)}')">🧳 Trip list${tripsWith(p.id) ? ' · ' + tripsWith(p.id) : ''}</button>
+      <button onclick="editPlace('${esc(p.id)}')">✎ Edit</button>
+      ${isLocal(p.id) ? `<button onclick="removePlace('${esc(p.id)}')">Delete</button>` : `<button class="del" onclick="hidePlace('${esc(p.id)}')">Remove</button>`}
     </div>`);
+  sheet.querySelectorAll('button.tag').forEach(b => b.onclick = () => showTag(b.dataset.tag));
   pickCategory(document.getElementById('p-cat'), cid => { setField(p.id, 'category', cid); renderAll(); showPlace(p.id, isHere, true); });
   if (view === 'map') { // keep the pin visible above the bottom sheet
     const pt = map.project([p.lat, p.lng], map.getZoom()).add([0, Math.min(sheet.offsetHeight, innerHeight * 0.6) / 2]);
     map.panTo(map.unproject(pt, map.getZoom()));
   }
 }
+// Edit a place's name, address, comment and Google link. Saved on this device like stars; travels in Export → My changes.
+window.editPlace = id => {
+  const p = allPlaces().find(x => x.id === id); if (!p) return;
+  const here = shownHere;
+  flowOpen = true;
+  open(`<h2>Edit place</h2>
+    <label>Name<input id="e-name" value="${esc(p.name)}"></label>
+    <label>Address / floor<input id="e-addr" value="${esc(p.address || '')}"></label>
+    <label>Comment (what this place is, why it matters)<textarea id="e-notes" rows="5">${esc(p.notes || '')}</textarea></label>
+    <div class="row" style="margin-top:6px"><button class="mic" id="e-mic" type="button">🎤 Dictate</button><span class="meta" id="e-mic-hint" style="flex:1"></span></div>
+    <label>Tags (separate with commas, e.g. superlocal)<input id="e-tags" autocapitalize="off" autocomplete="off" value="${esc(tagsOf(p).join(', '))}"></label>
+    <label>Google Maps link<input id="e-gurl" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="Paste the share link of the exact listing" value="${esc(p.google_maps_url || '')}"></label>
+    <div class="row"><button class="primary" id="e-save">Save</button><button id="e-cancel">Cancel</button></div>`);
+  const stopMic = wireDictation(document.getElementById('e-mic'), document.getElementById('e-notes'), document.getElementById('e-mic-hint'));
+  document.getElementById('e-cancel').onclick = () => { stopMic(); showPlace(id, here, true); };
+  document.getElementById('e-save').onclick = () => {
+    const nameEl = document.getElementById('e-name'), name = nameEl.value.trim();
+    if (!name) { nameEl.focus(); nameEl.style.borderColor = '#b42318'; return; }
+    stopMic();
+    const next = { name, address: document.getElementById('e-addr').value.trim(), notes: document.getElementById('e-notes').value.trim() };
+    const gurl = document.getElementById('e-gurl').value.trim();
+    if (!gurl || /^https?:\/\//i.test(gurl)) next.google_maps_url = gurl;
+    for (const k in next) if ((p[k] || '') !== next[k]) setField(id, k, next[k]);
+    const typed = [...new Set(document.getElementById('e-tags').value.split(',').map(t => t.trim()).filter(Boolean))];
+    const newTags = (p.tags || []).filter(t => HIDDEN_TAGS.test(t)).concat(typed);
+    if (JSON.stringify(newTags) !== JSON.stringify(p.tags || [])) setField(id, 'tags', newTags);
+    renderAll(); showPlace(id, here, true);
+  };
+};
 window.sharePlace = async id => {
   const p = allPlaces().find(x => x.id === id);
   const url = gmaps(p), text = `${p.name}${p.notes ? ' — ' + p.notes.split('. ')[0] : ''}`;
   if (navigator.share) { try { await navigator.share({ title:p.name, text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   await navigator.clipboard.writeText(`${p.name}\n${url}`);
   alert('Google Maps link copied');
+};
+// Remove with an Undo toast (used by the list's swipe action). Same effect as the card's Remove / Delete buttons.
+let toastTimer = null;
+function toast(msg, action, onAction) {
+  const t = document.getElementById('toast'), b = document.getElementById('toast-act');
+  document.getElementById('toast-msg').textContent = msg; b.textContent = action;
+  b.onclick = () => { t.classList.remove('show'); onAction(); };
+  t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 7000);
+}
+function removeWithUndo(id) {
+  const p = allPlaces().find(x => x.id === id); if (!p) return;
+  let undo;
+  if (isLocal(id)) {
+    const obj = load(LS.places).find(x => x.id === id);
+    store(LS.places, load(LS.places).filter(x => x.id !== id));
+    undo = () => store(LS.places, load(LS.places).concat(obj));
+  } else {
+    setField(id, 'review', 'removed');
+    undo = () => { const over = load(LS.over); if (over[id]) { delete over[id].review; if (!Object.keys(over[id]).length) delete over[id]; store(LS.over, over); } };
+  }
+  renderAll();
+  toast(`Removed “${p.name}”`, 'Undo', () => { undo(); renderAll(); });
+}
+// Remove a place that came from the shared database: hidden on this device right away (undo under More → Recently added → Removed),
+// deleted for good when Export → My changes is merged.
+window.hidePlace = id => {
+  const p = allPlaces().find(x => x.id === id); if (!p) return;
+  if (!confirm(`Remove “${p.name}” from Walkabout?\n\nYou can undo this under More → Recently added → Removed.`)) return;
+  setField(id, 'review', 'removed'); close(); renderAll();
 };
 window.removePlace = id => { store(LS.places, load(LS.places).filter(p => p.id !== id)); close(); renderAll(); };
 
@@ -423,7 +836,7 @@ function onPos(pos) {
   } else meMarker.setLatLng([me.lat, me.lng]);
   const nearest = allPlaces().map(p => ({ p, d:dist(me, p) })).sort((a,b) => a.d - b.d)[0];
   if (nearest && nearest.d <= NEAR_METERS) {
-    if (nearShownId !== nearest.p.id) { nearShownId = nearest.p.id; showPlace(nearest.p.id, true); if (navigator.vibrate) navigator.vibrate(80); }
+    if (nearShownId !== nearest.p.id && !(flowOpen && sheet.classList.contains('show'))) { nearShownId = nearest.p.id; showPlace(nearest.p.id, true); if (navigator.vibrate) navigator.vibrate(80); }
   } else nearShownId = null;
   if (view === 'list') renderList();
 }
@@ -455,15 +868,19 @@ async function search(q) {
 function addForm(seed) {
   const auto = seed.category || classify({ name: seed.name, osmType: seed.osmType, osmClass: seed.osmClass, text: seed.text });
   if (view === 'list') setView('map');
-  open(`<h2>New place</h2>
-    <label>Name<input id="f-name" value="${esc(seed.name)}"></label>
+  flowOpen = true;
+  open(`<h2>${esc(seed.title || 'New place')}</h2>
+    <label>Name<input id="f-name" value="${esc(seed.name)}" placeholder="Name of the place"></label>
     <label>Category <span id="f-auto">(auto: ${esc(cat(auto).label)})</span><select id="f-cat" data-prev="${esc(auto)}">${catOptions(auto)}</select></label>
     <label>Address / floor<input id="f-addr" value="${esc(seed.address || '')}"></label>
-    <label>Notes<textarea id="f-notes" rows="3" placeholder="What makes it good, what to order"></textarea></label>
+    <label>${seed.logged ? 'What is this place? (your comment)' : 'Notes'}<textarea id="f-notes" rows="3" placeholder="${seed.logged ? 'Why it is worth remembering, who you met, what to order' : 'What makes it good, what to order'}"></textarea></label>
+    <div class="row" style="margin-top:6px"><button class="mic" id="f-mic" type="button">🎤 Dictate</button><span class="meta" id="f-mic-hint" style="flex:1"></span></div>
+    <label>Google Maps link (optional)<input id="f-gurl" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="Paste the share link of the exact listing"></label>
+    ${seed.gcheck ? `<div class="meta" style="margin-top:4px"><a class="gl" href="${esc(seed.gcheck)}" target="_blank" rel="noopener">Check this spot on Google Maps ↗</a></div>` : ''}
     <div class="row"><button class="star" id="f-star" title="Star">☆</button><span class="meta">Pin: ${seed.lat.toFixed(5)}, ${seed.lng.toFixed(5)} — drag the marker to adjust</span></div>
     <div class="row"><button class="primary" id="f-save">Save</button><button onclick="cancelAdd()">Cancel</button></div>`);
   const tmp = L.marker([seed.lat, seed.lng], { draggable:true }).addTo(map);
-  map.setView([seed.lat, seed.lng], 17);
+  try { map.setView([seed.lat, seed.lng], 17); } catch (e) {}
   const sel = document.getElementById('f-cat');
   let touched = false;
   pickCategory(sel, cid => { touched = true; sel.innerHTML = catOptions(cid); sel.dataset.prev = cid; document.getElementById('f-auto').textContent = ''; });
@@ -475,15 +892,21 @@ function addForm(seed) {
   let starred = false;
   const sb = document.getElementById('f-star');
   sb.onclick = () => { starred = !starred; sb.textContent = starred ? '★' : '☆'; sb.classList.toggle('is', starred); };
-  window.cancelAdd = () => { map.removeLayer(tmp); close(); };
+  const stopMic = wireDictation(document.getElementById('f-mic'), document.getElementById('f-notes'), document.getElementById('f-mic-hint'));
+  if (seed.logged && !seed.name) document.getElementById('f-name').focus();
+  window.cancelAdd = () => { stopMic(); map.removeLayer(tmp); close(); };
   document.getElementById('f-save').onclick = () => {
-    const ll = tmp.getLatLng(), name = document.getElementById('f-name').value.trim();
-    if (!name) return;
+    const ll = tmp.getLatLng(), nameEl = document.getElementById('f-name'), name = nameEl.value.trim();
+    if (!name) { nameEl.focus(); nameEl.style.borderColor = '#b42318'; return; }
+    stopMic();
+    const gurl = document.getElementById('f-gurl').value.trim();
     const today = new Date().toISOString().slice(0,10);
     const p = { id: slug(name) + '-' + Date.now().toString(36).slice(-4), name, category: sel.value === '__new' ? 'other' : sel.value,
       city: seed.city || '', country: seed.country || '', address: document.getElementById('f-addr').value.trim(),
-      lat:+ll.lat.toFixed(6), lng:+ll.lng.toFixed(6), coords_precision:'exact', notes: document.getElementById('f-notes').value.trim(),
+      lat:+ll.lat.toFixed(6), lng:+ll.lng.toFixed(6), coords_precision: seed.precision || 'exact', notes: document.getElementById('f-notes').value.trim(),
       tags:[], sources:[], starred, visited: today, added: today };
+    if (/^https?:\/\//i.test(gurl)) { p.google_maps_url = gurl; p.sources = [gurl]; }
+    p.source = seed.logged ? 'gps-log' : 'manual'; p.status = seed.logged ? 'visited' : 'identified';
     store(LS.places, load(LS.places).concat(p)); map.removeLayer(tmp); document.getElementById('q').value = ''; renderAll(); showPlace(p.id);
   };
 }
@@ -496,7 +919,7 @@ document.getElementById('go').onclick = async () => {
   open('<div class="meta">Searching…</div>');
   let res = [];
   try { res = await search(q); } catch (e) {}
-  const items = res.map((r, i) => `<div class="result" data-i="${i}"><b>${cat(classify({ name:r.name || '', osmType:r.type, osmClass:r.category })).icon} ${esc(r.name || r.display_name.split(',')[0])}</b><div class="meta">${esc(r.display_name)}</div></div>`).join('');
+  const items = res.map((r, i) => `<div class="result" data-i="${i}"><b>${esc(r.name || r.display_name.split(',')[0])}</b><div class="meta">${esc(r.display_name)}</div></div>`).join('');
   open(`<h2>Pick a match for “${esc(q)}”</h2>${items || '<div class="meta">No match on OpenStreetMap.</div>'}
     <div class="row">${me ? '<button id="use-here">Use my current location</button>' : ''}<button id="use-center">Place at map center</button></div>`);
   sheet.querySelectorAll('.result').forEach(el => el.onclick = () => {
@@ -509,6 +932,132 @@ document.getElementById('go').onclick = async () => {
   document.getElementById('use-center').onclick = () => { const c = map.getCenter(); addForm({ name:q, lat:c.lat, lng:c.lng }); };
 };
 document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('go').click(); });
+
+// ---------- dictation (speech-to-text into a textarea) ----------
+function wireDictation(btn, ta, hint) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { btn.style.display = 'none'; hint.textContent = 'To dictate, tap the 🎤 on your keyboard.'; return () => {}; }
+  let rec = null, base = '';
+  const stop = () => { if (rec) { try { rec.stop(); } catch (e) {} } };
+  btn.onclick = () => {
+    if (rec) return stop();
+    rec = new SR(); rec.lang = navigator.language || 'en-US'; rec.interimResults = true; rec.continuous = true;
+    base = ta.value.trim() ? ta.value.trim() + ' ' : '';
+    rec.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + ' ';
+      ta.value = base + t.replace(/\s+/g, ' ').trim(); ta.dispatchEvent(new Event('input')); };
+    rec.onerror = e => { hint.textContent = e.error === 'not-allowed' || e.error === 'service-not-allowed'
+      ? 'Microphone is blocked here. Tap the 🎤 on your keyboard instead.' : 'Dictation stopped. Tap Dictate to continue, or use the keyboard 🎤.'; };
+    rec.onend = () => { rec = null; btn.classList.remove('rec'); btn.textContent = '🎤 Dictate'; if (hint.textContent === 'Listening…') hint.textContent = ''; };
+    try { rec.start(); btn.classList.add('rec'); btn.textContent = '■ Stop'; hint.textContent = 'Listening…'; }
+    catch (e) { rec = null; hint.textContent = 'Dictation is not available. Tap the 🎤 on your keyboard instead.'; }
+  };
+  return stop;
+}
+
+// ---------- log the place I'm at: GPS fix → nearby places → "is this where you are?" → comment ----------
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const POI_KEYS = ['amenity', 'shop', 'tourism', 'leisure', 'craft', 'office', 'healthcare'];
+const LOG_SAVED_M = 80;
+// Google Maps opened at this exact spot, searching for the name: the link the user checks before confirming.
+const gcheck = (name, pos) => name
+  ? `https://www.google.com/maps/search/${encodeURIComponent(name)}/@${pos.lat.toFixed(6)},${pos.lng.toFixed(6)},19z`
+  : `https://www.google.com/maps/search/?api=1&query=${pos.lat.toFixed(6)},${pos.lng.toFixed(6)}`;
+const getFix = () => new Promise((res, rej) => {
+  if (!navigator.geolocation) return rej(new Error('location is not available in this browser'));
+  navigator.geolocation.getCurrentPosition(p => res({ lat:p.coords.latitude, lng:p.coords.longitude, acc:p.coords.accuracy }), rej,
+    { enableHighAccuracy:true, timeout:20000, maximumAge:5000 });
+});
+async function fetchJSON(url, opts = {}, ms = 9000) {
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
+  try { const r = await fetch(url, { ...opts, signal: ac.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+  finally { clearTimeout(t); }
+}
+const poiSort = (a, b) => a.d - b.d;
+async function photonPOIs(pos, radius) { // Photon (komoot): fast reverse lookup that returns several OpenStreetMap features around a point
+  const j = await fetchJSON(`https://photon.komoot.io/reverse?lat=${pos.lat}&lon=${pos.lng}&radius=${(radius / 1000).toFixed(3)}&limit=25&lang=en`, {}, 7000);
+  return (j.features || []).map(ft => {
+    const p = ft.properties || {}, c = (ft.geometry || {}).coordinates || [];
+    if (!p.name || c.length < 2 || !(POI_KEYS.includes(p.osm_key) || p.osm_key === 'building')) return null;
+    const lat = c[1], lng = c[0];
+    return { name: p.name, search: p.name, lat, lng, osmClass: p.osm_key, osmType: p.osm_value,
+      kind: p.osm_key === 'building' ? 'building' : String(p.osm_value || '').replace(/_/g, ' '),
+      address: [p.housenumber, p.street].filter(Boolean).join(' '), text: [p.osm_value, p.osm_key].join(' '), d: dist(pos, { lat, lng }) };
+  }).filter(c => c && c.d <= radius).sort(poiSort);
+}
+async function overpassPOIs(pos, radius) {
+  const q = `[out:json][timeout:6];nwr(around:${radius},${pos.lat},${pos.lng})[name][~"^(${POI_KEYS.join('|')})$"~"."];out center tags 40;`;
+  const j = await fetchJSON(OVERPASS[0] + '?data=' + encodeURIComponent(q), {}, 7000);
+  return (j.elements || []).map(e => {
+    const t = e.tags || {}, lat = e.lat ?? (e.center && e.center.lat), lng = e.lon ?? (e.center && e.center.lon);
+    if (lat == null || lng == null) return null;
+    const en = t['name:en'], local = t.name, key = POI_KEYS.find(k => t[k]);
+    return { name: en && local && en !== local ? `${en} (${local})` : (en || local), search: en || local, lat, lng,
+      osmClass: key, osmType: t[key], kind: String(t[key] || '').replace(/_/g, ' '),
+      address: [[t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t.level ? 'level ' + t.level : ''].filter(Boolean).join(', '),
+      text: [t.cuisine, t.description, t.amenity, t.shop, t.leisure, t.tourism].filter(Boolean).join(' '), d: dist(pos, { lat, lng }) };
+  }).filter(Boolean).sort(poiSort);
+}
+async function nearbyPOIs(pos, radius) { // null = both lookups failed, [] = nothing named here
+  try { return await photonPOIs(pos, radius); } catch (e) {}
+  try { return await overpassPOIs(pos, radius); } catch (e) {}
+  return null;
+}
+async function reverseGeo(pos) {
+  try {
+    const j = await fetchJSON(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&lat=${pos.lat}&lon=${pos.lng}`, { headers:{ 'Accept-Language':'en' } }, 7000);
+    const a = j.address || {};
+    return { address: [[a.house_number, a.road].filter(Boolean).join(' '), a.suburb || a.neighbourhood || a.quarter].filter(Boolean).join(', '),
+      city: a.city || a.town || a.village || a.state || '', country: a.country || '' };
+  } catch (e) { return { address:'', city:'', country:'' }; }
+}
+async function logHere(fixed) {
+  if (view !== 'map') setView('map');
+  flowOpen = true;
+  open('<h2>Log this place</h2><div class="meta">Finding where you are…</div>');
+  let pos;
+  try { pos = fixed || await getFix(); }
+  catch (e) {
+    return open(`<h2>Log this place</h2><p>Could not get your location${e && e.message ? ' (' + esc(e.message) + ')' : ''}.</p>
+      <div class="meta">Allow location for Walkabout in your browser settings, then try again.</div>
+      <div class="row"><button class="primary" onclick="logHere()">Try again</button></div>`);
+  }
+  try { map.setView([pos.lat, pos.lng], 18); } catch (e) {} // the basemap may still be loading; the lookup does not need it
+  const radius = Math.round(Math.max(60, Math.min((pos.acc || 30) * 1.5, 150)));
+  try {
+    open(`<h2>Log this place</h2><div class="meta">Got your position (±${Math.round(pos.acc || 0)} m). Looking up what is here…</div>`);
+    const [pois, geo] = await Promise.all([nearbyPOIs(pos, radius), reverseGeo(pos)]);
+    showCandidates(pos, pois, geo, radius);
+  } catch (e) {
+    open(`<h2>Log this place</h2><p>Something went wrong while looking up this spot.</p><div class="meta">${esc(e && e.message || e)}</div>
+      <div class="row"><button class="primary" onclick="logHere()">Try again</button></div>`);
+  }
+}
+window.logHere = logHere;
+function showCandidates(pos, pois, geo, radius) {
+  const saved = allPlaces().map(p => ({ p, d: dist(pos, p) })).filter(x => x.d <= LOG_SAVED_M).sort((a, b) => a.d - b.d).slice(0, 3);
+  const list = (pois || []).slice(0, 8), top = list[0], rest = list.slice(1);
+  const sub = c => [c.kind, fmtDist(c.d) + ' away', c.address].filter(Boolean).map(esc).join(' · ');
+  open(`<h2>${top ? 'Is this where you are?' : 'Log this place'}</h2>
+    <div class="meta">GPS ±${Math.round(pos.acc || 0)} m${geo.address ? ' · ' + esc(geo.address) : ''}${geo.city ? ' · ' + esc(geo.city) : ''}</div>
+    ${saved.map(x => `<div class="cand saved" data-saved="${esc(x.p.id)}"><b>${esc(x.p.name)}</b><div class="meta">Already in Walkabout · ${fmtDist(x.d)} away · tap to open</div></div>`).join('')}
+    ${top ? `<div class="cand best"><b>${esc(top.name)}</b><div class="meta">${sub(top)}</div>
+      <a class="gl" href="${esc(gcheck(top.search, top))}" target="_blank" rel="noopener">Check on Google Maps ↗</a>
+      <div class="row"><button class="primary" id="c-yes">Yes, this is it</button></div></div>` : ''}
+    ${rest.length ? `<div class="meta" style="margin-top:12px">Or one of these nearby:</div>` + rest.map((c, i) => `<div class="result" data-i="${i + 1}"><div><b>${esc(c.name)}</b>
+      <div class="meta">${sub(c)}</div></div><a class="gl" href="${esc(gcheck(c.search, c))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google ↗</a></div>`).join('') : ''}
+    ${pois === null ? '<div class="meta" style="margin-top:10px">The place lookup could not be reached. You can still log this spot by name.</div>'
+      : !list.length ? `<div class="meta" style="margin-top:10px">No named place found within ${radius} m. Name it yourself and it is pinned at your position.</div>` : ''}
+    <div class="row"><button id="c-none" class="${top ? '' : 'primary'}">${top ? 'None of these' : 'Name this place'}</button>
+      <a href="${esc(gcheck('', pos))}" target="_blank" rel="noopener"><button>See this spot on Google Maps</button></a></div>`);
+  const pick = c => addForm({ title:'Log this place', logged:true, name:c.name, lat:c.lat, lng:c.lng, address:c.address || geo.address, city:geo.city, country:geo.country,
+    osmType:c.osmType, osmClass:c.osmClass, text:c.text, gcheck:gcheck(c.search, c) });
+  const yes = document.getElementById('c-yes'); if (yes) yes.onclick = () => pick(top);
+  sheet.querySelectorAll('.result').forEach(el => el.onclick = () => pick(list[+el.dataset.i]));
+  sheet.querySelectorAll('[data-saved]').forEach(el => el.onclick = () => showPlace(el.dataset.saved, true));
+  document.getElementById('c-none').onclick = () => addForm({ title:'Log this place', logged:true, name:'', lat:pos.lat, lng:pos.lng, address:geo.address, city:geo.city,
+    country:geo.country, gcheck:gcheck('', pos), precision: (pos.acc || 0) > 25 ? 'approximate' : 'exact' });
+}
+document.getElementById('logbtn').onclick = () => logHere();
 
 // ---------- export ----------
 function download(name, mime, body) {
@@ -525,11 +1074,11 @@ function toKML(ps) {
 }
 function toCSV(ps) {
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  return ['name,category,starred,address,city,latitude,longitude,notes,google_maps_url']
-    .concat(ps.map(p => [p.name, cat(p.category).label, p.starred ? 'yes' : '', p.address, p.city, p.lat, p.lng, p.notes, gmaps(p)].map(q).join(','))).join('\n');
+  return ['name,category,starred,address,city,latitude,longitude,notes,google_maps_url,source,status,added']
+    .concat(ps.map(p => [p.name, cat(p.category).label, p.starred ? 'yes' : '', p.address, p.city, p.lat, p.lng, p.notes, gmaps(p), sourceLabel(p), STATUSES[statusOf(p)], p.added].map(q).join(','))).join('\n');
 }
 function showExport() {
-  if (view === 'list') setView('map');
+  if (view !== 'map') setView('map');
   const nChanges = load(LS.places).length + Object.keys(load(LS.over)).length + load(LS.cats).length;
   open(`<h2>Export</h2>
     <div class="row">
@@ -542,7 +1091,7 @@ function showExport() {
   document.getElementById('x-kml').onclick = () => download('walkabout.kml', 'application/vnd.google-earth.kml+xml', toKML(allPlaces()));
   document.getElementById('x-csv').onclick = () => download('walkabout.csv', 'text/csv', toCSV(allPlaces()));
   document.getElementById('x-json').onclick = () => download('walkabout-changes.json', 'application/json',
-    JSON.stringify({ exported: new Date().toISOString(), new_places: load(LS.places), edits: load(LS.over), new_categories: load(LS.cats) }, null, 2));
+    JSON.stringify({ exported: new Date().toISOString(), new_places: load(LS.places), edits: load(LS.over), new_categories: load(LS.cats), trip_lists: load(LS.trips) }, null, 2));
 }
 
 // ---------- import from Google Takeout ----------
@@ -677,7 +1226,7 @@ function showImport() {
         city: (geo && geo.city) || '', country: (geo && geo.country) || m.country || '', address: m.address || (geo && geo.address) || '',
         lat: +(m.lat || geo.lat).toFixed(6), lng: +(m.lng || geo.lng).toFixed(6), coords_precision: m.lat ? 'exact' : 'approximate',
         google_maps_url: m.url || undefined, notes: m.note || '', tags: [...new Set(listTags.concat(m.tags))], sources: [],
-        starred: !!m.starred, visited: null, added: today, imported_from: 'google-takeout' };
+        starred: !!m.starred, visited: null, added: today, imported_from: 'google-takeout', source: 'google-import' };
       added.push(p);
     }
     store(LS.places, load(LS.places).concat(added)); fitted = false; renderAll();
@@ -692,11 +1241,16 @@ function showImport() {
   };
 }
 
-// deep links: #<place-id> opens a place, #list opens the list
+// deep links: #<place-id> opens a place, #list opens the list, #log logs the place you are at, #log@<lat>,<lng> logs given coordinates
 renderAll();
 const hash = decodeURIComponent(location.hash.slice(1));
 if (hash === 'list') setView('list');
+else if (hash === 'recent') setView('recent');
+else if (hash === 'trips') setView('trips');
+else if (hash === 'events') setView('events');
 else if (hash === 'import') showImport();
+else if (hash === 'log') logHere();
+else if (/^log@-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(hash)) { const [la, lo] = hash.slice(4).split(',').map(Number); logHere({ lat:la, lng:lo, acc:20 }); }
 else if (hash) showPlace(hash);
 </script>
 <script src="events.js"></script>

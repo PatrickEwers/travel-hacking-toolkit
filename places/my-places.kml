@@ -1,23 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>My Places</name>
-<Style id="cat-nightclub"><IconStyle><color>fff72f7b</color></IconStyle></Style>
-<Style id="cat-bar"><IconStyle><color>ff0c59e8</color></IconStyle></Style>
-<Style id="cat-rooftop-bar"><IconStyle><color>ff5c25c2</color></IconStyle></Style>
-<Style id="cat-restaurant"><IconStyle><color>ff6c33d6</color></IconStyle></Style>
-<Style id="cat-street-food"><IconStyle><color>ff008cf0</color></IconStyle></Style>
-<Style id="cat-cafe"><IconStyle><color>ff3a5b8d</color></IconStyle></Style>
-<Style id="cat-market"><IconStyle><color>ff449e2f</color></IconStyle></Style>
-<Style id="cat-mall"><IconStyle><color>ffd67e1c</color></IconStyle></Style>
-<Style id="cat-temple"><IconStyle><color>ff009ff5</color></IconStyle></Style>
-<Style id="cat-museum"><IconStyle><color>fffa7c5c</color></IconStyle></Style>
-<Style id="cat-park"><IconStyle><color>ff4db237</color></IconStyle></Style>
-<Style id="cat-spa"><IconStyle><color>ff86b812</color></IconStyle></Style>
-<Style id="cat-hotel"><IconStyle><color>ff575049</color></IconStyle></Style>
-<Style id="cat-activity"><IconStyle><color>ff85720b</color></IconStyle></Style>
-<Style id="cat-sight"><IconStyle><color>ff4d1ea6</color></IconStyle></Style>
-<Style id="cat-destination"><IconStyle><color>ffc74f36</color></IconStyle></Style>
-<Style id="cat-other"><IconStyle><color>ff968e86</color></IconStyle></Style>
+<Style id="cat-nightclub"><IconStyle><color>ff3c3b0b</color></IconStyle></Style>
+<Style id="cat-bar"><IconStyle><color>ff4f5114</color></IconStyle></Style>
+<Style id="cat-rooftop-bar"><IconStyle><color>ff64661d</color></IconStyle></Style>
+<Style id="cat-restaurant"><IconStyle><color>ff7c7a2a</color></IconStyle></Style>
+<Style id="cat-social-restaurant"><IconStyle><color>ff706b22</color></IconStyle></Style>
+<Style id="cat-street-food"><IconStyle><color>ff8e8f3b</color></IconStyle></Style>
+<Style id="cat-cafe"><IconStyle><color>ffa0a355</color></IconStyle></Style>
+<Style id="cat-market"><IconStyle><color>ff84964f</color></IconStyle></Style>
+<Style id="cat-mall"><IconStyle><color>ff9dae6f</color></IconStyle></Style>
+<Style id="cat-temple"><IconStyle><color>ff6f6035</color></IconStyle></Style>
+<Style id="cat-museum"><IconStyle><color>ff86774b</color></IconStyle></Style>
+<Style id="cat-park"><IconStyle><color>ff8a9c5c</color></IconStyle></Style>
+<Style id="cat-spa"><IconStyle><color>ffaebd8d</color></IconStyle></Style>
+<Style id="cat-hotel"><IconStyle><color>ff88856c</color></IconStyle></Style>
+<Style id="cat-activity"><IconStyle><color>ff777f2f</color></IconStyle></Style>
+<Style id="cat-sight"><IconStyle><color>ff9c8e63</color></IconStyle></Style>
+<Style id="cat-destination"><IconStyle><color>ffa2a08b</color></IconStyle></Style>
+<Style id="cat-other"><IconStyle><color>ffb8b7a9</color></IconStyle></Style>
 <Folder><name>Nightclub</name>
+<Placemark><name>GOT Bangkok</name><styleUrl>#cat-nightclub</styleUrl><description>Nightclub
+97 Soi Sukhumvit 24, Khlong Tan, Khlong Toei, Bangkok 10110
+Club on Sukhumvit 24 pitched as the hottest nightlife spot right now and a place to meet people; one reel says to dress in a colour code on Thursdays. About 1,000 THB+ per person, 7 PM to 3 AM.
+https://www.google.com/maps/search/?api=1&amp;query=GOT%20Bangkok&amp;query_place_id=ChIJ6VzCdgCf4jARkcvAJ90K9fs</description><Point><coordinates>100.5663225,13.7221705,0</coordinates></Point></Placemark>
+<Placemark><name>MIRA CLUB BANGKOK</name><styleUrl>#cat-nightclub</styleUrl><description>Nightclub
+19 Soi Sukhumvit 11, Khlong Toei Nuea, Watthana, Bangkok 10110
+Red-lit club on Sukhumvit 11 that the reel calls the hottest club in Thailand right now.
+https://www.google.com/maps/search/?api=1&amp;query=MIRA%20CLUB%20BANGKOK&amp;query_place_id=ChIJ46lNIG2f4jAR63rNwzA6U1Y</description><Point><coordinates>100.5564524,13.7429081,0</coordinates></Point></Placemark>
+<Placemark><name>Pink Bangkok (Staybridge Suites Sukhumvit)</name><styleUrl>#cat-nightclub</styleUrl><description>Nightclub
+Staybridge Suites Bangkok Sukhumvit, 89/8-9 Soi Sukhumvit 24, Khlong Tan, Khlong Toei, Bangkok 10110
+Afro night by @pink.bangkok at the Staybridge Suites on Sukhumvit 24.
+https://www.google.com/maps/search/?api=1&amp;query=Pink%20Bangkok%20%28Staybridge%20Suites%20Sukhumvit%29&amp;query_place_id=ChIJB0p22Kuf4jAR743ZZu4Kzmk</description><Point><coordinates>100.567502,13.7249877,0</coordinates></Point></Placemark>
 <Placemark><name>APT 101 Club</name><styleUrl>#cat-nightclub</styleUrl><description>Nightclub
 3rd Floor, 233 Sukhumvit Rd, Khlong Toei Nuea, Watthana, Bangkok 10110
 Nightclub on the 3rd floor at 233 Sukhumvit Road, between Nana and Asok. Google rating 4.7 from about 1,000 reviews.
@@ -87,14 +100,60 @@ https://www.google.com/maps/place/1G+(%E3%83%AF%E3%83%B3%E3%82%B8%E3%83%BC)/data
 Japan, 〒604-8023 Kyoto, Nakagyo Ward, Bizenjimachō, 309- 4 HKビル ３Ｆ
 Research Reddit
 https://www.google.com/maps/place/kazubar/data=!4m2!3m1!1s0x60010894e7fabebf:0x24c7155036c99985</description><Point><coordinates>135.769831,35.005856,0</coordinates></Point></Placemark>
+<Placemark><name>Don't Open The Fridge</name><styleUrl>#cat-bar</styleUrl><description>Bar
+26/4 Soi Sukhumvit 11, Khlong Toei Nuea, Watthana, Bangkok 10110
+Speakeasy you enter through a fridge door; one reel calls it among the coolest bars in the city.
+https://www.google.com/maps/search/?api=1&amp;query=Don%27t%20Open%20The%20Fridge&amp;query_place_id=ChIJxzg-EcGf4jARoOp3PwuD2eI</description><Point><coordinates>100.5568853,13.7446308,0</coordinates></Point></Placemark>
+<Placemark><name>Nagisa Snack bar &amp; Karaoke</name><styleUrl>#cat-bar</styleUrl><description>Bar
+1st Floor, Young Place Building, Soi Sukhumvit 23, Khlong Toei Nuea, Watthana, Bangkok 10110
+The place my Thai friend once brought me to because she manages the bar.
+https://maps.app.goo.gl/2bDJfeao6aTkLcWc7</description><Point><coordinates>100.565446,13.740484,0</coordinates></Point></Placemark>
+<Placemark><name>เสียว อวี่ (Xiao Yu) New Bar</name><styleUrl>#cat-bar</styleUrl><description>Bar
+424 Maitri Chit Rd, Pom Prap, Pom Prap Sattru Phai, Bangkok 10100
+Karaoke bar near Hua Lamphong where we met the young filmmakers; a crowd of Gen Zs singing Gen X songs.
+https://maps.app.goo.gl/FM7SArAckFC39jcWA</description><Point><coordinates>100.5144501,13.7399382,0</coordinates></Point></Placemark>
+<Placemark><name>Tawandang German Brewery (Rama 3)</name><styleUrl>#cat-bar</styleUrl><description>Bar
+462/61 Rama III Rd, Chong Nonsi, Yan Nawa, Bangkok 10120
+German beer place with a Thai twist, recommended by Nick.
+https://maps.app.goo.gl/WKEcUasbiXeyqbYY8</description><Point><coordinates>100.5457968,13.6968911,0</coordinates></Point></Placemark>
+<Placemark><name>Clutch</name><styleUrl>#cat-bar</styleUrl><description>Bar
+The Warehouse, 2F, 867 Charoen Krung Rd, Samphanthawong, Bangkok 10100
+Awesome, fun-vibe place that Nick took me to, to meet his Swiss friends.
+https://maps.app.goo.gl/4f7Q39162H2sDCby5</description><Point><coordinates>100.5144552,13.7337914,0</coordinates></Point></Placemark>
+<Placemark><name>Bloom Bar</name><styleUrl>#cat-bar</styleUrl><description>Bar
+24/3 Soi Sukhumvit 23, Khlong Toei Nuea, Watthana, Bangkok 10110
+Bar where I met BB, who chatted with me when I walked by.
+https://www.google.com/maps/place/Bloom+Bar/@13.7397767,100.5633146,17z/data=!4m6!3m5!1s0x30e29f6462fa6bf5:0x802c8b960a968123!8m2!3d13.7397767!4d100.5633146!16s%2Fg%2F11v67jr342</description><Point><coordinates>100.5633146,13.7397767,0</coordinates></Point></Placemark>
+<Placemark><name>Funkytown (F*nkytown)</name><styleUrl>#cat-bar</styleUrl><description>Bar
+1, 39 Sukhumvit 37 Alley, Khlong Tan Nuea, Watthana, Bangkok 10110
+Place where I met with Nicholas and a bunch of his friends. Very hidden, chill place to meet up with somebody.
+https://maps.app.goo.gl/npJtdpPkiNaoMxVV7</description><Point><coordinates>100.5702666,13.7307175,0</coordinates></Point></Placemark>
+<Placemark><name>Queen Bee</name><styleUrl>#cat-bar</styleUrl><description>Bar
+25/9 Sukhumvit 26, Khlong Tan, Khlong Toei, Bangkok 10110 (opposite the DoubleTree by Hilton)
+The awesome place that has open mic nights and a very family-style setting, a very inclusive experience. I've been there once with Nick and we met some Russian people who were very friendly.
+
+Open mic: Sundays at 8 PM, weekly and free, per the current Bangkok open-mic listing (checked 23 Nov 2026). Not confirmed by the bar itself: an older guide says Tuesday, so call +66 2 661 3017 before going. Also a jazz jam every Sunday from 4 PM.
+https://maps.app.goo.gl/8eFnkiHwpSf21nfR8</description><Point><coordinates>100.5704458,13.7278441,0</coordinates></Point></Placemark>
+<Placemark><name>The Red Door BKK</name><styleUrl>#cat-bar</styleUrl><description>Bar
+3rd floor, 89/8 Sukhumvit Soi 24, Khlong Tan, Khlong Toei, Bangkok 10110
+Cocktail bar and event venue on Sukhumvit 24. Bangkok Latin Soul (the Bachata On Mondays organisers) run their Tuesday salsa night here: class 8:15–9:15 PM, then a salsa, bachata and kizomba party. 300 baht with the class, 150 baht party only.
+
+This night has changed venue before, so check @bangkoklatinsoul on Instagram first.
+https://www.google.com/maps/place/?q=place_id:ChIJY3NYVwCf4jARCqIpU32iQNI</description><Point><coordinates>100.5674173,13.7250156,0</coordinates></Point></Placemark>
+<Placemark><name>R Bar (Renaissance Bangkok Ratchaprasong)</name><styleUrl>#cat-bar</styleUrl><description>Bar
+Renaissance Bangkok Ratchaprasong Hotel, 518/8 Phloen Chit Rd, Lumphini, Pathum Wan, Bangkok 10330 (BTS Chit Lom, exit 2)
+Hotel bar that turns into the 'Salsa On Saturday' Latin party every week: a dance class at 8 PM, then salsa, bachata and kizomba in two rooms until midnight.
+https://www.google.com/maps/place/?q=place_id:ChIJl71Ii9qe4jARs4FSwEGjTE0</description><Point><coordinates>100.5420624,13.7425439,0</coordinates></Point></Placemark>
+<Placemark><name>Havana Social</name><styleUrl>#cat-bar</styleUrl><description>Bar
+Sukhumvit Soi 11 (end of the soi, hidden entrance), Khlong Toei Nuea, Watthana, Bangkok 10110
+Speakeasy-style Cuban bar at the end of Sukhumvit 11 with live Latin music. Salsa Sundays: a free salsa class, then social dancing. Listed at 300 baht entry; a Google reviewer paid 500 baht with a drink.
+
+There is a dress code (long trousers). Google showed it closed Mon–Wed this week.
+https://www.google.com/maps/place/?q=place_id:ChIJPzDk6BGf4jARIn43300IF4Y</description><Point><coordinates>100.5558721,13.7455856,0</coordinates></Point></Placemark>
 <Placemark><name>The Penny Black Asoke</name><styleUrl>#cat-bar</styleUrl><description>Bar
 Sukhumvit 21 Rd (Asok), at the Soi Cowboy end, Khlong Toei Nuea, Watthana, Bangkok 10110
 Live-music bar by Soi Cowboy; listings describe a live band nightly and reasonably priced drinks. Google rating 4.7 from about 1,600 reviews. You called it 'Black Penny'.
 https://maps.google.com/?cid=8014656051790792170</description><Point><coordinates>100.5615594,13.737028,0</coordinates></Point></Placemark>
-<Placemark><name>Bloom Bar</name><styleUrl>#cat-bar</styleUrl><description>Bar
-24/3 Soi Sukhumvit 23, Khlong Toei Nuea, Watthana, Bangkok 10110
-Small bar on Sukhumvit Soi 23, a few minutes north of Soi Cowboy. Google rating 4.9 from 48 reviews.
-https://maps.google.com/?cid=9235910412369035555</description><Point><coordinates>100.5633146,13.7397767,0</coordinates></Point></Placemark>
 <Placemark><name>CRAFT (Sukhumvit 23)</name><styleUrl>#cat-bar</styleUrl><description>Bar
 16 Soi Sukhumvit 23, Khlong Toei Nuea, Watthana, Bangkok 10110
 Craft-beer garden on Sukhumvit Soi 23, a short walk from Soi Cowboy and Asok BTS / Sukhumvit MRT. Google rating 4.1 from about 1,600 reviews.
@@ -113,6 +172,14 @@ https://www.google.com/maps/place/Sky+View+360/data=!4m2!3m1!1s0x30e29918a027f5f
 92 Central Park Offices Building, Unit No.HH4401 44th Floor, ถ. พระรามที่ 4 แขวงสีลม เขตบางรัก กรุงเทพมหานคร 10500, Thailand
 New roof top bar recommended by Jacky
 https://www.google.com/maps/place/AETHER+BKK/data=!4m2!3m1!1s0x30e29f48726b7a41:0xc39c03e056a3f443</description><Point><coordinates>100.536943,13.728482,0</coordinates></Point></Placemark>
+<Placemark><name>Unculture Silom Rooftop Bar</name><styleUrl>#cat-rooftop-bar</styleUrl><description>Rooftop bar
+36-38 Naradhiwat Rajanagarindra Rd, Si Lom, Bang Rak, Bangkok 10500
+Bar with close-up views of passing BTS trains; tagged as @unculture.bkk.
+https://www.google.com/maps/search/?api=1&amp;query=Unculture%20Silom%20Rooftop%20Bar&amp;query_place_id=ChIJEc_x3gWZ4jARUu81t7ELjg0</description><Point><coordinates>100.5280185,13.7256334,0</coordinates></Point></Placemark>
+<Placemark><name>Akara Sky Hanuman Bangkok</name><styleUrl>#cat-rooftop-bar</styleUrl><description>Rooftop bar
+58th-61st floor, One City Centre, 548 Phloen Chit Rd, Lumphini, Pathum Wan, Bangkok 10330
+Rooftop with interactive exhibits, bar and food, the evening stop in a one-day must-do list. Recommended by the two Thai girls we met at Above Eleven.
+https://www.google.com/maps/search/?api=1&amp;query=Akara%20Sky%20Hanuman%20Bangkok&amp;query_place_id=ChIJkxdwWiyf4jARdUV1zHHjqlo</description><Point><coordinates>100.5462515,13.7420325,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Restaurant</name>
 <Placemark><name>Thong Smith</name><styleUrl>#cat-restaurant</styleUrl><description>Restaurant
@@ -139,8 +206,58 @@ https://www.google.com/maps/place/RUTUBO%E7%87%BB%E8%A3%BD%E5%B7%A5%E5%A0%B4/dat
 <Placemark><name>Fat Daddy's Smokehouse</name><styleUrl>#cat-restaurant</styleUrl><description>Restaurant
 1913 S Kihei Rd, Kihei, HI 96753, USA
 https://www.google.com/maps/place/Fat+Daddy's+Smokehouse/data=!4m2!3m1!1s0x7954d0735bcf9ac7:0x3e576d3c1d5443ed</description><Point><coordinates>-156.451948,20.731945,0</coordinates></Point></Placemark>
+<Placemark><name>Baia Bangkok</name><styleUrl>#cat-restaurant</styleUrl><description>Restaurant
+Pipa Hotel, 16 Soi Sukhumvit 11, Khlong Toei Nuea, Watthana, Bangkok 10110
+Italian restaurant with a party atmosphere; the reel shows a free Aperol offer.
+https://www.google.com/maps/search/?api=1&amp;query=Baia%20Bangkok&amp;query_place_id=ChIJu7_6De2f4jARZIVt8z-FiRI</description><Point><coordinates>100.5567902,13.7429938,0</coordinates></Point></Placemark>
+<Placemark><name>Copper Beyond Buffet Gaysorn Amarin</name><styleUrl>#cat-restaurant</styleUrl><description>Restaurant
+3rd floor, Gaysorn Amarin, 502 Phloen Chit Rd, Lumphini, Pathum Wan, Bangkok 10330
+International all-you-can-eat buffet with seafood, sushi and grill; the Premium Foie Gras package was 2,099 THB net per person via Hungry Hub.
+https://www.google.com/maps/search/?api=1&amp;query=Copper%20Beyond%20Buffet%20Gaysorn%20Amarin&amp;query_place_id=ChIJO8MKjW2f4jARj37d2JR3l8c</description><Point><coordinates>100.5413349,13.7436938,0</coordinates></Point></Placemark>
+<Placemark><name>Haidilao Hotpot (Central Rama 9)</name><styleUrl>#cat-restaurant</styleUrl><description>Restaurant
+7th floor, Central Rama 9, Rama IX Rd, Huai Khwang, Bangkok 10310
+Hot pot that's still serving at 2 AM.
+https://www.google.com/maps/search/?api=1&amp;query=Haidilao%20Hotpot%20%28Central%20Rama%209%29&amp;query_place_id=ChIJdTCD0Fmf4jAR3Haq_ZjU3nM</description><Point><coordinates>100.5663428,13.7580056,0</coordinates></Point></Placemark>
+<Placemark><name>Barbeque Nation</name><styleUrl>#cat-restaurant</styleUrl><description>Restaurant
+2nd floor, Hyatt Regency Bangkok Sukhumvit, 1 Soi Sukhumvit 13, Khlong Toei Nuea, Watthana, Bangkok 10110
+All-you-can-eat Indian buffet for 399 baht.
+https://www.google.com/maps/search/?api=1&amp;query=Barbeque%20Nation&amp;query_place_id=ChIJ30tae3yf4jAR_WbjoMm70a0</description><Point><coordinates>100.5568102,13.7397499,0</coordinates></Point></Placemark>
+<Placemark><name>Esaan Nation - Khao Suan Kwang Grilled Chicken @ Sukhumvit 22</name><styleUrl>#cat-restaurant</styleUrl><description>Restaurant
+487 Soi Sukhumvit 22, Khlong Tan, Khlong Toei, Bangkok 10110
+The second Esaan Nation location. Had dinner here on Thursday 19 Nov 2026 with Adrian, his Turkish friend Tiwa, and Shannon; Todd was there as well.
+https://maps.app.goo.gl/vRiVqXEzze7UwxtQA</description><Point><coordinates>100.5648262,13.7235587,0</coordinates></Point></Placemark>
+<Placemark><name>Sabaijai (Original)</name><styleUrl>#cat-restaurant</styleUrl><description>Restaurant
+87 Soi Ekkamai 3, Khlong Tan Nuea, Watthana, Bangkok 10110
+Restaurant where I had lunch with Nick from Switzerland.
+https://maps.app.goo.gl/4YDHjBDTHVHH5orE9</description><Point><coordinates>100.5856092,13.7299814,0</coordinates></Point></Placemark>
+<Placemark><name>The Deck Bangkok</name><styleUrl>#cat-restaurant</styleUrl><description>Restaurant
+15 Soi Sukhumvit 20, Khlong Toei, Bangkok 10110
+The restaurant where Shannon and her crew went with me after the female leadership summit. I had also been there before, for a meetup with an entrepreneurial focus.
+https://maps.app.goo.gl/vboY1kVB2Cjw1iHu8</description><Point><coordinates>100.5639919,13.7321766,0</coordinates></Point></Placemark>
+<Placemark><name>La Malifeta Vermuteria</name><styleUrl>#cat-restaurant</styleUrl><description>Restaurant
+943 Song Wat Rd, Samphanthawong, Bangkok 10100
+Spanish dinner place where Tiwa took us. Todd, Carrie, Tiwa and I had a nice meal and saw the Thai equivalent of opera.
+https://maps.app.goo.gl/7dEQRLDKbghKhKWM8</description><Point><coordinates>100.5077693,13.7380998,0</coordinates></Point></Placemark>
+<Placemark><name>Bankhunlek Home Cooking (อาหารบ้านคุณเล็ก)</name><styleUrl>#cat-restaurant</styleUrl><description>Restaurant
+84/1 Rim Khlong Dan Rd, Bang Kho, Chom Thong, Bangkok 10150 (canal side, by BTS Wutthakat)
+Hidden canal-side Thai home-cooking restaurant; Google reviewers mention the canal view, large shrimp and squid in black ink.
+
+Getting there: the restaurant runs a free boat across the canal. The reel says to go to Wat Mai Yai Nui and call them (+66 96 814 3158); a Google reviewer says BTS Wutthakat exit 5, walk down to the water to the boat pick-up point.
+https://www.google.com/maps/place/Bankhunlek+Home+Cooking/@13.711949,100.4676156,17z/data=!4m6!3m5!1s0x30e29998b9b28fb1:0x4c0872eeb668540c!8m2!3d13.711949!4d100.4676156!16s%2Fg%2F11s64ptrhr</description><Point><coordinates>100.4676156,13.711949,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>Social restaurant</name>
+<Placemark><name>SEENSPACE Thong Lo</name><styleUrl>#cat-social-restaurant</styleUrl><description>Social restaurant
+251/1 Soi Thong Lo 13, Khwaeng Khlong Tan Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand
+https://www.google.com/maps/place/SEENSPACE+Thong+Lo/data=!4m2!3m1!1s0x30e29e53412e0751:0x3e12ff1f98f9d393</description><Point><coordinates>100.581383,13.733422,0</coordinates></Point></Placemark>
+<Placemark><name>The Commons Thonglor</name><styleUrl>#cat-social-restaurant</styleUrl><description>Social restaurant
+335 Soi Akkhara Phatsadu, Khwaeng Khlong Tan Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand
+https://www.google.com/maps/place/The+Commons+Thonglor/data=!4m2!3m1!1s0x30e29e5308ac9299:0x9f57d66e4104958d</description><Point><coordinates>100.582232,13.735135,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Street food</name>
+<Placemark><name>Raan Jay Fai</name><styleUrl>#cat-street-food</styleUrl><description>Street food
+327 Maha Chai Rd, Samran Rat, Phra Nakhon, Bangkok 10200
+Michelin-starred street-food stall run by Jay Fai, who cooks in ski goggles; the crab omelette is the signature.
+https://www.google.com/maps/search/?api=1&amp;query=Raan%20Jay%20Fai&amp;query_place_id=ChIJaxq89xaZ4jARQtKhE1uqq9c</description><Point><coordinates>100.5048189,13.7525912,0</coordinates></Point></Placemark>
 <Placemark><name>W Market</name><styleUrl>#cat-street-food</styleUrl><description>Street food
 1599 Sukhumvit Rd, Phra Khanong Nuea, Watthana, Bangkok 10110
 Great open-air food court. The place Tiwa took me once we met the two Japanese tourists, and then took Todd and Thor there as well. Google rating 4.3 from about 4,500 reviews.
@@ -151,6 +268,50 @@ https://maps.google.com/?cid=7301024892048774158</description><Point><coordinate
 55 Thanon Naradhiwat Rajanagarindra, Si Lom, Khet Bang Rak, Krung Thep Maha Nakhon 10500, Thailand
 Friend of Wray’s shop (1 of two locations)
 https://www.google.com/maps/place/GHEE+GELATO+BAR+Silom+Soi+7+(3rd+floor)/data=!4m2!3m1!1s0x30e299c80838e537:0x71bbe54898f66e0d</description><Point><coordinates>100.528849,13.72584,0</coordinates></Point></Placemark>
+<Placemark><name>Capybara Coffee Bangkok Ekkamai</name><styleUrl>#cat-cafe</styleUrl><description>Café
+2nd floor, Union Space, 30 Sukhumvit 61, Khlong Tan Nuea, Watthana, Bangkok 10110
+Animal cafe in Ekkamai with capybaras; billed as the cutest cafe in Bangkok.
+https://www.google.com/maps/search/?api=1&amp;query=Capybara%20Coffee%20Bangkok%20Ekkamai&amp;query_place_id=ChIJu7cHFOmf4jAR_Ou1AtB1mPg</description><Point><coordinates>100.5834827,13.7243597,0</coordinates></Point></Placemark>
+<Placemark><name>Café Amazon Experience</name><styleUrl>#cat-cafe</styleUrl><description>Café
+Ari, Samsen Nai, Phaya Thai, Bangkok 10400
+Flagship Café Amazon in Ari, saved as a cafe to visit.
+https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9%20Amazon%20Experience&amp;query_place_id=ChIJh9xVTwCf4jARa0z9Ree4D_s</description><Point><coordinates>100.5445442,13.7789453,0</coordinates></Point></Placemark>
+<Placemark><name>TrueLove @ Neverland (Husky Cafe)</name><styleUrl>#cat-cafe</styleUrl><description>Café
+153 Soi Ari Samphan 2, Phaya Thai, Bangkok 10400
+Husky cafe in Ari where you pet the dogs; tagged as @neverlandsiberians.
+https://www.google.com/maps/search/?api=1&amp;query=TrueLove%20%40%20Neverland%20%28Husky%20Cafe%29&amp;query_place_id=ChIJvUMXl66e4jARALcMSWimOWU</description><Point><coordinates>100.536068,13.7727506,0</coordinates></Point></Placemark>
+<Placemark><name>Little Wood</name><styleUrl>#cat-cafe</styleUrl><description>Café
+Rama IX Soi 15/1, Bang Kapi, Huai Khwang, Bangkok 10310
+Garden cafe with goats you can feed; two reels call it a favourite, low-stress cafe.
+https://www.google.com/maps/search/?api=1&amp;query=Little%20Wood&amp;query_place_id=ChIJabaCefGf4jARgByXoHcVxWk</description><Point><coordinates>100.5887071,13.7552915,0</coordinates></Point></Placemark>
+<Placemark><name>POP MART Cafe (ICONSIAM)</name><styleUrl>#cat-cafe</styleUrl><description>Café
+ICONSIAM, Charoen Nakhon Rd, Khlong Ton Sai, Khlong San, Bangkok 10600
+Character-themed cafe at ICONSIAM, suggested for dessert in a one-day must-do list.
+https://www.google.com/maps/search/?api=1&amp;query=POP%20MART%20Cafe%20%28ICONSIAM%29&amp;query_place_id=ChIJsat4KgCZ4jARDRUlunjs0Gs</description><Point><coordinates>100.510544,13.726349,0</coordinates></Point></Placemark>
+<Placemark><name>newstand.</name><styleUrl>#cat-cafe</styleUrl><description>Café
+582 Soi 5, Khlong Tan Nuea, Watthana, Bangkok 10110
+Cafe where you drink coffee in a bed; tagged as @newstandth.
+https://www.google.com/maps/search/?api=1&amp;query=newstand.&amp;query_place_id=ChIJlXLMegKf4jARoxOwr3_hHzQ</description><Point><coordinates>100.6021329,13.7366154,0</coordinates></Point></Placemark>
+<Placemark><name>965 | Bangkok</name><styleUrl>#cat-cafe</styleUrl><description>Café
+965 Soi Wanit 2, Talat Noi, Samphanthawong, Bangkok 10100
+Hidden cafe in a plant-covered old house in Talat Noi.
+https://www.google.com/maps/search/?api=1&amp;query=965%20%7C%20Bangkok&amp;query_place_id=ChIJzyd4esyZ4jARjDlkOpNhnbI</description><Point><coordinates>100.5132529,13.7329645,0</coordinates></Point></Placemark>
+<Placemark><name>% Arabica Bangkok Empire Tower</name><styleUrl>#cat-cafe</styleUrl><description>Café
+Level 55, Empire Tower, 1 South Sathon Rd, Yan Nawa, Sathon, Bangkok 10120
+Coffee on the 55th floor, billed as the best coffee view in Bangkok.
+https://www.google.com/maps/search/?api=1&amp;query=%25%20Arabica%20Bangkok%20Empire%20Tower&amp;query_place_id=ChIJVcDWajif4jARMI0DNmwbITg</description><Point><coordinates>100.5302284,13.7205344,0</coordinates></Point></Placemark>
+<Placemark><name>Hong Sieng Kong (ฮงเซียงกง)</name><styleUrl>#cat-cafe</styleUrl><description>Café
+734, 736 Soi Wanit 2, Talat Noi, Samphanthawong, Bangkok 10100
+Riverside cafe in old Chinese buildings in Talat Noi, right on the Chao Phraya: antique furniture, moody corners, plenty of seating by the water. Google reviewers single out the river and sunset views.
+
+You order as you enter. About 12-15 minutes on foot from Ratchawong Pier.
+https://www.google.com/maps/place/Hong+Sieng+Kong/@13.7347953,100.5115915,17z/data=!4m6!3m5!1s0x30e299a0160ccde7:0x2b7dafd1bfe99787!8m2!3d13.7347953!4d100.5115915!16s%2Fg%2F11j6dv6qsn</description><Point><coordinates>100.5115915,13.7347953,0</coordinates></Point></Placemark>
+<Placemark><name>Eleven Ratio (Thai–English exchange)</name><styleUrl>#cat-cafe</styleUrl><description>Café
+20/3 Soi Ratchadamri 2, Lumphini, Pathum Wan, Bangkok 10330 (BTS Chit Lom)
+Coffee shop where the Bangkok Cultural Exchange Meetup (Kru Fai) runs its weekly Thai–English language exchange: groups by level, half the time in Thai, half in English. A beginner 'Start Thai from Zero' class runs just before it, 1:30–2:30 PM.
+
+Small fee, paid at the cafe. Contact: bkkmeetup@gmail.com.
+https://www.google.com/maps/place/?q=place_id:ChIJNfvQ3Bef4jARc4vKQ0laMAE</description><Point><coordinates>100.5442116,13.7472857,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Market</name>
 <Placemark><name>Chatuchak Weekend Market</name><styleUrl>#cat-market</styleUrl><description>Market
@@ -159,6 +320,16 @@ https://www.google.com/maps/place/Chatuchak+Weekend+Market/data=!4m2!3m1!1s0x30e
 <Placemark><name>ChangChui Creative Park</name><styleUrl>#cat-market</styleUrl><description>Market
 460/8 Sirindhorn Rd, Khwaeng Bang Phlat, Khet Bang Phlat, Krung Thep Maha Nakhon 10700, Thailand
 https://www.google.com/maps/place/ChangChui+Creative+Park/data=!4m2!3m1!1s0x30e29a242f826fdb:0xbd3471938783408f</description><Point><coordinates>100.470607,13.789528,0</coordinates></Point></Placemark>
+<Placemark><name>Pattavikorn Market New Project</name><styleUrl>#cat-market</styleUrl><description>Market
+Nawamin Rd, Khlong Kum, Bueng Kum, Bangkok 10240
+Huge thrift market the poster rates above the better-known 'red building'; keep the whole day free.
+https://www.google.com/maps/search/?api=1&amp;query=Pattavikorn%20Market%20New%20Project&amp;query_place_id=ChIJeU5X7cljHTERBCbz6dFDioY</description><Point><coordinates>100.6528253,13.8158513,0</coordinates></Point></Placemark>
+<Placemark><name>Chapter Market</name><styleUrl>#cat-market</styleUrl><description>Market
+51 Sukhumvit Soi 26, Khlong Tan, Khlong Toei, Bangkok 10110 (5 min walk from BTS Phrom Phong)
+Small food market on Sukhumvit 26 that hosts community meetups most nights (Chapter Community on Meetup: movie club, art and dinner club and more).
+
+Bangkok Digital Nomads run their Friday board games night here. A Google reviewer also mentions free karaoke on Fridays and a 150 baht paint-and-sip on Thursdays; those two are not confirmed.
+https://www.google.com/maps/place/?q=place_id:ChIJa1OTKImf4jARFnh9KgeHUiQ</description><Point><coordinates>100.5699635,13.7267504,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Mall &amp; shopping</name>
 <Placemark><name>Platinum Fashion Mall</name><styleUrl>#cat-mall</styleUrl><description>Mall &amp; shopping
@@ -167,15 +338,31 @@ https://www.google.com/maps/place/Platinum+Fashion+Mall/data=!4m2!3m1!1s0x30e29e
 <Placemark><name>St. Louis Triangle Pillows, Soi Sathorn 11</name><styleUrl>#cat-mall</styleUrl><description>Mall &amp; shopping
 12,14,16 Soi Chan 18/7, intersection 28, แขวงทุ่งวัดดอน เขตสาทร กรุงเทพมหานคร 10120, Thailand
 https://www.google.com/maps/place/%E0%B8%AB%E0%B8%A1%E0%B8%AD%E0%B8%99%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%AB%E0%B8%A5%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A1+%E0%B9%80%E0%B8%8B%E0%B8%99%E0%B8%95%E0%B9%8C%E0%B8%AB%E0%B8%A5%E0%B8%B8%E0%B8%A2%E0%B8%AA%E0%B9%8C,+ST.+Louis+Triangle+Pillows+at+Soi+Sathorn+11/data=!4m2!3m1!1s0x30e299f1b6b0a257:0x88c5e55464767c48</description><Point><coordinates>100.527169,13.713025,0</coordinates></Point></Placemark>
-<Placemark><name>SEENSPACE Thong Lo</name><styleUrl>#cat-mall</styleUrl><description>Mall &amp; shopping
-251/1 Soi Thong Lo 13, Khwaeng Khlong Tan Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand
-https://www.google.com/maps/place/SEENSPACE+Thong+Lo/data=!4m2!3m1!1s0x30e29e53412e0751:0x3e12ff1f98f9d393</description><Point><coordinates>100.581383,13.733422,0</coordinates></Point></Placemark>
-<Placemark><name>The Commons Thonglor</name><styleUrl>#cat-mall</styleUrl><description>Mall &amp; shopping
-335 Soi Akkhara Phatsadu, Khwaeng Khlong Tan Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand
-https://www.google.com/maps/place/The+Commons+Thonglor/data=!4m2!3m1!1s0x30e29e5308ac9299:0x9f57d66e4104958d</description><Point><coordinates>100.582232,13.735135,0</coordinates></Point></Placemark>
 <Placemark><name>Various vintage shop</name><styleUrl>#cat-mall</styleUrl><description>Mall &amp; shopping
 Junction 511 Bang Sue Shopping Center Building Kamphaeng Phet 2 Road Chatuchak Subdistrict, Tuek Daeng 3B132, แขวงจตุจักร เขตจตุจักร กรุงเทพมหานคร 10900, Thailand
 https://www.google.com/maps/place/Various+vintage+shop/data=!4m2!3m1!1s0x30e29d83026f8925:0x70f314a1fda6ac84</description><Point><coordinates>100.548029,13.798701,0</coordinates></Point></Placemark>
+<Placemark><name>Chum Chum (Soul Song Wat)</name><styleUrl>#cat-mall</styleUrl><description>Mall &amp; shopping
+1300 Song Wat Rd, Samphanthawong, Bangkok 10100
+Fragrance shop on Song Wat Road where you blend your own personalised perfume; pitched as a gift idea.
+https://www.google.com/maps/search/?api=1&amp;query=Chum%20Chum%20%28Soul%20Song%20Wat%29&amp;query_place_id=ChIJN7jJIgCZ4jAROLw-mKCQpNk</description><Point><coordinates>100.5078955,13.7376619,0</coordinates></Point></Placemark>
+<Placemark><name>Central Village Outlet</name><styleUrl>#cat-mall</styleUrl><description>Mall &amp; shopping
+98 Bang Chalong, Bang Phli, Samut Prakan 10540
+Luxury outlet near the airport with a Christmas Snow Village; tourist perks include up to 50% off with the Welcome Package and VAT refunds. Shuttle bus from CentralWorld.
+https://www.google.com/maps/search/?api=1&amp;query=Central%20Village%20Outlet&amp;query_place_id=ChIJDVO1Ob5dHTERexXu9EM9pcE</description><Point><coordinates>100.7431735,13.6387561,0</coordinates></Point></Placemark>
+<Placemark><name>Terminal 21 Asok</name><styleUrl>#cat-mall</styleUrl><description>Mall &amp; shopping
+88 Soi Sukhumvit 19, Khlong Toei Nuea, Watthana, Bangkok 10110
+The 2nd-floor toilets are themed like a red train carriage.
+https://www.google.com/maps/search/?api=1&amp;query=Terminal%2021%20Asok&amp;query_place_id=ChIJuWuZbh6f4jAReZMEm2xxgzM</description><Point><coordinates>100.5604058,13.7379635,0</coordinates></Point></Placemark>
+<Placemark><name>1981 Soul&amp;Sold</name><styleUrl>#cat-mall</styleUrl><description>Mall &amp; shopping
+49 Ramkhamhaeng Rd, Hua Mak, Bang Kapi, Bangkok 10240
+Vintage-themed mall in the renovated former The Mall Ramkhamhaeng: 1980s decor and music, vintage clothing and collectibles stalls, old cars and a tower of retro TVs.
+
+From the reel comments: the food hall downstairs is good and cheap; the cool vintage pieces are pricey.
+https://www.google.com/maps/place/1981+Soul%26Sold/@13.7523902,100.609812,17z/data=!4m6!3m5!1s0x30e29fe3e1a58491:0x3e566733b154039c!8m2!3d13.7523902!4d100.609812!16s%2Fg%2F11z0gbc0h8</description><Point><coordinates>100.609812,13.7523902,0</coordinates></Point></Placemark>
+<Placemark><name>Gateway Ekkamai (Read Thai classes)</name><styleUrl>#cat-mall</styleUrl><description>Mall &amp; shopping
+982/22 Sukhumvit Rd, Phra Khanong, Khlong Toei, Bangkok 10110 (BTS Ekkamai)
+Mall at BTS Ekkamai. The Bangkok Cultural Exchange Meetup (Kru Fai) teaches Saturday 'Read Thai' sessions in the Food Lounge on the 4th floor: beginners 3:45–5 PM, intermediate to advanced 5–6 PM. 150 baht, limited seats, book on Meetup.
+https://www.google.com/maps/place/?q=place_id:ChIJ1X5ZN6Wf4jAR13roVJNxRBE</description><Point><coordinates>100.5853477,13.7188994,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Temple</name>
 <Placemark><name>Meditation Hall (ห้องปฏิบัติสมาธิ)</name><styleUrl>#cat-temple</styleUrl><description>Temple
@@ -227,11 +414,25 @@ https://www.google.com/maps/place/H%C5%8Dkan-ji+Temple+(Yasaka+Pagoda)/data=!4m2
 1-chōme-294 Kiyomizu, Higashiyama Ward, Kyoto, 605-0862, Japan
 Day 1 Kyoto
 https://www.google.com/maps/place/Kiyomizu-dera/data=!4m2!3m1!1s0x600108d385dcfb07:0x62af658650c434ba</description><Point><coordinates>135.784661,34.994666,0</coordinates></Point></Placemark>
+<Placemark><name>Wat Saket (Golden Mount)</name><styleUrl>#cat-temple</styleUrl><description>Temple
+344 Chakkraphatdi Phong Rd, Ban Bat, Pom Prap Sattru Phai, Bangkok 10100
+Time Out's November list flags the Golden Mount temple fair for grazing on food.
+https://www.google.com/maps/search/?api=1&amp;query=Wat%20Saket%20%28Golden%20Mount%29&amp;query_place_id=ChIJP-MtN12Z4jARlEBmga-oF4w</description><Point><coordinates>100.5066745,13.7527691,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Museum &amp; gallery</name>
 <Placemark><name>Mammoth Museum at the Hayden Cabin</name><styleUrl>#cat-museum</styleUrl><description>Museum &amp; gallery
 5489 Sherwin Creek Rd, Mammoth Lakes, CA 93546, USA
 https://www.google.com/maps/place/Mammoth+Museum+at+the+Hayden+Cabin/data=!4m2!3m1!1s0x80960c256ba9cc93:0x170d61e2676aff84</description><Point><coordinates>-118.962826,37.635407,0</coordinates></Point></Placemark>
+<Placemark><name>bit.studio gallery</name><styleUrl>#cat-museum</styleUrl><description>Museum &amp; gallery
+3rd floor, Slowcombo, 126 Soi Chula 50, Wang Mai, Pathum Wan, Bangkok 10330
+Interactive art studio, part of a one-day Bangkok must-do list.
+https://www.google.com/maps/search/?api=1&amp;query=bit.studio%20gallery&amp;query_place_id=ChIJs88pwriZ4jARaStuJpLRuKs</description><Point><coordinates>100.5271182,13.7345401,0</coordinates></Point></Placemark>
+<Placemark><name>INSIDE OUT photo exhibition (Cloud 11)</name><styleUrl>#cat-museum</styleUrl><description>Museum &amp; gallery
+Cloud 11, 2nd floor, 888 Sukhumvit Rd, Phra Khanong, Bangkok 10260 (BTS Punnawithi)
+Public art project: thousands of face portraits covering the Cloud 11 building, collected from more than 2,500 people.
+
+Runs 11 Nov 2026 to 31 Jan 2027. On the 2nd floor there is a photo booth: fill in a short survey, get your portrait taken for free, and they print it at A1 size for free. The building also has vintage shops and other artwork.
+https://www.google.com/maps/place/Cloud+11/@13.6845287,100.6099455,17z/data=!4m6!3m5!1s0x30e2a141eb9cb9ad:0x19903dd78ff7f25f!8m2!3d13.6845287!4d100.6099455!16s%2Fg%2F11p_1_5txn</description><Point><coordinates>100.6099455,13.6845287,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Park &amp; nature</name>
 <Placemark><name>Aow June Juea</name><styleUrl>#cat-park</styleUrl><description>Park &amp; nature
@@ -270,6 +471,14 @@ https://www.google.com/maps/place/Inyo+Craters/data=!4m2!3m1!1s0x8096128d512a84b
 <Placemark><name>Hot Creek Geologic Site (Hot Spring Side)</name><styleUrl>#cat-park</styleUrl><description>Park &amp; nature
 Unnamed Road, Mammoth Lakes, CA 93546, USA
 https://www.google.com/maps/place/Hot+Creek+Geologic+Site+(Hot+Spring+Side)/data=!4m2!3m1!1s0x8096056d3ce94565:0x19260f7b8c1dfd3c</description><Point><coordinates>-118.832366,37.661764,0</coordinates></Point></Placemark>
+<Placemark><name>Lumphini Park</name><styleUrl>#cat-park</styleUrl><description>Park &amp; nature
+Lumphini, Pathum Wan, Bangkok 10330
+Free outdoor Zumba classes in the park in the evening.
+https://www.google.com/maps/search/?api=1&amp;query=Lumphini%20Park&amp;query_place_id=ChIJG7BL7Saf4jARNmn5AQiyAaw</description><Point><coordinates>100.5416984,13.7314281,0</coordinates></Point></Placemark>
+<Placemark><name>Benjakitti Park</name><styleUrl>#cat-park</styleUrl><description>Park &amp; nature
+Ratchadaphisek Rd, Khlong Toei, Bangkok 10110
+Free Thai Walk Meetup by @thaiworldcommunity: walk, talk and practise Thai, capped at 30 people. The saved post was for Sun 1 Nov, 4:30 to 6 PM; check their page for the next one.
+https://www.google.com/maps/search/?api=1&amp;query=Benjakitti%20Park&amp;query_place_id=ChIJmfMfvBuf4jAR9rugvZd5Lyc</description><Point><coordinates>100.558726,13.7292327,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Spa &amp; massage</name>
 <Placemark><name>ร้านมะผลไม้สีลม (massage, Silom)</name><styleUrl>#cat-spa</styleUrl><description>Spa &amp; massage
@@ -279,6 +488,46 @@ https://www.google.com/maps/place/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%A1%
 <Placemark><name>Better Day Healthy Massage @Novotel Sukhumvit 20</name><styleUrl>#cat-spa</styleUrl><description>Spa &amp; massage
 9 Floor Novotel, 19/9 สุขุมวิท 20 แขวงคลองเตย เขตคลองเตย กรุงเทพมหานคร 10110, Thailand
 https://www.google.com/maps/place/Better+Day+Healthy+Massage+@Novotel+Sukhumvit+20/data=!4m2!3m1!1s0x30e29f084aadeae7:0x4eeb637fbc1108fb</description><Point><coordinates>100.564159,13.731512,0</coordinates></Point></Placemark>
+<Placemark><name>THE QLUB</name><styleUrl>#cat-spa</styleUrl><description>Spa &amp; massage
+8th floor, SILQ Hotel &amp; Residence, 41 Soi Sukhumvit 24, Khlong Tan, Khlong Toei, Bangkok 10110
+Wellness club at SILQ with a functional training gym, an onsen with four experiences, a pool and Japanese light bites.
+https://www.google.com/maps/search/?api=1&amp;query=THE%20QLUB&amp;query_place_id=ChIJofI6ZMOf4jARkeM_KRju28s</description><Point><coordinates>100.5678479,13.7258471,0</coordinates></Point></Placemark>
+<Placemark><name>Dip Ekkamai - Garden Onsen, Sauna &amp; Ice Bath</name><styleUrl>#cat-spa</styleUrl><description>Spa &amp; massage
+17 Soi Phatsana 2, Phra Khanong Nuea, Watthana, Bangkok 10110
+Dip's newest location: a garden onsen with pool, just opened in Ekkamai.
+https://www.google.com/maps/search/?api=1&amp;query=Dip%20Ekkamai%20-%20Garden%20Onsen%2C%20Sauna%20%26%20Ice%20Bath&amp;query_place_id=ChIJg28ZD1Gf4jARuwN9PHnjI7U</description><Point><coordinates>100.5870531,13.7255931,0</coordinates></Point></Placemark>
+<Placemark><name>VAYA SPA &amp; CAFE</name><styleUrl>#cat-spa</styleUrl><description>Spa &amp; massage
+5/9 Soi Phrom Si 1 (Sukhumvit 39), Khlong Tan Nuea, Watthana, Bangkok 10110
+New luxury spa off Sukhumvit 39.
+https://www.google.com/maps/search/?api=1&amp;query=VAYA%20SPA%20%26%20CAFE&amp;query_place_id=ChIJHf_NwLOf4jARrtUTPvNUFZI</description><Point><coordinates>100.5733473,13.7364949,0</coordinates></Point></Placemark>
+<Placemark><name>The Ice Bath Club - Bangkok</name><styleUrl>#cat-spa</styleUrl><description>Spa &amp; massage
+Unit 101, 1st floor, JLK Tower, Sukhumvit Soi 3, Khlong Toei Nuea, Watthana, Bangkok 10110
+Drop-in cold plunge, ice bucket bath, social sauna and hot bath; communal and no appointment needed.
+https://www.google.com/maps/search/?api=1&amp;query=The%20Ice%20Bath%20Club%20-%20Bangkok&amp;query_place_id=ChIJG802Tpaf4jARdV_fVxNaGvU</description><Point><coordinates>100.5552142,13.7409046,0</coordinates></Point></Placemark>
+<Placemark><name>Alice Massage Nana 4</name><styleUrl>#cat-spa</styleUrl><description>Spa &amp; massage
+21/6 Soi Sukhumvit 4, Khlong Toei, Bangkok 10110
+Massage and spa on Sukhumvit Soi 4, opposite Hillary 1, from a few hundred baht. This is the shop's own ad.
+https://www.google.com/maps/search/?api=1&amp;query=Alice%20Massage%20Nana%204&amp;query_place_id=ChIJQZyoAACf4jARTwVUbpOEQis</description><Point><coordinates>100.553377,13.7402068,0</coordinates></Point></Placemark>
+<Placemark><name>Siya Massage (On Nut)</name><styleUrl>#cat-spa</styleUrl><description>Spa &amp; massage
+Ground floor, U Delight @ Onnut Station condo, Suan Luang, Bangkok 10250
+Massage place of my friend.
+https://maps.app.goo.gl/5ffS1LDFSE2qfgKU6</description><Point><coordinates>100.6040236,13.7111502,0</coordinates></Point></Placemark>
+<Placemark><name>★ KURATHAI MASSAGE by Club Thailand</name><styleUrl>#cat-spa</styleUrl><description>Spa &amp; massage
+1/14 Soi Sukhumvit 39, Khlong Tan Nuea, Watthana, Bangkok 10110
+My favorite massage place in the Soi 24 area.
+https://maps.app.goo.gl/EhrLUMoqWeyEvDVT9</description><Point><coordinates>100.5706483,13.7311677,0</coordinates></Point></Placemark>
+<Placemark><name>Carnation Sauna</name><styleUrl>#cat-spa</styleUrl><description>Spa &amp; massage
+298/1 Thiam Ruam Mit Rd, Samsen Nok, Huai Khwang, Bangkok 10310
+Super local Thai sauna place that Nick and his buddies often go to. He recommended it, but Billy actually took me there once!
+https://www.google.com/maps/place/Carnation+Sauna/@13.7675642,100.5872421,17z/data=!4m6!3m5!1s0x30e29f91a52c62bb:0xf0116907422b4a7b!8m2!3d13.7675642!4d100.5872421!16s%2Fg%2F11p_4k5s1g</description><Point><coordinates>100.5872421,13.7675642,0</coordinates></Point></Placemark>
+<Placemark><name>Dala38 Thonglor Authentic massage</name><styleUrl>#cat-spa</styleUrl><description>Spa &amp; massage
+840 Sukhumvit Rd, Phra Khanong, Khlong Toei, Bangkok 10110
+One of two massage places recommended by Vivian. At the time of adding this, I have not been here yet.
+https://maps.app.goo.gl/qvPRerDeD1EsEo4U9</description><Point><coordinates>100.5795805,13.7233365,0</coordinates></Point></Placemark>
+<Placemark><name>ThongLor Dala massage</name><styleUrl>#cat-spa</styleUrl><description>Spa &amp; massage
+6, 2 Thong Lo, Khlong Tan Nuea, Watthana, Bangkok 10110
+Second of two massage places recommended by Billy. This one I've been to and can confirm it was good.
+https://maps.app.goo.gl/M6Em9YftbM7C489o6</description><Point><coordinates>100.5796875,13.7254263,0</coordinates></Point></Placemark>
 <Placemark><name>Healthy Massage Sukhumvit 19</name><styleUrl>#cat-spa</styleUrl><description>Spa &amp; massage
 16/25-26 Soi Sukhumvit 19, Khlong Toei Nuea, Watthana, Bangkok 10110
 Massage shop on Sukhumvit Soi 19, a few minutes from Asok BTS / Terminal 21. Google rating 4.8 from about 5,200 reviews.
@@ -304,6 +553,18 @@ https://www.google.com/maps/place/Sheraton+Grand+Los+Angeles/data=!4m2!3m1!1s0x8
 <Placemark><name>The Garland</name><styleUrl>#cat-hotel</styleUrl><description>Hotel
 4222 Vineland Ave, North Hollywood, CA 91602, USA
 https://www.google.com/maps/place/The+Garland/data=!4m2!3m1!1s0x80c2be1817c1f19b:0x8876c97dac19591</description><Point><coordinates>-118.369656,34.144949,0</coordinates></Point></Placemark>
+<Placemark><name>KROMO Bangkok, Curio Collection by Hilton</name><styleUrl>#cat-hotel</styleUrl><description>Hotel
+525 Sukhumvit Rd (Soi 29), Khlong Toei Nuea, Watthana, Bangkok 10110
+Hotel in the Em District by BTS Phrom Phong, recommended by repeat visitors for the malls and pilates and wellness studios nearby.
+https://www.google.com/maps/search/?api=1&amp;query=KROMO%20Bangkok%2C%20Curio%20Collection%20by%20Hilton&amp;query_place_id=ChIJTZX2Zf2e4jARDbDhAxJw2QE</description><Point><coordinates>100.5653448,13.7339918,0</coordinates></Point></Placemark>
+<Placemark><name>Queensland Hotel</name><styleUrl>#cat-hotel</styleUrl><description>Hotel
+Sri Ayutthaya Rd / Phaya Thai Rd, Ratchathewi, Bangkok 10400
+New hotel with skyline views where noodles cost 80 baht and food starts around 3 dollars; has a gym and a pool overlooking the city.
+https://www.google.com/maps/search/?api=1&amp;query=Queensland%20Hotel&amp;query_place_id=ChIJOQfIziyf4jARkEd1ForF9pA</description><Point><coordinates>100.5385556,13.75675,0</coordinates></Point></Placemark>
+<Placemark><name>Jam Hostel Bangkok</name><styleUrl>#cat-hotel</styleUrl><description>Hotel
+9 Phra Sumen Rd, Chana Songkhram, Phra Nakhon, Bangkok 10200
+The hostel with the Chinese-Thai owner who does the tours.
+https://maps.app.goo.gl/YHtQhdtQpb7cyzDn7</description><Point><coordinates>100.4969167,13.7632934,0</coordinates></Point></Placemark>
 <Placemark><name>14 Place Sukhumvit Suites</name><styleUrl>#cat-hotel</styleUrl><description>Hotel
 14/2 Soi Phraek Samakkhi (off Sukhumvit Soi 14), Khlong Toei, Bangkok 10110
 Serviced-suite hotel off Sukhumvit Soi 14, a short walk from Asok BTS / Sukhumvit MRT. Google rating 4.4 from 260 reviews. The shared link had a 4-night stay from 27 Nov 2026 selected.
@@ -339,6 +600,102 @@ https://www.google.com/maps/place/Tokyo+Joypolis/data=!4m2!3m1!1s0x601889f65e4f3
 Shimonakajima-2 Hozuchō, Kameoka, Kyoto 621-0005, Japan
 From Ryo at base bar
 https://www.google.com/maps/place/Hozugawa+River+Boat+Ride+(Hozugawa+Kudari)/data=!4m2!3m1!1s0x600054c4aef4efe5:0x33dcd3376bf7a157</description><Point><coordinates>135.586859,35.017202,0</coordinates></Point></Placemark>
+<Placemark><name>Topkart Bangkok</name><styleUrl>#cat-activity</styleUrl><description>Activity
+1087/170 Phetchaburi Rd, Makkasan, Ratchathewi, Bangkok 10400
+Outdoor go-kart track in the city, shown lit up at night.
+https://www.google.com/maps/search/?api=1&amp;query=Topkart%20Bangkok&amp;query_place_id=ChIJj5416GGf4jAR9tfl4VRJ8j4</description><Point><coordinates>100.543752,13.7498517,0</coordinates></Point></Placemark>
+<Placemark><name>Rajadamnern Muay Thai Stadium</name><styleUrl>#cat-activity</styleUrl><description>Activity
+8 Ratchadamnoen Nok Rd, Pom Prap Sattru Phai, Bangkok 10100
+Muay Thai fight night, described as one of the best nights out in Bangkok.
+https://www.google.com/maps/search/?api=1&amp;query=Rajadamnern%20Muay%20Thai%20Stadium&amp;query_place_id=ChIJEyraT0CZ4jAREz5xKJKTLDM</description><Point><coordinates>100.5087949,13.7609937,0</coordinates></Point></Placemark>
+<Placemark><name>ICON Cineconic (ICONSIAM)</name><styleUrl>#cat-activity</styleUrl><description>Activity
+ICONSIAM, 299 Charoen Nakhon Rd, Khlong Ton Sai, Khlong San, Bangkok 10600
+Luxury cinema at ICONSIAM for about 7 dollars: cushioned seats and easy ticketing. Good for hiding from afternoon heat or rain.
+https://www.google.com/maps/search/?api=1&amp;query=ICON%20Cineconic%20%28ICONSIAM%29&amp;query_place_id=ChIJTxKz6bWZ4jARaDADT3-BvUI</description><Point><coordinates>100.509766,13.7273355,0</coordinates></Point></Placemark>
+<Placemark><name>The Bed Cinema by Omazz (SF Central Pattaya)</name><styleUrl>#cat-activity</styleUrl><description>Activity
+6M floor, Central Pattaya, 333/99 Moo 9, Bang Lamung, Chon Buri 20260
+Cinema where you watch from a bed, with 4K picture and Dolby 7.1 sound.
+https://www.google.com/maps/search/?api=1&amp;query=The%20Bed%20Cinema%20by%20Omazz%20%28SF%20Central%20Pattaya%29&amp;query_place_id=ChIJG7-F8gWWAjERjeB5UCQ84ys</description><Point><coordinates>100.8840926,12.9343479,0</coordinates></Point></Placemark>
+<Placemark><name>UOB LIVE</name><styleUrl>#cat-activity</styleUrl><description>Activity
+6th floor, EmSphere, 622 Sukhumvit Rd, Khlong Tan, Khlong Toei, Bangkok 10110
+Concert hall in EmSphere; Time Out's November list flags the LANY show here.
+https://www.google.com/maps/search/?api=1&amp;query=UOB%20LIVE&amp;query_place_id=ChIJlUtepJKf4jARJ1AW7Fh6-EA</description><Point><coordinates>100.5662012,13.7322338,0</coordinates></Point></Placemark>
+<Placemark><name>SkyFlyers (Asiatique)</name><styleUrl>#cat-activity</styleUrl><description>Activity
+Asiatique The Riverfront, 2194 Charoen Krung Rd, Wat Phraya Krai, Bang Kho Laem, Bangkok 10120
+Spinning swing tower at Asiatique billed as Asia's tallest; one reel calls it the best 10 dollars spent in Bangkok.
+https://www.google.com/maps/search/?api=1&amp;query=SkyFlyers%20%28Asiatique%29&amp;query_place_id=ChIJs6oYbwCZ4jARZ7-hiM2Ofwc</description><Point><coordinates>100.5016644,13.7040651,0</coordinates></Point></Placemark>
+<Placemark><name>Project Quiet Room (T-One Building)</name><styleUrl>#cat-activity</styleUrl><description>Activity
+20th floor, T-One Building, 8 Sukhumvit Rd (Soi 40), Phra Khanong, Khlong Toei, Bangkok 10110
+Free quiet room with skyline views for a slow day; the location comes from the poster's own comment.
+https://www.google.com/maps/search/?api=1&amp;query=Project%20Quiet%20Room%20%28T-One%20Building%29&amp;query_place_id=ChIJDwVCVCmf4jARncKKjBeC8OE</description><Point><coordinates>100.5804235,13.7223496,0</coordinates></Point></Placemark>
+<Placemark><name>Benchakitti Sports Center</name><styleUrl>#cat-activity</styleUrl><description>Activity
+Building 3, inside Benjakitti Park, 184 Rama IV Rd, Khlong Toei, Bangkok 10110
+Free public gym in the middle of the park: register in the BKK Active app, show the front desk and sign in on paper, then look for building 3.
+https://www.google.com/maps/search/?api=1&amp;query=Benchakitti%20Sports%20Center&amp;query_place_id=ChIJlaP_q0Gf4jARPKZLTj5dtoE</description><Point><coordinates>100.5547603,13.7325235,0</coordinates></Point></Placemark>
+<Placemark><name>Fitness First Club Iconsiam</name><styleUrl>#cat-activity</styleUrl><description>Activity
+7th floor, ICONSIAM, 299 Charoen Nakhon Rd, Khlong Ton Sai, Khlong San, Bangkok 10600
+The reel's pick for a premium gym with nice views.
+https://www.google.com/maps/search/?api=1&amp;query=Fitness%20First%20Club%20Iconsiam&amp;query_place_id=ChIJOVJW-4aZ4jARymTAdirAXA4</description><Point><coordinates>100.510118,13.72616,0</coordinates></Point></Placemark>
+<Placemark><name>Muscle Factory</name><styleUrl>#cat-activity</styleUrl><description>Activity
+2 Soi Sukhumvit 56 Yaek 3-1, Phra Khanong Tai, Phra Khanong, Bangkok 10260
+The reel's pick for old-school muscle building.
+https://www.google.com/maps/search/?api=1&amp;query=Muscle%20Factory&amp;query_place_id=ChIJ2zp9be2f4jAR1dog6EexzDA</description><Point><coordinates>100.5992545,13.6988693,0</coordinates></Point></Placemark>
+<Placemark><name>Thonglor CrossFit</name><styleUrl>#cat-activity</styleUrl><description>Activity
+74 Soi Sukhumvit 51, Khlong Tan Nuea, Watthana, Bangkok 10110
+The reel's pick for functional training, Hyrox, CrossFit and calisthenics.
+https://www.google.com/maps/search/?api=1&amp;query=Thonglor%20CrossFit&amp;query_place_id=ChIJy_BJV6qf4jARPDVG9gm7ybs</description><Point><coordinates>100.5773162,13.7304496,0</coordinates></Point></Placemark>
+<Placemark><name>Mega HarborLand One Bangkok</name><styleUrl>#cat-activity</styleUrl><description>Activity
+6th floor, One Bangkok, Witthayu Rd, Lumphini, Pathum Wan, Bangkok 10330
+Indoor adventure park on 4 floors over 12.5 m, with a 10 m skyfall and what the reel calls Thailand's longest indoor zipline; for adults and kids.
+https://www.google.com/maps/search/?api=1&amp;query=Mega%20HarborLand%20One%20Bangkok&amp;query_place_id=ChIJ61ArlP-f4jAR00_8GDdZajE</description><Point><coordinates>100.5471677,13.7263047,0</coordinates></Point></Placemark>
+<Placemark><name>Flowhouse Bangkok</name><styleUrl>#cat-activity</styleUrl><description>Activity
+A-Square, 120/1 Soi Sukhumvit 26, Khlong Tan, Khlong Toei, Bangkok 10110
+Artificial surf place in the middle of Bangkok. We went there with Bryan and Kirian when they were in Bangkok.
+https://maps.app.goo.gl/AiZUagBZsKuDNazp8</description><Point><coordinates>100.5672886,13.7203545,0</coordinates></Point></Placemark>
+<Placemark><name>Asoke Sports Club</name><styleUrl>#cat-activity</styleUrl><description>Activity
+48 Soi Sukhumvit 16, Khlong Toei, Bangkok 10110 (11th floor, Foodland building)
+Great pickleball and beach volleyball spot in the middle of Bangkok. Recommended by Cassandra. We also once met her there, when I sprung a surprise by bringing Tiwa along as well.
+https://www.google.com/maps/place/Asoke+Sports+Club/@13.7326571,100.5608608,17z/data=!4m6!3m5!1s0x30e29fe2a0eabd65:0x8ab31698e0e2695d!8m2!3d13.7326571!4d100.5608608!16s%2Fg%2F11qr2pfgs9</description><Point><coordinates>100.5608608,13.7326571,0</coordinates></Point></Placemark>
+<Placemark><name>M-BIKE (Bang Kachao bike rental)</name><styleUrl>#cat-activity</styleUrl><description>Activity
+Bang Kachao pier, Phra Pradaeng District, Samut Prakan 10130 (right off the ferry from Khlong Toei Nok Pier)
+Bike rental place that lets you ride around the huge park area of this undeveloped part of Bangkok. The original idea of doing this I got from Cassandra.
+https://maps.app.goo.gl/m3zdLMupXcSVWGB36</description><Point><coordinates>100.5627399,13.7040582,0</coordinates></Point></Placemark>
+<Placemark><name>Blue Lane Swim Club (Benchasiri Park pool)</name><styleUrl>#cat-activity</styleUrl><description>Activity
+Public Swimming Pool, Khlong Toei Youth Center, inside Benchasiri Park, Sukhumvit Rd, Khlong Toei, Bangkok 10110
+Adult swim club, billed in the reel as Bangkok's first swim club. To join, message @bluelaneswimclub on Instagram.
+
+The pool is the public lap pool in Benchasiri Park. Google reviewers say the pool itself needs a one-time membership (passport copy and two photos).
+https://www.google.com/maps/place/Public+Swimming+Pool+Khlong+Toei+Youth+Center/@13.7293053,100.5672903,17z/data=!4m6!3m5!1s0x30e29f03b97308c7:0x6e248c297af559a5!8m2!3d13.7293053!4d100.5672903!16s%2Fg%2F11g6mhc62f</description><Point><coordinates>100.5672903,13.7293053,0</coordinates></Point></Placemark>
+<Placemark><name>Ride On Park (snowboard dry slope)</name><styleUrl>#cat-activity</styleUrl><description>Activity
+78 Soi Sukhumvit 63 (Ekkamai), Bangkok 10110
+Indoor snowboard dry slope on a carpet surface that rides like snow.
+
+November 2026 promo (through 30 Nov), for people who can already ride the basics: 990 baht per hour Mon-Fri, 1,190 baht Sat-Sun. Walk-ins fine, no booking. Bring your own gear or rent a full set with pads for 650 baht.
+https://www.google.com/maps/place/RIDE+ON+PARK/@13.7270393,100.5857028,17z/data=!4m6!3m5!1s0x30e29f6b63ec42b1:0xb6972696d682d7bd!8m2!3d13.7270393!4d100.5857028!16s%2Fg%2F11p1_zyh5r</description><Point><coordinates>100.5857028,13.7270393,0</coordinates></Point></Placemark>
+<Placemark><name>Bachata On Mondays (BOM) at Hemingway's</name><styleUrl>#cat-activity</styleUrl><description>Activity
+Hemingway's Bangkok, 19 Sukhumvit Soi 11, Khlong Toei Nuea, Watthana, Bangkok 10110
+Weekly bachata night run by Bangkok Latin Soul: a one-hour workshop, then a social dance party until midnight.
+
+Check @bangkoklatinsoul on Instagram before going; they post a schedule each week with the price and any cancellations.
+https://www.google.com/maps/place/Hemingway/@13.7429081,100.5564524,17z/data=!4m6!3m5!1s0x30e29fcad9406d83:0x748bd697ee3872d!8m2!3d13.7429081!4d100.5564524!16s%2Fg%2F11_rs63gh</description><Point><coordinates>100.5564524,13.7429081,0</coordinates></Point></Placemark>
+<Placemark><name>Punklong water bicycle (Khlong Bang Luang)</name><styleUrl>#cat-activity</styleUrl><description>Activity
+17 Phetkasem Sai Kao Rd, Khlong Bang Luang (by the Artist House and Wat Kamphaeng Bang Chak), Phasi Charoen, Bangkok
+Pedal a water bicycle along Khlong Bang Luang past old wooden canal houses, snack boats and a century-old banyan tree. About 25-40 minutes; one bike takes up to 2 people.
+
+Prices from the reel (Sept 2026): 250 baht per bike 10 AM-5:30 PM, 350 baht for the sunset slot 5:30-6:30 PM. The sunset ride goes further because the long-tail boats have stopped. Book via @punklong2026 on Instagram.
+https://www.google.com/maps/place/Punklong/data=!4m7!3m6!1s0x30e2998c8cde7487:0x884018e628bc8353!8m2!3d13.7304036!4d100.462979!16s%2Fg%2F11z9vb4f9j</description><Point><coordinates>100.462979,13.7304036,0</coordinates></Point></Placemark>
+<Placemark><name>RSC Ratchaphruek Sports Club (neon pickleball)</name><styleUrl>#cat-activity</styleUrl><description>Activity
+289/1 Phran Nok-Phutthamonthon Sai 4 Rd, Thonburi side, Bangkok
+Pickleball and padel club on the Thonburi side. The reel shows its neon glow-in-the-dark pickleball nights.
+
+The neon nights were a limited run: 30-31 Oct and 1, 6, 7, 8 Nov 2026, so they are over. Regular courts book online or via Line @rsc.th; ask them whether neon nights return.
+https://www.google.com/maps/place/RSC+Ratchaphruek+Sports+Club/data=!4m7!3m6!1s0x30e2972c9f0d9e51:0xf14320ce19d4714a!8m2!3d13.7514053!4d100.4295458!16s%2Fg%2F11ykxt_85s</description><Point><coordinates>100.4295458,13.7514053,0</coordinates></Point></Placemark>
+<Placemark><name>Zero Latency VR (EmQuartier)</name><styleUrl>#cat-activity</styleUrl><description>Activity
+4th floor, The Glass Quartier, EmQuartier (inside Bounce), Sukhumvit Rd, Khlong Tan Nuea, Watthana, Bangkok 10110 (BTS Phrom Phong)
+Free-roam VR: you wear a headset and walk around an open arena with a group, shooting zombies. The reel is the zombie game; Google reviewers name it 'Outbreak' and call it scary. Each game is about 30 minutes.
+
+Best with friends, glasses fit under the headset, and they email you a video of your game afterwards.
+https://www.google.com/maps/place/?q=place_id:ChIJa73kwAmf4jARllLeKNsJqFY</description><Point><coordinates>100.5697053,13.7313521,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Sight &amp; landmark</name>
 <Placemark><name>Sekigahara</name><styleUrl>#cat-sight</styleUrl><description>Sight &amp; landmark
@@ -357,6 +714,10 @@ https://www.google.com/maps/place/Aqueduct+of+Valens/data=!4m2!3m1!1s0x14cab9a7c
 <Placemark><name>Mammoth Consolidated Mine</name><styleUrl>#cat-sight</styleUrl><description>Sight &amp; landmark
 Mammoth Consolidated Mine, Mammoth Lakes, CA 93546, USA
 https://www.google.com/maps/place/Mammoth+Consolidated+Mine/data=!4m2!3m1!1s0x80960b85c26d84ed:0x1d6e99440533a78a</description><Point><coordinates>-118.989297,37.594381,0</coordinates></Point></Placemark>
+<Placemark><name>Neilson Hays Library</name><styleUrl>#cat-sight</styleUrl><description>Sight &amp; landmark
+195 Surawong Rd, Suriya Wong, Bang Rak, Bangkok 10500
+Time Out's November list flags the library's book sale.
+https://www.google.com/maps/search/?api=1&amp;query=Neilson%20Hays%20Library&amp;query_place_id=ChIJH1bYY9GY4jAR_FWlfQ5kgek</description><Point><coordinates>100.5231542,13.7270247,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Area &amp; destination</name>
 <Placemark><name>San Blas Islands</name><styleUrl>#cat-destination</styleUrl><description>Area &amp; destination
@@ -418,5 +779,11 @@ https://www.google.com/maps/place/Mobile+Mechanic+MT/data=!4m2!3m1!1s0x53454756b
 1825 N Montana Ave, Helena, MT 59601, USA
 Eric is great
 https://www.google.com/maps/place/Independence+Automotive+LLC/data=!4m2!3m1!1s0x53435455ea18fdc5:0x2028b3a71aeac3cd</description><Point><coordinates>-112.01992,46.603475,0</coordinates></Point></Placemark>
+<Placemark><name>True Digital Park</name><styleUrl>#cat-other</styleUrl><description>Other
+101 Sukhumvit Rd, Bang Chak, Phra Khanong, Bangkok 10260 (BTS Punnawithi)
+Tech and startup campus at BTS Punnawithi. Bangkok Digital Nomads hold a weekly co-working Monday here: work alongside other remote workers, low-key and social.
+
+The same group runs a Thursday evening social at a different venue each week; the venue is posted on their Meetup page.
+https://www.google.com/maps/place/?q=place_id:ChIJsRsYadKe4jARdjyYungxDAY</description><Point><coordinates>100.6113255,13.6851839,0</coordinates></Point></Placemark>
 </Folder>
 </Document></kml>

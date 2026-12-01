@@ -1,11 +1,11 @@
 {
   "_meta": {
     "description": "Personal places database. One entry per place. Rendered by places/build.py into places/index.html (map + location-aware cards) and exported to KML/CSV for Google My Maps.",
-    "last_updated": "2026-11-29",
+    "last_updated": "2026-12-01",
     "schema": {
       "id": "kebab-case unique id",
       "name": "display name",
-      "category": "id from categories[] (auto-assigned; user can override)",
+      "category": "id from categories[]; category colors are shades of one teal family, the app draws a line icon per id",
       "city": "city name",
       "country": "country name",
       "address": "street address incl. floor/unit",
@@ -13,7 +13,7 @@
       "lng": "decimal longitude",
       "coords_precision": "exact | building | approximate",
       "notes": "why it's worth going, what to order, tips",
-      "tags": "free-form list; imported places carry the names of the Google lists they came from",
+      "tags": "free labels, e.g. superlocal; the app lists and filters by them (Google list names 'Want to go' and 'Instagram saved…' are hidden there)",
       "hours": "opening hours as known (verify)",
       "sources": "URLs used to identify the place",
       "visited": "YYYY-MM-DD or null",
@@ -22,7 +22,15 @@
       "starred": "true if the user starred it",
       "google_maps_url": "exact Google Maps listing URL (used for Open in Google Maps when present)",
       "google_place_id": "Google Places id the exact coordinates came from",
-      "google_type": "Google's primary type for the place (hint for categorizing)"
+      "google_type": "Google's primary type for the place (hint for categorizing)",
+      "review": "pending | approved; new imports start pending and show on the app's Recently added page (#recent) with Approve / Remove",
+      "review_note": "optional caveat shown on the Recently added page (e.g. uncertain Google match)",
+      "imported_from": "where a batch import came from (google-saved-lists, instagram-saved-bkk)",
+      "closed": "\"permanent\" if the place has closed for good (kept for the memory; shown with a Permanently closed badge)",
+      "source": "where the place was found: instagram (found in an Instagram post; the post links are in sources) | google-import (came with the Google Maps saved-lists import) | manual (entered by hand or added through Claude) | gps-log (logged on the spot in the app)",
+      "status": "identified (found, not yet decided) | want-to-go | visited (been there; the date, when known, is in visited)",
+      "recurring": "optional, for regular repeating events: {days:[sun|mon|tue|wed|thu|fri|sat], text:'Every Monday · 8 PM–midnight'}",
+      "events": "optional, events held at this venue: [{title, days:[sun..sat] for weekly or date:'YYYY-MM-DD' for one-off, time, note}]"
     },
     "staleness_days": 3650
   },
@@ -30,7 +38,7 @@
     {
       "id": "nightclub",
       "label": "Nightclub",
-      "color": "#7b2ff7",
+      "color": "#0b3b3c",
       "icon": "🪩",
       "keywords": [
         "nightclub",
@@ -45,7 +53,7 @@
     {
       "id": "bar",
       "label": "Bar",
-      "color": "#e8590c",
+      "color": "#14514f",
       "icon": "🍸",
       "keywords": [
         "bar",
@@ -65,7 +73,7 @@
     {
       "id": "rooftop-bar",
       "label": "Rooftop bar",
-      "color": "#c2255c",
+      "color": "#1d6664",
       "icon": "🌃",
       "keywords": [
         "rooftop",
@@ -76,7 +84,7 @@
     {
       "id": "restaurant",
       "label": "Restaurant",
-      "color": "#d6336c",
+      "color": "#2a7a7c",
       "icon": "🍽️",
       "keywords": [
         "restaurant",
@@ -103,9 +111,23 @@
       ]
     },
     {
+      "id": "social-restaurant",
+      "label": "Social restaurant",
+      "color": "#226b70",
+      "icon": "🍻",
+      "keywords": [
+        "social restaurant",
+        "community mall",
+        "food hall",
+        "communal dining",
+        "the commons",
+        "seenspace"
+      ]
+    },
+    {
       "id": "street-food",
       "label": "Street food",
-      "color": "#f08c00",
+      "color": "#3b8f8e",
       "icon": "🍜",
       "keywords": [
         "street food",
@@ -125,7 +147,7 @@
     {
       "id": "cafe",
       "label": "Café",
-      "color": "#8d5b3a",
+      "color": "#55a3a0",
       "icon": "☕",
       "keywords": [
         "cafe",
@@ -142,7 +164,7 @@
     {
       "id": "market",
       "label": "Market",
-      "color": "#2f9e44",
+      "color": "#4f9684",
       "icon": "🧺",
       "keywords": [
         "market",
@@ -154,7 +176,7 @@
     {
       "id": "mall",
       "label": "Mall & shopping",
-      "color": "#1c7ed6",
+      "color": "#6fae9d",
       "icon": "🛍️",
       "keywords": [
         "mall",
@@ -169,7 +191,7 @@
     {
       "id": "temple",
       "label": "Temple",
-      "color": "#f59f00",
+      "color": "#35606f",
       "icon": "🛕",
       "keywords": [
         "temple",
@@ -183,7 +205,7 @@
     {
       "id": "museum",
       "label": "Museum & gallery",
-      "color": "#5c7cfa",
+      "color": "#4b7786",
       "icon": "🏛️",
       "keywords": [
         "museum",
@@ -195,7 +217,7 @@
     {
       "id": "park",
       "label": "Park & nature",
-      "color": "#37b24d",
+      "color": "#5c9c8a",
       "icon": "🌳",
       "keywords": [
         "park",
@@ -209,7 +231,7 @@
     {
       "id": "spa",
       "label": "Spa & massage",
-      "color": "#12b886",
+      "color": "#8dbdae",
       "icon": "💆",
       "keywords": [
         "spa",
@@ -222,7 +244,7 @@
     {
       "id": "hotel",
       "label": "Hotel",
-      "color": "#495057",
+      "color": "#6c8588",
       "icon": "🏨",
       "keywords": [
         "hotel",
@@ -235,7 +257,7 @@
     {
       "id": "activity",
       "label": "Activity",
-      "color": "#0b7285",
+      "color": "#2f7f77",
       "icon": "🏄",
       "keywords": [
         "activity",
@@ -254,7 +276,7 @@
     {
       "id": "sight",
       "label": "Sight & landmark",
-      "color": "#a61e4d",
+      "color": "#638e9c",
       "icon": "🏰",
       "keywords": [
         "castle",
@@ -271,7 +293,7 @@
     {
       "id": "destination",
       "label": "Area & destination",
-      "color": "#364fc7",
+      "color": "#8ba0a2",
       "icon": "🧭",
       "keywords": [
         "island",
@@ -286,7 +308,7 @@
     {
       "id": "other",
       "label": "Other",
-      "color": "#868e96",
+      "color": "#a9b7b8",
       "icon": "📍",
       "keywords": []
     }
@@ -314,14 +336,17 @@
       "hours": "Evening from 19:00 per The Standard; daytime coffee session per Time Out. Sources conflict, check before going.",
       "sources": [
         "https://www.timeout.com/bangkok/bars/tictactoe",
-        "https://thestandard.co/life/tictactoe-bangkok/"
+        "https://thestandard.co/life/tictactoe-bangkok/",
+        "https://www.instagram.com/islandlifewithclaudia/reel/DSAXjOQioMX/"
       ],
       "visited": null,
       "added": "2026-10-31",
       "starred": false,
       "google_place_id": "ChIJU--Zqzaf4jARQChx-6Fsk4o",
       "google_type": "bar",
-      "google_maps_url": "https://maps.google.com/?cid=9985444241774553152&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      "google_maps_url": "https://maps.google.com/?cid=9985444241774553152&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "source": "manual",
+      "status": "identified"
     },
     {
       "id": "platinum-fashion-mall",
@@ -341,7 +366,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJZ3p9P8-e4jAROWTAP3o5qDM",
       "google_type": "shopping_mall",
-      "address": "222, Khwaeng Thanon Phetchaburi, Khet Ratchathewi, Krung Thep Maha Nakhon 10400, Thailand"
+      "address": "222, Khwaeng Thanon Phetchaburi, Khet Ratchathewi, Krung Thep Maha Nakhon 10400, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "revolucion-cocktail",
@@ -361,7 +388,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJtfy1Es2Y4jARsUoko_jL1hk",
       "google_type": "cocktail_bar",
-      "address": "No. 981 Holiday Inn Silom Hotel, Room 6, 11 Silom Rd, แขวงสีลม เขตบางรัก กรุงเทพมหานคร 10500, Thailand"
+      "address": "No. 981 Holiday Inn Silom Hotel, Room 6, 11 Silom Rd, แขวงสีลม เขตบางรัก กรุงเทพมหานคร 10500, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "ghee-gelato-bar-silom-soi-7-3rd-floor",
@@ -382,7 +411,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJN-U4CMiZ4jARDW72mEjlu3E",
       "google_type": "ice_cream_shop",
-      "address": "55 Thanon Naradhiwat Rajanagarindra, Si Lom, Khet Bang Rak, Krung Thep Maha Nakhon 10500, Thailand"
+      "address": "55 Thanon Naradhiwat Rajanagarindra, Si Lom, Khet Bang Rak, Krung Thep Maha Nakhon 10500, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "meditation-hall",
@@ -402,7 +433,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJVRgnKwDnHTERBwoB3vWwbHc",
       "google_type": "health",
-      "address": "MX2F+55F, Song Khon, Kaeng Khoi District, Saraburi 18110, Thailand"
+      "address": "MX2F+55F, Song Khon, Kaeng Khoi District, Saraburi 18110, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "tanpopo-snack",
@@ -422,7 +455,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJQ5sxRwGf4jARq0y6ZQWehz0",
       "google_type": "bar",
-      "address": "28 Soi Sukhumvit 69, แขวงคลองตัน Watthana, Krung Thep Maha Nakhon 10110, Thailand"
+      "address": "28 Soi Sukhumvit 69, แขวงคลองตัน Watthana, Krung Thep Maha Nakhon 10110, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "st-louis-triangle-pillows-soi-sathorn-11",
@@ -442,7 +477,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJV6KwtvGZ4jARSHx2ZFTlxYg",
       "google_type": "gift_shop",
-      "address": "12,14,16 Soi Chan 18/7, intersection 28, แขวงทุ่งวัดดอน เขตสาทร กรุงเทพมหานคร 10120, Thailand"
+      "address": "12,14,16 Soi Chan 18/7, intersection 28, แขวงทุ่งวัดดอน เขตสาทร กรุงเทพมหานคร 10120, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "knowing-buddha-foundation",
@@ -462,12 +499,14 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJm1Nh5yGf4jARoqyUVnJrdXs",
       "google_type": "association_or_organization",
-      "address": "462, 12 Soi On Nut 8, Khwaeng Suan Luang, Khet Suan Luang, Krung Thep Maha Nakhon 10250, Thailand"
+      "address": "462, 12 Soi On Nut 8, Khwaeng Suan Luang, Khet Suan Luang, Krung Thep Maha Nakhon 10250, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "seenspace-thong-lo",
       "name": "SEENSPACE Thong Lo",
-      "category": "mall",
+      "category": "social-restaurant",
       "city": "Bangkok",
       "country": "Thailand",
       "lat": 13.733422,
@@ -482,12 +521,14 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJUQcuQVOe4jARk9P5mB__Ej4",
       "google_type": "community_center",
-      "address": "251/1 Soi Thong Lo 13, Khwaeng Khlong Tan Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand"
+      "address": "251/1 Soi Thong Lo 13, Khwaeng Khlong Tan Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "the-commons-thonglor",
       "name": "The Commons Thonglor",
-      "category": "mall",
+      "category": "social-restaurant",
       "city": "Bangkok",
       "country": "Thailand",
       "lat": 13.735135,
@@ -502,7 +543,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJmZKsCFOe4jARjZUEQW7WV58",
       "google_type": "community_center",
-      "address": "335 Soi Akkhara Phatsadu, Khwaeng Khlong Tan Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand"
+      "address": "335 Soi Akkhara Phatsadu, Khwaeng Khlong Tan Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "various-vintage-shop",
@@ -522,7 +565,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJJYlvAoOd4jARhKym_aEU83A",
       "google_type": "clothing_store",
-      "address": "Junction 511 Bang Sue Shopping Center Building Kamphaeng Phet 2 Road Chatuchak Subdistrict, Tuek Daeng 3B132, แขวงจตุจักร เขตจตุจักร กรุงเทพมหานคร 10900, Thailand"
+      "address": "Junction 511 Bang Sue Shopping Center Building Kamphaeng Phet 2 Road Chatuchak Subdistrict, Tuek Daeng 3B132, แขวงจตุจักร เขตจตุจักร กรุงเทพมหานคร 10900, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "chatuchak-weekend-market",
@@ -542,7 +587,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ3fiD6BSc4jARS324hNeR8ZE",
       "google_type": "market",
-      "address": "587, 10 Kamphaeng Phet 2 Rd, Khwaeng Chatuchak, Khet Chatuchak, Krung Thep Maha Nakhon 10900, Thailand"
+      "address": "587, 10 Kamphaeng Phet 2 Rd, Khwaeng Chatuchak, Khet Chatuchak, Krung Thep Maha Nakhon 10900, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "changchui-creative-park",
@@ -562,7 +609,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ22-CLySa4jARj0CDh5NxNL0",
       "google_type": "market",
-      "address": "460/8 Sirindhorn Rd, Khwaeng Bang Phlat, Khet Bang Phlat, Krung Thep Maha Nakhon 10700, Thailand"
+      "address": "460/8 Sirindhorn Rd, Khwaeng Bang Phlat, Khet Bang Phlat, Krung Thep Maha Nakhon 10700, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "aow-june-juea",
@@ -582,7 +631,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJEXt3DU2hVTAR27AK1NeAyS4",
       "google_type": "tourist_attraction",
-      "address": "Ko Tao, Ko Pha-ngan District, Surat Thani 84280, Thailand"
+      "address": "Ko Tao, Ko Pha-ngan District, Surat Thani 84280, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "apnea-total-freediving-organisation",
@@ -602,7 +653,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJrYLtROmhVTARxqdDhGqonro",
       "google_type": "sports_activity_location",
-      "address": "9, 224, Tambon Ko Tao, Amphoe Ko Pha-ngan, Chang Wat Surat Thani 84360, Thailand"
+      "address": "9, 224, Tambon Ko Tao, Amphoe Ko Pha-ngan, Chang Wat Surat Thani 84360, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "thong-smith",
@@ -622,7 +675,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ019-Hlef4jARYqPjI5yKho8",
       "google_type": "noodle_shop",
-      "address": "693 ชั้น 7 Sukhumvit Rd, Khwaeng Khlong Tan Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand"
+      "address": "693 ชั้น 7 Sukhumvit Rd, Khwaeng Khlong Tan Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "baan-suan-sathon",
@@ -642,7 +697,12 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJNSLCmBWf4jAR1MnEZsa-rZw",
       "google_type": "thai_restaurant",
-      "address": "60 Soi Si Akson, Khwaeng Thung Maha Mek, Khet Sathon, Krung Thep Maha Nakhon 10120, Thailand"
+      "address": "60 Soi Si Akson, Khwaeng Thung Maha Mek, Khet Sathon, Krung Thep Maha Nakhon 10120, Thailand",
+      "sources": [
+        "https://www.instagram.com/thailandista/reel/DVyAs2LEUam/"
+      ],
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "fatty-s-bar-diner",
@@ -662,7 +722,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJlQnkTpOe4jAR0GDJMGPu9tg",
       "google_type": "diner",
-      "address": "598, 66 Thanon Asok - Din Daeng, Khwaeng Din Daeng, Khet Din Daeng, Krung Thep Maha Nakhon 10400, Thailand"
+      "address": "598, 66 Thanon Asok - Din Daeng, Khwaeng Din Daeng, Khet Din Daeng, Krung Thep Maha Nakhon 10400, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "arcadia-barcade-bangkok-2049",
@@ -682,7 +744,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ68E7Icmf4jARYnChcN7sq_I",
       "google_type": "bar",
-      "address": "1112/91-93, Soi Sukhumvit Plus 1, Khwaeng Phra Khanong, Khet Khlong Toei, Krung Thep Maha Nakhon 10110, Thailand"
+      "address": "1112/91-93, Soi Sukhumvit Plus 1, Khwaeng Phra Khanong, Khet Khlong Toei, Krung Thep Maha Nakhon 10110, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "sugar-ray-you-ve-just-been-poisoned",
@@ -703,7 +767,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJybdzZU-e4jAR5Nn-_lnDm5Q",
       "google_type": "cocktail_bar",
-      "address": "2 Soi Sukhumvit 24, Khwaeng Khlong Tan, Khet Khlong Toei, Krung Thep Maha Nakhon 10110, Thailand"
+      "address": "2 Soi Sukhumvit 24, Khwaeng Khlong Tan, Khet Khlong Toei, Krung Thep Maha Nakhon 10110, Thailand",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "san-blas-islands",
@@ -724,7 +790,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJHWTb-_X6VI4RHE2E9WVMQWM",
       "google_type": "archipelago",
-      "address": "San Blas Islands, Guna Yala Comarca, Panama"
+      "address": "San Blas Islands, Guna Yala Comarca, Panama",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "capurgana",
@@ -745,7 +813,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJCU9nj5kiUY4R2rHeLLs2wkc",
       "google_type": "locality",
-      "address": "Capurganá, Acandí, Choco, Colombia"
+      "address": "Capurganá, Acandí, Choco, Colombia",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "cl-21-3-71",
@@ -763,7 +833,9 @@
       ],
       "starred": false,
       "added": "2026-11-12",
-      "imported_from": "google-saved-lists"
+      "imported_from": "google-saved-lists",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "denali-viewpoint-south",
@@ -784,7 +856,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJMQSzDXyDzlYR0kjMv9sRo-I",
       "google_type": "scenic_spot",
-      "address": "Parks Hwy, Trapper Creek, AK 99683, USA"
+      "address": "Parks Hwy, Trapper Creek, AK 99683, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "dropped-pin-michigan",
@@ -801,7 +875,9 @@
       ],
       "starred": false,
       "added": "2026-11-12",
-      "imported_from": "google-saved-lists"
+      "imported_from": "google-saved-lists",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "maryland",
@@ -821,7 +897,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ35Dx6etNtokRsfZVdmU3r_I",
       "google_type": "administrative_area_level_1",
-      "address": "Maryland, USA"
+      "address": "Maryland, USA",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "khao-tom-jay-suay",
@@ -842,7 +920,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJL5OFxiOZ4jARwnelH1iKe_I",
       "google_type": "restaurant",
-      "address": "547 Phlap Phla Chai Rd, Khwaeng Pom Prap, Khet Pom Prap Sattru Phai, Krung Thep Maha Nakhon 10100, Thailand"
+      "address": "547 Phlap Phla Chai Rd, Khwaeng Pom Prap, Khet Pom Prap Sattru Phai, Krung Thep Maha Nakhon 10100, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "massage-silom",
@@ -863,7 +943,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ0c26_uCf4jARj5DOCzhc284",
       "google_type": "wholesaler",
-      "address": "PGGJ+544, Soi Silom 5, Si Lom, Khet Bang Rak, Krung Thep Maha Nakhon 10500, Thailand"
+      "address": "PGGJ+544, Soi Silom 5, Si Lom, Khet Bang Rak, Krung Thep Maha Nakhon 10500, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "pohnpei",
@@ -884,7 +966,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ1dyraanJ2WURqWyRKh_q6zs",
       "google_type": "island",
-      "address": "Pohnpei, Micronesia"
+      "address": "Pohnpei, Micronesia",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "better-day-healthy-massage-novotel-sukhumvit-20",
@@ -904,7 +988,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ5-qtSgif4jAR-wgRvH9j604",
       "google_type": "massage_spa",
-      "address": "9 Floor Novotel, 19/9 สุขุมวิท 20 แขวงคลองเตย เขตคลองเตย กรุงเทพมหานคร 10110, Thailand"
+      "address": "9 Floor Novotel, 19/9 สุขุมวิท 20 แขวงคลองเตย เขตคลองเตย กรุงเทพมหานคร 10110, Thailand",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "punta-gallinas",
@@ -925,7 +1011,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJvSXSegpsjo4RuslYEXza2JA",
       "google_type": "natural_feature",
-      "address": "Punta Gallinas, Uribia, La Guajira, Colombia"
+      "address": "Punta Gallinas, Uribia, La Guajira, Colombia",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "mayapo-beach",
@@ -946,7 +1034,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJwdBodVuHjI4RMm6txdZxwjQ",
       "google_type": "brunch_restaurant",
-      "address": "Unnamed Road, Manaure, La Guajira, Colombia"
+      "address": "Unnamed Road, Manaure, La Guajira, Colombia",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "san-gil",
@@ -967,7 +1057,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJqezDFSfHaY4RAO5AZKD9O6A",
       "google_type": "locality",
-      "address": "San Gil, Santander, Colombia"
+      "address": "San Gil, Santander, Colombia",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "la-guajira",
@@ -988,7 +1080,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ_zhyYhSJi44RFpd9GoPY5iI",
       "google_type": "administrative_area_level_1",
-      "address": "La Guajira, Colombia"
+      "address": "La Guajira, Colombia",
+      "source": "google-import",
+      "status": "identified"
     },
     {
       "id": "the-laughing-tiger",
@@ -1008,7 +1102,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJj_UrRIuf4jARMUXTdYNAkJk",
       "google_type": "bistro",
-      "address": "593 17-18 Soi Sukhumvit 33/1, Khwaeng Khlong Tan Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand"
+      "address": "593 17-18 Soi Sukhumvit 33/1, Khwaeng Khlong Tan Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "sky-view-360",
@@ -1029,7 +1125,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ-_UnoBiZ4jAREF0SmP4nCTQ",
       "google_type": "bar",
-      "address": "25th Floor Grand China Bangkok 215 Yaowarat Rd, Khwaeng Samphanthawong, Khet Samphanthawong, Krung Thep Maha Nakhon 10100, Thailand"
+      "address": "25th Floor Grand China Bangkok 215 Yaowarat Rd, Khwaeng Samphanthawong, Khet Samphanthawong, Krung Thep Maha Nakhon 10100, Thailand",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "aether-bkk",
@@ -1050,7 +1148,12 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJQXprckif4jARQ_SjVuADnMM",
       "google_type": "cocktail_bar",
-      "address": "92 Central Park Offices Building, Unit No.HH4401 44th Floor, ถ. พระรามที่ 4 แขวงสีลม เขตบางรัก กรุงเทพมหานคร 10500, Thailand"
+      "address": "92 Central Park Offices Building, Unit No.HH4401 44th Floor, ถ. พระรามที่ 4 แขวงสีลม เขตบางรัก กรุงเทพมหานคร 10500, Thailand",
+      "sources": [
+        "https://www.instagram.com/bangkok.rooftops/reel/DfXZaiMBGvg/"
+      ],
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "baan-e-sarn-muangyos",
@@ -1071,7 +1174,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJh4EZXfye4jARlrKiEblEEi8",
       "google_type": "thai_restaurant",
-      "address": "Sukhumvit 31, Khwaeng Khlong Toei Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand"
+      "address": "Sukhumvit 31, Khwaeng Khlong Toei Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "prawn-fishing-71-71",
@@ -1084,14 +1189,17 @@
       "coords_precision": "exact",
       "google_maps_url": "https://www.google.com/maps/place/%E0%B8%9A%E0%B9%88%E0%B8%AD%E0%B8%95%E0%B8%81%E0%B8%81%E0%B8%B8%E0%B9%89%E0%B8%87+71+Prawn+Fishing/data=!4m2!3m1!1s0x30e29d43f8a12139:0x6a35ba8bd2d45baf",
       "tags": [
-        "Want to go"
+        "Want to go",
+        "superlocal"
       ],
       "starred": false,
       "added": "2026-11-12",
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJOSGh-EOd4jARr1vU0ou6NWo",
       "google_type": "restaurant",
-      "address": "3 Soi Sangkhom Songkhro 16, Lane 9, Khwaeng Lat Phrao, Khet Lat Phrao, Krung Thep Maha Nakhon 10230, Thailand"
+      "address": "3 Soi Sangkhom Songkhro 16, Lane 9, Khwaeng Lat Phrao, Khet Lat Phrao, Krung Thep Maha Nakhon 10230, Thailand",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "koishikawa-korakuen",
@@ -1111,7 +1219,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJBVDeRkaMGGARXsIjrhYCIhs",
       "google_type": "garden",
-      "address": "1-chōme-6-6 Kōraku, Bunkyo City, Tokyo 112-0004, Japan"
+      "address": "1-chōme-6-6 Kōraku, Bunkyo City, Tokyo 112-0004, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "hamarikyu-gardens",
@@ -1131,7 +1241,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJwfegutyLGGARGjiY-L2eSps",
       "google_type": "garden",
-      "address": "1-1 Hamarikyūteien, Chuo City, Tokyo 104-0046, Japan"
+      "address": "1-1 Hamarikyūteien, Chuo City, Tokyo 104-0046, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "hotel-tagawa",
@@ -1151,7 +1263,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJsb9b6rn1HWARQgtHY5qjSmE",
       "google_type": "hotel",
-      "address": "11700-96 Yomase, Yamanouchi, Shimotakai District, Nagano 381-0405, Japan"
+      "address": "11700-96 Yomase, Yamanouchi, Shimotakai District, Nagano 381-0405, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "shiga-kogen-prince-hotel",
@@ -1171,7 +1285,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJq6qapYTzHWAR4ideZAw-JPw",
       "google_type": "hotel",
-      "address": "Japan, 〒381-0401 Nagano, Shimotakai District, Yamanouchi, 下高井郡山ノ内町 焼額山"
+      "address": "Japan, 〒381-0401 Nagano, Shimotakai District, Yamanouchi, 下高井郡山ノ内町 焼額山",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "tokyo-joypolis",
@@ -1191,7 +1307,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJuTdPXvaJGGARJhT_Ai6urFQ",
       "google_type": "amusement_park",
-      "address": "Japan, 〒135-0091 Tokyo, Minato City, Daiba, 1-chōme−6−１ DECKS Tokyo Beach, 3F～5F"
+      "address": "Japan, 〒135-0091 Tokyo, Minato City, Daiba, 1-chōme−6−１ DECKS Tokyo Beach, 3F～5F",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "honls-beach",
@@ -1211,7 +1329,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJbUKsQwMPVHkR9bOqralbZZY",
       "google_type": "beach",
-      "address": "Honl’s Beach, Kailua-Kona, HI 96740, USA"
+      "address": "Honl’s Beach, Kailua-Kona, HI 96740, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "kahaluu-beach-park",
@@ -1231,7 +1351,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJaw-7CvEFVHkRHFKGuP4ZT_s",
       "google_type": "park",
-      "address": "78-6702 Ali‘i Dr, Kailua-Kona, HI 96740, USA"
+      "address": "78-6702 Ali‘i Dr, Kailua-Kona, HI 96740, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "la-aloa-beach-park-aka-magic-sands",
@@ -1251,7 +1373,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ1Z5SH10PVHkR57HBsNn_s8I",
       "google_type": "tourist_attraction",
-      "address": "Ali'i Drive, Kailua-Kona, HI 96740, USA"
+      "address": "Ali'i Drive, Kailua-Kona, HI 96740, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "grand-hyatt-erawan-bangkok",
@@ -1271,7 +1395,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ_VRiedCe4jAROVhWzyN8hJ4",
       "google_type": "hotel",
-      "address": "494 Thanon Ratchadamri, Khwaeng Lumphini, Pathum Wan, Krung Thep Maha Nakhon 10330, Thailand"
+      "address": "494 Thanon Ratchadamri, Khwaeng Lumphini, Pathum Wan, Krung Thep Maha Nakhon 10330, Thailand",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "sheraton-grand-los-angeles",
@@ -1291,7 +1417,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJmRr_HrTHwoARjigvltPYgzo",
       "google_type": "hotel",
-      "address": "711 S Hope St, Los Angeles, CA 90017, USA"
+      "address": "711 S Hope St, Los Angeles, CA 90017, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "839-s-hill-st",
@@ -1311,7 +1439,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJvRBJc8rHwoAR7im04s5q0aI",
       "google_type": "premise",
-      "address": "839 S Hill St, Los Angeles, CA 90014, USA"
+      "address": "839 S Hill St, Los Angeles, CA 90014, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "734-s-spring-st",
@@ -1331,7 +1461,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJlXHizMrHwoAR_sHpAiy7QVE",
       "google_type": "subpremise",
-      "address": "734 S Spring St, Los Angeles, CA 90014, USA"
+      "address": "734 S Spring St, Los Angeles, CA 90014, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "cassisbar",
@@ -1352,7 +1484,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJdfh8rOwIAWARpmMY_avd6O4",
       "google_type": "bar",
-      "address": "Japan, 〒604-8017 Kyoto, Nakagyo Ward, Zaimokuchō, １８８−３ 四階"
+      "address": "Japan, 〒604-8017 Kyoto, Nakagyo Ward, Zaimokuchō, １８８−３ 四階",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "hozugawa-river-boat-ride-hozugawa-kudari",
@@ -1373,7 +1507,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ5e_0rsRUAGARV6H3azfT3DM",
       "google_type": "tourist_attraction",
-      "address": "Shimonakajima-2 Hozuchō, Kameoka, Kyoto 621-0005, Japan"
+      "address": "Shimonakajima-2 Hozuchō, Kameoka, Kyoto 621-0005, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "zaza-pub-kyoto",
@@ -1394,7 +1530,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJKQUNgYMIAWARqhPm6TspGzI",
       "google_type": "pub",
-      "address": "71-25 Daikokuchō, Nakagyo Ward, Kyoto, 604-8031, Japan"
+      "address": "71-25 Daikokuchō, Nakagyo Ward, Kyoto, 604-8031, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "apotheca",
@@ -1415,7 +1553,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJt2feQJEIAWAR5_Dfem6CrIs",
       "google_type": "bar",
-      "address": "Japan, 〒604-8063 Kyoto, Nakagyo Ward, Aburayachō, １４５ 洋燈館 4F"
+      "address": "Japan, 〒604-8063 Kyoto, Nakagyo Ward, Aburayachō, １４５ 洋燈館 4F",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "bar-base",
@@ -1436,7 +1576,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJke2BJJUIAWARTeo2lyYOEs0",
       "google_type": "bar",
-      "address": "Japan, 〒604-8024 Kyoto, Nakagyo Ward, Kamiyachō, 紙屋町366 麗峰会館1-3"
+      "address": "Japan, 〒604-8024 Kyoto, Nakagyo Ward, Kamiyachō, 紙屋町366 麗峰会館1-3",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "bees-knees",
@@ -1457,7 +1599,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJkYhGJJUIAWARp8PoK5Agvq4",
       "google_type": "bar",
-      "address": "Japan, 〒604-8024 Kyoto, Nakagyo Ward, Kamiyachō, ３６４ マツヤビル 1F"
+      "address": "Japan, 〒604-8024 Kyoto, Nakagyo Ward, Kamiyachō, ３６４ マツヤビル 1F",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "rocking-chair",
@@ -1478,7 +1622,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJq-7HB74IAWARd3WH2Xs6saI",
       "google_type": "bar",
-      "address": "434-2 Tachibanachō, Shimogyo Ward, Kyoto, 600-8044, Japan"
+      "address": "434-2 Tachibanachō, Shimogyo Ward, Kyoto, 600-8044, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "rutubo-smokehouse",
@@ -1499,7 +1645,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJoxuaHJoJAWARJLn9yycbYYM",
       "google_type": "manufacturer",
-      "address": "125 Sagarimatsuchō, Shimogyo Ward, Kyoto, 606-8392, Japan"
+      "address": "125 Sagarimatsuchō, Shimogyo Ward, Kyoto, 606-8392, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "scotch-branch",
@@ -1520,7 +1668,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJFwI0CXIJAWARbqJWSXAtk6Q",
       "google_type": "cocktail_bar",
-      "address": "Japan, 〒604-8066 Kyoto, Nakagyo Ward, Iseyachō, 354番地1 伽羅ビル 1階 奥（電話ボックス"
+      "address": "Japan, 〒604-8066 Kyoto, Nakagyo Ward, Iseyachō, 354番地1 伽羅ビル 1階 奥（電話ボックス",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "mayday-coffee-bar",
@@ -1541,7 +1691,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJgV-Lqv0HAWAR5eSz7iD_QUI",
       "google_type": "bar",
-      "address": "47-2 Murasakino Unrininchō, Kita Ward, Kyoto, 603-8214, Japan"
+      "address": "47-2 Murasakino Unrininchō, Kita Ward, Kyoto, 603-8214, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "monday",
@@ -1562,7 +1714,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJac2aJQoHAWARZPEzii7NJ6k",
       "google_type": "bar_and_grill",
-      "address": "644 Tōzaitawarayachō, Kamigyo Ward, Kyoto, 602-8294, Japan"
+      "address": "644 Tōzaitawarayachō, Kamigyo Ward, Kyoto, 602-8294, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "1g",
@@ -1583,7 +1737,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJZalsIxwJAWARA488BB9JmhE",
       "google_type": "bar",
-      "address": "Japan, 〒604-8244 Kyoto, Nakagyo Ward, Motohonnōjichō, ３８８ 1階 奥の冷蔵庫の扉"
+      "address": "Japan, 〒604-8244 Kyoto, Nakagyo Ward, Motohonnōjichō, ３８８ 1階 奥の冷蔵庫の扉",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "kazubar",
@@ -1604,7 +1760,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJv77655QIAWARhZnJNlAVxyQ",
       "google_type": "bar",
-      "address": "Japan, 〒604-8023 Kyoto, Nakagyo Ward, Bizenjimachō, 309- 4 HKビル ３Ｆ"
+      "address": "Japan, 〒604-8023 Kyoto, Nakagyo Ward, Bizenjimachō, 309- 4 HKビル ３Ｆ",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "naramachi",
@@ -1624,7 +1782,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJI2QoZ4s5AWARyT7_h6JrcIg",
       "google_type": "neighborhood",
-      "address": "Naramachi, Nara, Japan"
+      "address": "Naramachi, Nara, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "todai-ji",
@@ -1644,7 +1804,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ3XYIepA5AWARjzzVnT-skPg",
       "google_type": "buddhist_temple",
-      "address": "406-1 Zōshichō, Nara, 630-8587, Japan"
+      "address": "406-1 Zōshichō, Nara, 630-8587, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "nara-park",
@@ -1664,7 +1826,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJYWCMvZY5AWARVnREV_OsbPk",
       "google_type": "park",
-      "address": "Nara, Japan"
+      "address": "Nara, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "argent-shijo",
@@ -1684,7 +1848,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJh5NGmJYIAWARhXeQNDPetzk",
       "google_type": "premise",
-      "address": "Argent Shijo, 516 Masuyachō, Nakagyo Ward, Kyoto, 604-8053, Japan"
+      "address": "Argent Shijo, 516 Masuyachō, Nakagyo Ward, Kyoto, 604-8053, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "sekigahara",
@@ -1705,7 +1871,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJsbT2nm3LA2ARmsq9NRHsBTY",
       "google_type": "locality",
-      "address": "Sekigahara, Fuwa District, Gifu, Japan"
+      "address": "Sekigahara, Fuwa District, Gifu, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "mount-fuji",
@@ -1725,7 +1893,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJmcj9QppiGWAR36TzFsn8oaY",
       "google_type": "mountain_peak",
-      "address": "Mount Fuji, Kitayama, Fujinomiya, Shizuoka 418-0112, Japan"
+      "address": "Mount Fuji, Kitayama, Fujinomiya, Shizuoka 418-0112, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "hakone",
@@ -1746,7 +1916,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJe9yyYAyiGWARJnuXrBe9BSY",
       "google_type": "locality",
-      "address": "Hakone, Ashigarashimo District, Kanagawa, Japan"
+      "address": "Hakone, Ashigarashimo District, Kanagawa, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "honno-ji-temple",
@@ -1767,7 +1939,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJAR2bZpIIAWAR5joJ9NbWjR4",
       "google_type": "buddhist_temple",
-      "address": "522 Shimohonnōjimaechō, Nakagyo Ward, Kyoto, 604-8091, Japan"
+      "address": "522 Shimohonnōjimaechō, Nakagyo Ward, Kyoto, 604-8091, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "himeji-castle",
@@ -1787,7 +1961,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJsyQzogPgVDURsYG6bi-MT3o",
       "google_type": "castle",
-      "address": "68 Honmachi, Himeji, Hyogo 670-0012, Japan"
+      "address": "68 Honmachi, Himeji, Hyogo 670-0012, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "fushimi-inari-taisha",
@@ -1808,7 +1984,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJIW0uPRUPAWAR6eI6dRzKGns",
       "google_type": "shinto_shrine",
-      "address": "68 Fukakusa Yabunouchichō, Fushimi Ward, Kyoto, 612-0882, Japan"
+      "address": "68 Fukakusa Yabunouchichō, Fushimi Ward, Kyoto, 612-0882, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "enryaku-ji-temple",
@@ -1829,7 +2007,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJMyzNoxsKAWARlcl_aAD9XZA",
       "google_type": "buddhist_temple",
-      "address": "4220 Sakamotohonmachi, Otsu, Shiga 520-0116, Japan"
+      "address": "4220 Sakamotohonmachi, Otsu, Shiga 520-0116, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "higashiyama-jisho-ji",
@@ -1850,7 +2030,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ4W9CCwUJAWARyauI6BzKiiU",
       "google_type": "buddhist_temple",
-      "address": "2 Ginkakujichō, Sakyo Ward, Kyoto, 606-8402, Japan"
+      "address": "2 Ginkakujichō, Sakyo Ward, Kyoto, 606-8402, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "okazaki-shrine",
@@ -1871,7 +2053,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJqeJAF-IIAWARU4YU3rm3HcI",
       "google_type": "shinto_shrine",
-      "address": "Japan, 〒606-8332 Kyoto, Sakyo Ward, Okazaki Higashitennōchō, ５１番地"
+      "address": "Japan, 〒606-8332 Kyoto, Sakyo Ward, Okazaki Higashitennōchō, ５１番地",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "kinkaku-ji",
@@ -1892,7 +2076,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJvUbrwCCoAWARX2QiHCsn5A4",
       "google_type": "buddhist_temple",
-      "address": "1 Kinkakujichō, Kita Ward, Kyoto, 603-8361, Japan"
+      "address": "1 Kinkakujichō, Kita Ward, Kyoto, 603-8361, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "nanzen-ji",
@@ -1913,7 +2099,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ_fuXcyEJAWARTQDnx6Q5szg",
       "google_type": "buddhist_temple",
-      "address": "86 Nanzenji Fukuchichō, Sakyo Ward, Kyoto, 606-8435, Japan"
+      "address": "86 Nanzenji Fukuchichō, Sakyo Ward, Kyoto, 606-8435, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "kiyomotocho",
@@ -1934,7 +2122,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJa15r5MEIAWARxYF-wuJXvxI",
       "google_type": "sublocality_level_2",
-      "address": "Kiyomotocho, Higashiyama Ward, Kyoto, 605-0084, Japan"
+      "address": "Kiyomotocho, Higashiyama Ward, Kyoto, 605-0084, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "yasaka-shrine",
@@ -1955,7 +2145,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJqewQoHkIAWAR6RokWp3Iesc",
       "google_type": "shinto_shrine",
-      "address": "625 Gionmachi Kitagawa, Higashiyama Ward, Kyoto, 605-0073, Japan"
+      "address": "625 Gionmachi Kitagawa, Higashiyama Ward, Kyoto, 605-0073, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "hokan-ji-temple-yasaka-pagoda",
@@ -1976,7 +2168,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJIcT4YMUIAWARSTUi4EEky7E",
       "google_type": "buddhist_temple",
-      "address": "京都市東山区清水, 388 Yasaka Kamimachi, Higashiyama Ward, Kyoto, 605-0862, Japan"
+      "address": "京都市東山区清水, 388 Yasaka Kamimachi, Higashiyama Ward, Kyoto, 605-0862, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "kiyomizu-dera",
@@ -1997,7 +2191,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJB_vchdMIAWARujTEUIZlr2I",
       "google_type": "buddhist_temple",
-      "address": "1-chōme-294 Kiyomizu, Higashiyama Ward, Kyoto, 605-0862, Japan"
+      "address": "1-chōme-294 Kiyomizu, Higashiyama Ward, Kyoto, 605-0862, Japan",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "antonio-b-won-pat-international-airport",
@@ -2017,7 +2213,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJPRUKhrCCH2cRnYdOC-RLG5c",
       "google_type": "international_airport",
-      "address": "355 Chalan Pasaheru B224-A, Tamuning, 96913, Guam"
+      "address": "355 Chalan Pasaheru B224-A, Tamuning, 96913, Guam",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "majuro",
@@ -2037,7 +2235,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJnZD-RTocD2URTaX9TAnllyM",
       "google_type": "colloquial_area",
-      "address": "Majuro, Majuro Atoll, RMI"
+      "address": "Majuro, Majuro Atoll, RMI",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "kwajalein",
@@ -2054,7 +2254,9 @@
       ],
       "starred": false,
       "added": "2026-11-12",
-      "imported_from": "google-saved-lists"
+      "imported_from": "google-saved-lists",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "chuuk",
@@ -2074,7 +2276,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJo8ZTcyyPZ2YROovdWL4T2a0",
       "google_type": "administrative_area_level_1",
-      "address": "Chuuk, Micronesia"
+      "address": "Chuuk, Micronesia",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "aqueduct-of-valens",
@@ -2094,7 +2298,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ7XEPw6e5yhQRenpHlTxxujU",
       "google_type": "historical_landmark",
-      "address": "Kalenderhane, 34083 Fatih/İstanbul, Türkiye"
+      "address": "Kalenderhane, 34083 Fatih/İstanbul, Türkiye",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "parque-comfama-guatape",
@@ -2114,7 +2320,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJZZJDaRgdRI4RUth4p69FZFI",
       "google_type": "community_center",
-      "address": "Embalse El Peñol, Km 10, Guatape, Guatapé, Antioquia, Colombia"
+      "address": "Embalse El Peñol, Km 10, Guatape, Guatapé, Antioquia, Colombia",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "puerto-de-carti",
@@ -2134,7 +2342,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ1X1IkivqVI4RvmK86fRXVjA",
       "google_type": "association_or_organization",
-      "address": "F24C+2Q4, Warsobtugua, Guna Yala, Panama"
+      "address": "F24C+2Q4, Warsobtugua, Guna Yala, Panama",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "the-garland",
@@ -2154,7 +2364,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJm_HBFxi-woARkZXB2pdshwg",
       "google_type": "hotel",
-      "address": "4222 Vineland Ave, North Hollywood, CA 91602, USA"
+      "address": "4222 Vineland Ave, North Hollywood, CA 91602, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "earthquake-fault",
@@ -2174,7 +2386,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJh3-MiQoNloARQfp5wysBRAE",
       "google_type": "hiking_area",
-      "address": "7 Minaret Rd, Mammoth Lakes, CA 93546, USA"
+      "address": "7 Minaret Rd, Mammoth Lakes, CA 93546, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "inyo-craters",
@@ -2194,7 +2408,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJt4QqUY0SloAR-6p31HbQQwk",
       "google_type": "historical_landmark",
-      "address": "Mammoth Scenic Loop, Mammoth Lakes, CA 93546, USA"
+      "address": "Mammoth Scenic Loop, Mammoth Lakes, CA 93546, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "hot-creek-geologic-site-hot-spring-side",
@@ -2214,7 +2430,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJZUXpPG0FloARPP0djHsPJhk",
       "google_type": "historical_landmark",
-      "address": "Unnamed Road, Mammoth Lakes, CA 93546, USA"
+      "address": "Unnamed Road, Mammoth Lakes, CA 93546, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "mammoth-museum-at-the-hayden-cabin",
@@ -2234,7 +2452,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJk8ypayUMloARhP9qZ-JhDRc",
       "google_type": "museum",
-      "address": "5489 Sherwin Creek Rd, Mammoth Lakes, CA 93546, USA"
+      "address": "5489 Sherwin Creek Rd, Mammoth Lakes, CA 93546, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "mammoth-consolidated-mine",
@@ -2254,7 +2474,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJ7YRtwoULloARiqczBUSZbh0",
       "google_type": "natural_feature",
-      "address": "Mammoth Consolidated Mine, Mammoth Lakes, CA 93546, USA"
+      "address": "Mammoth Consolidated Mine, Mammoth Lakes, CA 93546, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "fat-daddy-s-smokehouse",
@@ -2274,7 +2496,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJx5rPW3PQVHkR7UNUHTxtVz4",
       "google_type": "barbecue_restaurant",
-      "address": "1913 S Kihei Rd, Kihei, HI 96753, USA"
+      "address": "1913 S Kihei Rd, Kihei, HI 96753, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "mobile-mechanic-mt",
@@ -2294,7 +2518,9 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJbX-htVZHRVMRjcSBXRsPL2c",
       "google_type": "car_repair",
-      "address": "4419 E Valley Center Rd, Bozeman, MT 59718, USA"
+      "address": "4419 E Valley Center Rd, Bozeman, MT 59718, USA",
+      "source": "google-import",
+      "status": "want-to-go"
     },
     {
       "id": "independence-automotive-llc",
@@ -2315,7 +2541,2243 @@
       "imported_from": "google-saved-lists",
       "google_place_id": "ChIJxf0Y6lVUQ1MRzcPqGqezKCA",
       "google_type": "car_repair",
-      "address": "1825 N Montana Ave, Helena, MT 59601, USA"
+      "address": "1825 N Montana Ave, Helena, MT 59601, USA",
+      "source": "google-import",
+      "status": "want-to-go"
+    },
+    {
+      "id": "got-bangkok",
+      "name": "GOT Bangkok",
+      "category": "nightclub",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "97 Soi Sukhumvit 24, Khlong Tan, Khlong Toei, Bangkok 10110",
+      "lat": 13.7221705,
+      "lng": 100.5663225,
+      "coords_precision": "exact",
+      "notes": "Club on Sukhumvit 24 pitched as the hottest nightlife spot right now and a place to meet people; one reel says to dress in a colour code on Thursdays. About 1,000 THB+ per person, 7 PM to 3 AM.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/sskurahh/reel/DfhMA5dv6EV/",
+        "https://www.instagram.com/baldbound/reel/DV3FkEREvIK/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJ6VzCdgCf4jARkcvAJ90K9fs",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=GOT%20Bangkok&query_place_id=ChIJ6VzCdgCf4jARkcvAJ90K9fs",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "the-qlub",
+      "name": "THE QLUB",
+      "category": "spa",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "8th floor, SILQ Hotel & Residence, 41 Soi Sukhumvit 24, Khlong Tan, Khlong Toei, Bangkok 10110",
+      "lat": 13.7258471,
+      "lng": 100.5678479,
+      "coords_precision": "exact",
+      "notes": "Wellness club at SILQ with a functional training gym, an onsen with four experiences, a pool and Japanese light bites.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/thailandista/reel/DeeQGhUBpdA/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJofI6ZMOf4jARkeM_KRju28s",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=THE%20QLUB&query_place_id=ChIJofI6ZMOf4jARkeM_KRju28s",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "chum-chum-soul-song-wat",
+      "name": "Chum Chum (Soul Song Wat)",
+      "category": "mall",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "1300 Song Wat Rd, Samphanthawong, Bangkok 10100",
+      "lat": 13.7376619,
+      "lng": 100.5078955,
+      "coords_precision": "exact",
+      "notes": "Fragrance shop on Song Wat Road where you blend your own personalised perfume; pitched as a gift idea.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/thailandista/reel/DerGf4zhhJ8/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJN7jJIgCZ4jAROLw-mKCQpNk",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Chum%20Chum%20%28Soul%20Song%20Wat%29&query_place_id=ChIJN7jJIgCZ4jAROLw-mKCQpNk",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "central-village-outlet",
+      "name": "Central Village Outlet",
+      "category": "mall",
+      "city": "Samut Prakan",
+      "country": "Thailand",
+      "address": "98 Bang Chalong, Bang Phli, Samut Prakan 10540",
+      "lat": 13.6387561,
+      "lng": 100.7431735,
+      "coords_precision": "exact",
+      "notes": "Luxury outlet near the airport with a Christmas Snow Village; tourist perks include up to 50% off with the Welcome Package and VAT refunds. Shuttle bus from CentralWorld.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/thailandista/reel/DfO5hGlR_Au/",
+        "https://www.instagram.com/jamseylau/reel/DfUTQPCB4PU/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJDVO1Ob5dHTERexXu9EM9pcE",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Central%20Village%20Outlet&query_place_id=ChIJDVO1Ob5dHTERexXu9EM9pcE",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "kromo-bangkok-curio-collection-by-hilton",
+      "name": "KROMO Bangkok, Curio Collection by Hilton",
+      "category": "hotel",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "525 Sukhumvit Rd (Soi 29), Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7339918,
+      "lng": 100.5653448,
+      "coords_precision": "exact",
+      "notes": "Hotel in the Em District by BTS Phrom Phong, recommended by repeat visitors for the malls and pilates and wellness studios nearby.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/ourworlduntold/reel/DfZ11GMyxtM/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJTZX2Zf2e4jARDbDhAxJw2QE",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=KROMO%20Bangkok%2C%20Curio%20Collection%20by%20Hilton&query_place_id=ChIJTZX2Zf2e4jARDbDhAxJw2QE",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "raan-jay-fai",
+      "name": "Raan Jay Fai",
+      "category": "street-food",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "327 Maha Chai Rd, Samran Rat, Phra Nakhon, Bangkok 10200",
+      "lat": 13.7525912,
+      "lng": 100.5048189,
+      "coords_precision": "exact",
+      "notes": "Michelin-starred street-food stall run by Jay Fai, who cooks in ski goggles; the crab omelette is the signature.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/bangkok.explore/p/Der-djotNst/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJaxq89xaZ4jARQtKhE1uqq9c",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Raan%20Jay%20Fai&query_place_id=ChIJaxq89xaZ4jARQtKhE1uqq9c",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "capybara-coffee-bangkok-ekkamai",
+      "name": "Capybara Coffee Bangkok Ekkamai",
+      "category": "cafe",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "2nd floor, Union Space, 30 Sukhumvit 61, Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7243597,
+      "lng": 100.5834827,
+      "coords_precision": "exact",
+      "notes": "Animal cafe in Ekkamai with capybaras; billed as the cutest cafe in Bangkok.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/new1sh/reel/Dc3SggHzUyg/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJu7cHFOmf4jAR_Ou1AtB1mPg",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Capybara%20Coffee%20Bangkok%20Ekkamai&query_place_id=ChIJu7cHFOmf4jAR_Ou1AtB1mPg",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "queensland-hotel",
+      "name": "Queensland Hotel",
+      "category": "hotel",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Sri Ayutthaya Rd / Phaya Thai Rd, Ratchathewi, Bangkok 10400",
+      "lat": 13.75675,
+      "lng": 100.5385556,
+      "coords_precision": "exact",
+      "notes": "New hotel with skyline views where noodles cost 80 baht and food starts around 3 dollars; has a gym and a pool overlooking the city.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/thaiwithfah/reel/DfebTYYAwiB/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJOQfIziyf4jARkEd1ForF9pA",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Queensland%20Hotel&query_place_id=ChIJOQfIziyf4jARkEd1ForF9pA",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "topkart-bangkok",
+      "name": "Topkart Bangkok",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "1087/170 Phetchaburi Rd, Makkasan, Ratchathewi, Bangkok 10400",
+      "lat": 13.7498517,
+      "lng": 100.543752,
+      "coords_precision": "exact",
+      "notes": "Outdoor go-kart track in the city, shown lit up at night.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/zyrah.marieya/reel/DcnVb6uTphU/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJj5416GGf4jAR9tfl4VRJ8j4",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Topkart%20Bangkok&query_place_id=ChIJj5416GGf4jAR9tfl4VRJ8j4",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "café-amazon-experience",
+      "name": "Café Amazon Experience",
+      "category": "cafe",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Ari, Samsen Nai, Phaya Thai, Bangkok 10400",
+      "lat": 13.7789453,
+      "lng": 100.5445442,
+      "coords_precision": "exact",
+      "notes": "Flagship Café Amazon in Ari, saved as a cafe to visit.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/mahgooblife/reel/De9B07KvW8Z/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJh9xVTwCf4jARa0z9Ree4D_s",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Amazon%20Experience&query_place_id=ChIJh9xVTwCf4jARa0z9Ree4D_s",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "mira-club-bangkok",
+      "name": "MIRA CLUB BANGKOK",
+      "category": "nightclub",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "19 Soi Sukhumvit 11, Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7429081,
+      "lng": 100.5564524,
+      "coords_precision": "exact",
+      "notes": "Red-lit club on Sukhumvit 11 that the reel calls the hottest club in Thailand right now.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/159.9999999999millifresh/reel/DeZaEfxuaES/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJ46lNIG2f4jAR63rNwzA6U1Y",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=MIRA%20CLUB%20BANGKOK&query_place_id=ChIJ46lNIG2f4jAR63rNwzA6U1Y",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "rajadamnern-muay-thai-stadium",
+      "name": "Rajadamnern Muay Thai Stadium",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "8 Ratchadamnoen Nok Rd, Pom Prap Sattru Phai, Bangkok 10100",
+      "lat": 13.7609937,
+      "lng": 100.5087949,
+      "coords_precision": "exact",
+      "notes": "Muay Thai fight night, described as one of the best nights out in Bangkok.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/samzacktyler/reel/DfUOKM0AK1t/",
+        "https://www.instagram.com/adrianwidjy/reel/Dc2Viaxo0bD/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJEyraT0CZ4jAREz5xKJKTLDM",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Rajadamnern%20Muay%20Thai%20Stadium&query_place_id=ChIJEyraT0CZ4jAREz5xKJKTLDM",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "icon-cineconic-iconsiam",
+      "name": "ICON Cineconic (ICONSIAM)",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "ICONSIAM, 299 Charoen Nakhon Rd, Khlong Ton Sai, Khlong San, Bangkok 10600",
+      "lat": 13.7273355,
+      "lng": 100.509766,
+      "coords_precision": "exact",
+      "notes": "Luxury cinema at ICONSIAM for about 7 dollars: cushioned seats and easy ticketing. Good for hiding from afternoon heat or rain.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/kaitlyn_and_danny/reel/DfOaV5EuJ4n/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJTxKz6bWZ4jARaDADT3-BvUI",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=ICON%20Cineconic%20%28ICONSIAM%29&query_place_id=ChIJTxKz6bWZ4jARaDADT3-BvUI",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "the-bed-cinema-by-omazz-sf-central-pattaya",
+      "name": "The Bed Cinema by Omazz (SF Central Pattaya)",
+      "category": "activity",
+      "city": "Pattaya",
+      "country": "Thailand",
+      "address": "6M floor, Central Pattaya, 333/99 Moo 9, Bang Lamung, Chon Buri 20260",
+      "lat": 12.9343479,
+      "lng": 100.8840926,
+      "coords_precision": "building",
+      "notes": "Cinema where you watch from a bed, with 4K picture and Dolby 7.1 sound.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/central_pattaya/p/De6Vh4cGmQ0/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJG7-F8gWWAjERjeB5UCQ84ys",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Bed%20Cinema%20by%20Omazz%20%28SF%20Central%20Pattaya%29&query_place_id=ChIJG7-F8gWWAjERjeB5UCQ84ys",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "neilson-hays-library",
+      "name": "Neilson Hays Library",
+      "category": "sight",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "195 Surawong Rd, Suriya Wong, Bang Rak, Bangkok 10500",
+      "lat": 13.7270247,
+      "lng": 100.5231542,
+      "coords_precision": "exact",
+      "notes": "Time Out's November list flags the library's book sale.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/timeoutbangkok/p/DfJ-yvnE0Up/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJH1bYY9GY4jAR_FWlfQ5kgek",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Neilson%20Hays%20Library&query_place_id=ChIJH1bYY9GY4jAR_FWlfQ5kgek",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "wat-saket-golden-mount",
+      "name": "Wat Saket (Golden Mount)",
+      "category": "temple",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "344 Chakkraphatdi Phong Rd, Ban Bat, Pom Prap Sattru Phai, Bangkok 10100",
+      "lat": 13.7527691,
+      "lng": 100.5066745,
+      "coords_precision": "exact",
+      "notes": "Time Out's November list flags the Golden Mount temple fair for grazing on food.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/timeoutbangkok/p/DfJ-yvnE0Up/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJP-MtN12Z4jARlEBmga-oF4w",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Wat%20Saket%20%28Golden%20Mount%29&query_place_id=ChIJP-MtN12Z4jARlEBmga-oF4w",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "uob-live",
+      "name": "UOB LIVE",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "6th floor, EmSphere, 622 Sukhumvit Rd, Khlong Tan, Khlong Toei, Bangkok 10110",
+      "lat": 13.7322338,
+      "lng": 100.5662012,
+      "coords_precision": "exact",
+      "notes": "Concert hall in EmSphere; Time Out's November list flags the LANY show here.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/timeoutbangkok/p/DfJ-yvnE0Up/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJlUtepJKf4jARJ1AW7Fh6-EA",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=UOB%20LIVE&query_place_id=ChIJlUtepJKf4jARJ1AW7Fh6-EA",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "dip-ekkamai---garden-onsen-sauna-ice-bath",
+      "name": "Dip Ekkamai - Garden Onsen, Sauna & Ice Bath",
+      "category": "spa",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "17 Soi Phatsana 2, Phra Khanong Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7255931,
+      "lng": 100.5870531,
+      "coords_precision": "exact",
+      "notes": "Dip's newest location: a garden onsen with pool, just opened in Ekkamai.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/sammarks12/reel/DfO2MBEitwj/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJg28ZD1Gf4jARuwN9PHnjI7U",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Dip%20Ekkamai%20-%20Garden%20Onsen%2C%20Sauna%20%26%20Ice%20Bath&query_place_id=ChIJg28ZD1Gf4jARuwN9PHnjI7U",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "skyflyers-asiatique",
+      "name": "SkyFlyers (Asiatique)",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Asiatique The Riverfront, 2194 Charoen Krung Rd, Wat Phraya Krai, Bang Kho Laem, Bangkok 10120",
+      "lat": 13.7040651,
+      "lng": 100.5016644,
+      "coords_precision": "exact",
+      "notes": "Spinning swing tower at Asiatique billed as Asia's tallest; one reel calls it the best 10 dollars spent in Bangkok.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/christian_gido/reel/DfThYXtqt8X/",
+        "https://www.instagram.com/gazizqabbas/reel/DeXHlNCT6oq/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJs6oYbwCZ4jARZ7-hiM2Ofwc",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=SkyFlyers%20%28Asiatique%29&query_place_id=ChIJs6oYbwCZ4jARZ7-hiM2Ofwc",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "truelove-neverland-husky-cafe",
+      "name": "TrueLove @ Neverland (Husky Cafe)",
+      "category": "cafe",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "153 Soi Ari Samphan 2, Phaya Thai, Bangkok 10400",
+      "lat": 13.7727506,
+      "lng": 100.536068,
+      "coords_precision": "exact",
+      "notes": "Husky cafe in Ari where you pet the dogs; tagged as @neverlandsiberians.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/tayneandmaz/reel/DfcGeHahG2E/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJvUMXl66e4jARALcMSWimOWU",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=TrueLove%20%40%20Neverland%20%28Husky%20Cafe%29&query_place_id=ChIJvUMXl66e4jARALcMSWimOWU",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "vaya-spa-cafe",
+      "name": "VAYA SPA & CAFE",
+      "category": "spa",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "5/9 Soi Phrom Si 1 (Sukhumvit 39), Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7364949,
+      "lng": 100.5733473,
+      "coords_precision": "exact",
+      "notes": "New luxury spa off Sukhumvit 39.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/samzacktyler/reel/DaDATbDxi7u/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJHf_NwLOf4jARrtUTPvNUFZI",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=VAYA%20SPA%20%26%20CAFE&query_place_id=ChIJHf_NwLOf4jARrtUTPvNUFZI",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "the-ice-bath-club---bangkok",
+      "name": "The Ice Bath Club - Bangkok",
+      "category": "spa",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Unit 101, 1st floor, JLK Tower, Sukhumvit Soi 3, Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7409046,
+      "lng": 100.5552142,
+      "coords_precision": "exact",
+      "notes": "Drop-in cold plunge, ice bucket bath, social sauna and hot bath; communal and no appointment needed.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/hanseldes/reel/De9bs1kzhx7/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJG802Tpaf4jARdV_fVxNaGvU",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Ice%20Bath%20Club%20-%20Bangkok&query_place_id=ChIJG802Tpaf4jARdV_fVxNaGvU",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "alice-massage-nana-4",
+      "name": "Alice Massage Nana 4",
+      "category": "spa",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "21/6 Soi Sukhumvit 4, Khlong Toei, Bangkok 10110",
+      "lat": 13.7402068,
+      "lng": 100.553377,
+      "coords_precision": "exact",
+      "notes": "Massage and spa on Sukhumvit Soi 4, opposite Hillary 1, from a few hundred baht. This is the shop's own ad.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/alice_massage_nana4/reel/DfZQQqcnDHv/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJQZyoAACf4jARTwVUbpOEQis",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Alice%20Massage%20Nana%204&query_place_id=ChIJQZyoAACf4jARTwVUbpOEQis",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "project-quiet-room-t-one-building",
+      "name": "Project Quiet Room (T-One Building)",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "20th floor, T-One Building, 8 Sukhumvit Rd (Soi 40), Phra Khanong, Khlong Toei, Bangkok 10110",
+      "lat": 13.7223496,
+      "lng": 100.5804235,
+      "coords_precision": "building",
+      "notes": "Free quiet room with skyline views for a slow day; the location comes from the poster's own comment.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/bangkok_baddie/reel/DfSNnFlpRSe/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJDwVCVCmf4jARncKKjBeC8OE",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Project%20Quiet%20Room%20%28T-One%20Building%29&query_place_id=ChIJDwVCVCmf4jARncKKjBeC8OE",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "review_note": "Pin is the T-One Building; Google has no separate listing for the room.",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "baia-bangkok",
+      "name": "Baia Bangkok",
+      "category": "restaurant",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Pipa Hotel, 16 Soi Sukhumvit 11, Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7429938,
+      "lng": 100.5567902,
+      "coords_precision": "exact",
+      "notes": "Italian restaurant with a party atmosphere; the reel shows a free Aperol offer.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/p.hilyy/reel/De58YjeROiV/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJu7_6De2f4jARZIVt8z-FiRI",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Baia%20Bangkok&query_place_id=ChIJu7_6De2f4jARZIVt8z-FiRI",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "copper-beyond-buffet-gaysorn-amarin",
+      "name": "Copper Beyond Buffet Gaysorn Amarin",
+      "category": "restaurant",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "3rd floor, Gaysorn Amarin, 502 Phloen Chit Rd, Lumphini, Pathum Wan, Bangkok 10330",
+      "lat": 13.7436938,
+      "lng": 100.5413349,
+      "coords_precision": "exact",
+      "notes": "International all-you-can-eat buffet with seafood, sushi and grill; the Premium Foie Gras package was 2,099 THB net per person via Hungry Hub.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/thailandista/reel/DegxpgdBiUX/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJO8MKjW2f4jARj37d2JR3l8c",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Copper%20Beyond%20Buffet%20Gaysorn%20Amarin&query_place_id=ChIJO8MKjW2f4jARj37d2JR3l8c",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "unculture-silom-rooftop-bar",
+      "name": "Unculture Silom Rooftop Bar",
+      "category": "rooftop-bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "36-38 Naradhiwat Rajanagarindra Rd, Si Lom, Bang Rak, Bangkok 10500",
+      "lat": 13.7256334,
+      "lng": 100.5280185,
+      "coords_precision": "exact",
+      "notes": "Bar with close-up views of passing BTS trains; tagged as @unculture.bkk.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/tema_dark/reel/Deet-TvSSlv/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJEc_x3gWZ4jARUu81t7ELjg0",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Unculture%20Silom%20Rooftop%20Bar&query_place_id=ChIJEc_x3gWZ4jARUu81t7ELjg0",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "lumphini-park",
+      "name": "Lumphini Park",
+      "category": "park",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Lumphini, Pathum Wan, Bangkok 10330",
+      "lat": 13.7314281,
+      "lng": 100.5416984,
+      "coords_precision": "exact",
+      "notes": "Free outdoor Zumba classes in the park in the evening.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/javed_clicks/reel/Dc_IKavSF4b/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJG7BL7Saf4jARNmn5AQiyAaw",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Lumphini%20Park&query_place_id=ChIJG7BL7Saf4jARNmn5AQiyAaw",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "haidilao-hotpot-central-rama-9",
+      "name": "Haidilao Hotpot (Central Rama 9)",
+      "category": "restaurant",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "7th floor, Central Rama 9, Rama IX Rd, Huai Khwang, Bangkok 10310",
+      "lat": 13.7580056,
+      "lng": 100.5663428,
+      "coords_precision": "exact",
+      "notes": "Hot pot that's still serving at 2 AM.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/bangkokbyjudy/reel/DezMEISzj-z/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJdTCD0Fmf4jAR3Haq_ZjU3nM",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Haidilao%20Hotpot%20%28Central%20Rama%209%29&query_place_id=ChIJdTCD0Fmf4jAR3Haq_ZjU3nM",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "little-wood",
+      "name": "Little Wood",
+      "category": "cafe",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Rama IX Soi 15/1, Bang Kapi, Huai Khwang, Bangkok 10310",
+      "lat": 13.7552915,
+      "lng": 100.5887071,
+      "coords_precision": "exact",
+      "notes": "Garden cafe with goats you can feed; two reels call it a favourite, low-stress cafe.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/malinandjakob/reel/DdEZ_GDpgEB/",
+        "https://www.instagram.com/egorprolive/reel/De3a71Sy88z/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJabaCefGf4jARgByXoHcVxWk",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Little%20Wood&query_place_id=ChIJabaCefGf4jARgByXoHcVxWk",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "bitstudio-gallery",
+      "name": "bit.studio gallery",
+      "category": "museum",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "3rd floor, Slowcombo, 126 Soi Chula 50, Wang Mai, Pathum Wan, Bangkok 10330",
+      "lat": 13.7345401,
+      "lng": 100.5271182,
+      "coords_precision": "exact",
+      "notes": "Interactive art studio, part of a one-day Bangkok must-do list.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/adrianwidjy/reel/Dc2Viaxo0bD/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJs88pwriZ4jARaStuJpLRuKs",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=bit.studio%20gallery&query_place_id=ChIJs88pwriZ4jARaStuJpLRuKs",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "pop-mart-cafe-iconsiam",
+      "name": "POP MART Cafe (ICONSIAM)",
+      "category": "cafe",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "ICONSIAM, Charoen Nakhon Rd, Khlong Ton Sai, Khlong San, Bangkok 10600",
+      "lat": 13.726349,
+      "lng": 100.510544,
+      "coords_precision": "exact",
+      "notes": "Character-themed cafe at ICONSIAM, suggested for dessert in a one-day must-do list.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/adrianwidjy/reel/Dc2Viaxo0bD/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJsat4KgCZ4jARDRUlunjs0Gs",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=POP%20MART%20Cafe%20%28ICONSIAM%29&query_place_id=ChIJsat4KgCZ4jARDRUlunjs0Gs",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "akara-sky-hanuman-bangkok",
+      "name": "Akara Sky Hanuman Bangkok",
+      "category": "rooftop-bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "58th-61st floor, One City Centre, 548 Phloen Chit Rd, Lumphini, Pathum Wan, Bangkok 10330",
+      "lat": 13.7420325,
+      "lng": 100.5462515,
+      "coords_precision": "exact",
+      "notes": "Rooftop with interactive exhibits, bar and food, the evening stop in a one-day must-do list. Recommended by the two Thai girls we met at Above Eleven.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/adrianwidjy/reel/Dc2Viaxo0bD/",
+        "https://maps.app.goo.gl/AxSvGnn94jRfXgHfA"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJkxdwWiyf4jARdUV1zHHjqlo",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Akara%20Sky%20Hanuman%20Bangkok&query_place_id=ChIJkxdwWiyf4jARdUV1zHHjqlo",
+      "imported_from": "instagram-saved-bkk",
+      "review": "approved",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "newstand",
+      "name": "newstand.",
+      "category": "cafe",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "582 Soi 5, Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7366154,
+      "lng": 100.6021329,
+      "coords_precision": "exact",
+      "notes": "Cafe where you drink coffee in a bed; tagged as @newstandth.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/eclairn/reel/DejSTq8PK50/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJlXLMegKf4jARoxOwr3_hHzQ",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=newstand.&query_place_id=ChIJlXLMegKf4jARoxOwr3_hHzQ",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "review_note": "Google match is uncertain: the listing has no reviews and the reel gives no address.",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "965-bangkok",
+      "name": "965 | Bangkok",
+      "category": "cafe",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "965 Soi Wanit 2, Talat Noi, Samphanthawong, Bangkok 10100",
+      "lat": 13.7329645,
+      "lng": 100.5132529,
+      "coords_precision": "exact",
+      "notes": "Hidden cafe in a plant-covered old house in Talat Noi.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/samzacktyler/reel/DfKFcFbgk02/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJzyd4esyZ4jARjDlkOpNhnbI",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=965%20%7C%20Bangkok&query_place_id=ChIJzyd4esyZ4jARjDlkOpNhnbI",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "benjakitti-park",
+      "name": "Benjakitti Park",
+      "category": "park",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Ratchadaphisek Rd, Khlong Toei, Bangkok 10110",
+      "lat": 13.7292327,
+      "lng": 100.558726,
+      "coords_precision": "exact",
+      "notes": "Free Thai Walk Meetup by @thaiworldcommunity: walk, talk and practise Thai, capped at 30 people. The saved post was for Sun 1 Nov, 4:30 to 6 PM; check their page for the next one.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/thaiworldcommunity/p/DfHde5IEi2Z/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJmfMfvBuf4jAR9rugvZd5Lyc",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Benjakitti%20Park&query_place_id=ChIJmfMfvBuf4jAR9rugvZd5Lyc",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "terminal-21-asok",
+      "name": "Terminal 21 Asok",
+      "category": "mall",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "88 Soi Sukhumvit 19, Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7379635,
+      "lng": 100.5604058,
+      "coords_precision": "exact",
+      "notes": "The 2nd-floor toilets are themed like a red train carriage.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/papino_th/reel/DerjlwuTrG_/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJuWuZbh6f4jAReZMEm2xxgzM",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Terminal%2021%20Asok&query_place_id=ChIJuWuZbh6f4jAReZMEm2xxgzM",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "benchakitti-sports-center",
+      "name": "Benchakitti Sports Center",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Building 3, inside Benjakitti Park, 184 Rama IV Rd, Khlong Toei, Bangkok 10110",
+      "lat": 13.7325235,
+      "lng": 100.5547603,
+      "coords_precision": "exact",
+      "notes": "Free public gym in the middle of the park: register in the BKK Active app, show the front desk and sign in on paper, then look for building 3.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/ninanoodlesoup/reel/DeHXwlAT0io/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJlaP_q0Gf4jARPKZLTj5dtoE",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Benchakitti%20Sports%20Center&query_place_id=ChIJlaP_q0Gf4jARPKZLTj5dtoE",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "barbeque-nation",
+      "name": "Barbeque Nation",
+      "category": "restaurant",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "2nd floor, Hyatt Regency Bangkok Sukhumvit, 1 Soi Sukhumvit 13, Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7397499,
+      "lng": 100.5568102,
+      "coords_precision": "exact",
+      "notes": "All-you-can-eat Indian buffet for 399 baht.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/_beardedtravels/reel/DerPg4BN80b/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJ30tae3yf4jAR_WbjoMm70a0",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Barbeque%20Nation&query_place_id=ChIJ30tae3yf4jAR_WbjoMm70a0",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "fitness-first-club-iconsiam",
+      "name": "Fitness First Club Iconsiam",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "7th floor, ICONSIAM, 299 Charoen Nakhon Rd, Khlong Ton Sai, Khlong San, Bangkok 10600",
+      "lat": 13.72616,
+      "lng": 100.510118,
+      "coords_precision": "exact",
+      "notes": "The reel's pick for a premium gym with nice views.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/patchadders/reel/Debb8pYTG0z/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJOVJW-4aZ4jARymTAdirAXA4",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Fitness%20First%20Club%20Iconsiam&query_place_id=ChIJOVJW-4aZ4jARymTAdirAXA4",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "muscle-factory",
+      "name": "Muscle Factory",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "2 Soi Sukhumvit 56 Yaek 3-1, Phra Khanong Tai, Phra Khanong, Bangkok 10260",
+      "lat": 13.6988693,
+      "lng": 100.5992545,
+      "coords_precision": "exact",
+      "notes": "The reel's pick for old-school muscle building.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/patchadders/reel/Debb8pYTG0z/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJ2zp9be2f4jAR1dog6EexzDA",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Muscle%20Factory&query_place_id=ChIJ2zp9be2f4jAR1dog6EexzDA",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "thonglor-crossfit",
+      "name": "Thonglor CrossFit",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "74 Soi Sukhumvit 51, Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7304496,
+      "lng": 100.5773162,
+      "coords_precision": "exact",
+      "notes": "The reel's pick for functional training, Hyrox, CrossFit and calisthenics.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/patchadders/reel/Debb8pYTG0z/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJy_BJV6qf4jARPDVG9gm7ybs",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Thonglor%20CrossFit&query_place_id=ChIJy_BJV6qf4jARPDVG9gm7ybs",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "pattavikorn-market-new-project",
+      "name": "Pattavikorn Market New Project",
+      "category": "market",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Nawamin Rd, Khlong Kum, Bueng Kum, Bangkok 10240",
+      "lat": 13.8158513,
+      "lng": 100.6528253,
+      "coords_precision": "exact",
+      "notes": "Huge thrift market the poster rates above the better-known 'red building'; keep the whole day free.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/poppymcmulkin/reel/DYYqSXcRW_j/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJeU5X7cljHTERBCbz6dFDioY",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pattavikorn%20Market%20New%20Project&query_place_id=ChIJeU5X7cljHTERBCbz6dFDioY",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "pink-bangkok-staybridge-suites-sukhumvit",
+      "name": "Pink Bangkok (Staybridge Suites Sukhumvit)",
+      "category": "nightclub",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Staybridge Suites Bangkok Sukhumvit, 89/8-9 Soi Sukhumvit 24, Khlong Tan, Khlong Toei, Bangkok 10110",
+      "lat": 13.7249877,
+      "lng": 100.567502,
+      "coords_precision": "building",
+      "notes": "Afro night by @pink.bangkok at the Staybridge Suites on Sukhumvit 24.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/bewithbams/reel/DWRIAvKAJMW/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJB0p22Kuf4jAR743ZZu4Kzmk",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pink%20Bangkok%20%28Staybridge%20Suites%20Sukhumvit%29&query_place_id=ChIJB0p22Kuf4jAR743ZZu4Kzmk",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "review_note": "Pin is the hotel; Google has no separate listing for Pink Bangkok.",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "dont-open-the-fridge",
+      "name": "Don't Open The Fridge",
+      "category": "bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "26/4 Soi Sukhumvit 11, Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7446308,
+      "lng": 100.5568853,
+      "coords_precision": "exact",
+      "notes": "Speakeasy you enter through a fridge door; one reel calls it among the coolest bars in the city.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/jesszhengg/reel/DWTythFgTEO/",
+        "https://www.instagram.com/gianaarmellini/reel/DVCPh4BkyKf/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJxzg-EcGf4jARoOp3PwuD2eI",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Don%27t%20Open%20The%20Fridge&query_place_id=ChIJxzg-EcGf4jARoOp3PwuD2eI",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "review_note": "The second reel (red Coca-Cola fridge entrance) doesn't name the bar; it's attached here as the likely match.",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "mega-harborland-one-bangkok",
+      "name": "Mega HarborLand One Bangkok",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "6th floor, One Bangkok, Witthayu Rd, Lumphini, Pathum Wan, Bangkok 10330",
+      "lat": 13.7263047,
+      "lng": 100.5471677,
+      "coords_precision": "exact",
+      "notes": "Indoor adventure park on 4 floors over 12.5 m, with a 10 m skyfall and what the reel calls Thailand's longest indoor zipline; for adults and kids.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/withlaya/reel/DVs9VNgiaIF/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJ61ArlP-f4jAR00_8GDdZajE",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Mega%20HarborLand%20One%20Bangkok&query_place_id=ChIJ61ArlP-f4jAR00_8GDdZajE",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "arabica-bangkok-empire-tower",
+      "name": "% Arabica Bangkok Empire Tower",
+      "category": "cafe",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Level 55, Empire Tower, 1 South Sathon Rd, Yan Nawa, Sathon, Bangkok 10120",
+      "lat": 13.7205344,
+      "lng": 100.5302284,
+      "coords_precision": "exact",
+      "notes": "Coffee on the 55th floor, billed as the best coffee view in Bangkok.",
+      "tags": [
+        "Instagram saved: Bkk"
+      ],
+      "sources": [
+        "https://www.instagram.com/konnicheewah/reel/DYM-oqVhc0Z/"
+      ],
+      "added": "2026-11-11",
+      "starred": false,
+      "google_place_id": "ChIJVcDWajif4jARMI0DNmwbITg",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%25%20Arabica%20Bangkok%20Empire%20Tower&query_place_id=ChIJVcDWajif4jARMI0DNmwbITg",
+      "imported_from": "instagram-saved-bkk",
+      "review": "pending",
+      "source": "instagram",
+      "status": "identified"
+    },
+    {
+      "id": "nagisa-snack-bar-karaoke",
+      "name": "Nagisa Snack bar & Karaoke",
+      "category": "bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "1st Floor, Young Place Building, Soi Sukhumvit 23, Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "lat": 13.740484,
+      "lng": 100.565446,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/2bDJfeao6aTkLcWc7",
+      "google_place_id": "ChIJffOyopWf4jAR2Pe0vfToRG4",
+      "google_type": "bar",
+      "closed": "permanent",
+      "notes": "The place my Thai friend once brought me to because she manages the bar.",
+      "tags": [],
+      "starred": false,
+      "added": "2026-11-12",
+      "source": "manual",
+      "status": "visited"
+    },
+    {
+      "id": "xiao-yu-new-bar-karaoke",
+      "name": "เสียว อวี่ (Xiao Yu) New Bar",
+      "category": "bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "424 Maitri Chit Rd, Pom Prap, Pom Prap Sattru Phai, Bangkok 10100",
+      "lat": 13.7399382,
+      "lng": 100.5144501,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/FM7SArAckFC39jcWA",
+      "google_type": "bar",
+      "notes": "Karaoke bar near Hua Lamphong where we met the young filmmakers; a crowd of Gen Zs singing Gen X songs.",
+      "tags": [
+        "Bangkok's best"
+      ],
+      "sources": [
+        "https://maps.app.goo.gl/FM7SArAckFC39jcWA"
+      ],
+      "starred": false,
+      "added": "2026-11-23",
+      "source": "manual",
+      "status": "visited"
+    },
+    {
+      "id": "siya-massage-on-nut",
+      "name": "Siya Massage (On Nut)",
+      "category": "spa",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Ground floor, U Delight @ Onnut Station condo, Suan Luang, Bangkok 10250",
+      "lat": 13.7111502,
+      "lng": 100.6040236,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/5ffS1LDFSE2qfgKU6",
+      "google_type": "spa",
+      "notes": "Massage place of my friend.",
+      "tags": [],
+      "sources": [
+        "https://maps.app.goo.gl/5ffS1LDFSE2qfgKU6"
+      ],
+      "starred": false,
+      "added": "2026-11-23",
+      "source": "manual",
+      "status": "identified"
+    },
+    {
+      "id": "kurathai-massage",
+      "name": "KURATHAI MASSAGE by Club Thailand",
+      "category": "spa",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "1/14 Soi Sukhumvit 39, Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7311677,
+      "lng": 100.5706483,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/EhrLUMoqWeyEvDVT9",
+      "google_type": "massage_spa",
+      "notes": "My favorite massage place in the Soi 24 area.",
+      "hours": "Opens 10 AM (verify)",
+      "tags": [],
+      "sources": [
+        "https://maps.app.goo.gl/EhrLUMoqWeyEvDVT9",
+        "https://www.kurathaimassage.com/jp"
+      ],
+      "starred": true,
+      "added": "2026-11-23",
+      "source": "manual",
+      "status": "visited"
+    },
+    {
+      "id": "esaan-nation-sukhumvit-22",
+      "name": "Esaan Nation - Khao Suan Kwang Grilled Chicken @ Sukhumvit 22",
+      "category": "restaurant",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "487 Soi Sukhumvit 22, Khlong Tan, Khlong Toei, Bangkok 10110",
+      "lat": 13.7235587,
+      "lng": 100.5648262,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/vRiVqXEzze7UwxtQA",
+      "google_type": "thai_restaurant",
+      "notes": "The second Esaan Nation location. Had dinner here on Thursday 19 Nov 2026 with Adrian, his Turkish friend Tiwa, and Shannon; Todd was there as well.",
+      "hours": "Daily 11:00-03:00 per the owner's Google post (verify)",
+      "tags": [],
+      "sources": [
+        "https://maps.app.goo.gl/vRiVqXEzze7UwxtQA"
+      ],
+      "source": "manual",
+      "starred": false,
+      "visited": "2026-11-19",
+      "added": "2026-11-23",
+      "status": "visited"
+    },
+    {
+      "id": "jam-hostel-bangkok",
+      "name": "Jam Hostel Bangkok",
+      "category": "hotel",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "9 Phra Sumen Rd, Chana Songkhram, Phra Nakhon, Bangkok 10200",
+      "lat": 13.7632934,
+      "lng": 100.4969167,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/YHtQhdtQpb7cyzDn7",
+      "google_type": "hostel",
+      "notes": "The hostel with the Chinese-Thai owner who does the tours.",
+      "tags": [],
+      "sources": [
+        "https://maps.app.goo.gl/YHtQhdtQpb7cyzDn7",
+        "http://www.jamhostelbangkok.com/"
+      ],
+      "source": "manual",
+      "starred": false,
+      "added": "2026-11-23",
+      "status": "visited"
+    },
+    {
+      "id": "flowhouse-bangkok",
+      "name": "Flowhouse Bangkok",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "A-Square, 120/1 Soi Sukhumvit 26, Khlong Tan, Khlong Toei, Bangkok 10110",
+      "lat": 13.7203545,
+      "lng": 100.5672886,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/AiZUagBZsKuDNazp8",
+      "google_type": "aquatic_center",
+      "notes": "Artificial surf place in the middle of Bangkok. We went there with Bryan and Kirian when they were in Bangkok.",
+      "tags": [],
+      "sources": [
+        "https://maps.app.goo.gl/AiZUagBZsKuDNazp8",
+        "https://flowsurfhousethailand.com/"
+      ],
+      "source": "manual",
+      "starred": false,
+      "added": "2026-11-23",
+      "status": "visited"
+    },
+    {
+      "id": "sabaijai-original-ekkamai",
+      "name": "Sabaijai (Original)",
+      "category": "restaurant",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "87 Soi Ekkamai 3, Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7299814,
+      "lng": 100.5856092,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/4YDHjBDTHVHH5orE9",
+      "google_type": "thai_restaurant",
+      "notes": "Restaurant where I had lunch with Nick from Switzerland.",
+      "tags": [],
+      "sources": [
+        "https://maps.app.goo.gl/4YDHjBDTHVHH5orE9"
+      ],
+      "source": "manual",
+      "status": "visited",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "tawandang-german-brewery-rama-3",
+      "name": "Tawandang German Brewery (Rama 3)",
+      "category": "bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "462/61 Rama III Rd, Chong Nonsi, Yan Nawa, Bangkok 10120",
+      "lat": 13.6968911,
+      "lng": 100.5457968,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/WKEcUasbiXeyqbYY8",
+      "google_type": "beer_hall",
+      "notes": "German beer place with a Thai twist, recommended by Nick.",
+      "hours": "Opens 5 PM (verify)",
+      "tags": [],
+      "sources": [
+        "https://maps.app.goo.gl/WKEcUasbiXeyqbYY8",
+        "http://www.tawandang.com/"
+      ],
+      "source": "manual",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "the-deck-bangkok",
+      "name": "The Deck Bangkok",
+      "category": "restaurant",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "15 Soi Sukhumvit 20, Khlong Toei, Bangkok 10110",
+      "lat": 13.7321766,
+      "lng": 100.5639919,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/vboY1kVB2Cjw1iHu8",
+      "google_type": "restaurant",
+      "notes": "The restaurant where Shannon and her crew went with me after the female leadership summit. I had also been there before, for a meetup with an entrepreneurial focus.",
+      "tags": [],
+      "sources": [
+        "https://maps.app.goo.gl/vboY1kVB2Cjw1iHu8",
+        "https://thedeckbkk.com/"
+      ],
+      "source": "manual",
+      "status": "visited",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "clutch-bangkok",
+      "name": "Clutch",
+      "category": "bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "The Warehouse, 2F, 867 Charoen Krung Rd, Samphanthawong, Bangkok 10100",
+      "lat": 13.7337914,
+      "lng": 100.5144552,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/4f7Q39162H2sDCby5",
+      "google_type": "bar",
+      "notes": "Awesome, fun-vibe place that Nick took me to, to meet his Swiss friends.",
+      "hours": "Opens 6 PM (closed Mondays per Google)",
+      "tags": [],
+      "sources": [
+        "https://maps.app.goo.gl/4f7Q39162H2sDCby5",
+        "https://www.instagram.com/clutchbkk"
+      ],
+      "source": "manual",
+      "status": "visited",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "carnation-sauna",
+      "name": "Carnation Sauna",
+      "category": "spa",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "298/1 Thiam Ruam Mit Rd, Samsen Nok, Huai Khwang, Bangkok 10310",
+      "lat": 13.7675642,
+      "lng": 100.5872421,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/Carnation+Sauna/@13.7675642,100.5872421,17z/data=!4m6!3m5!1s0x30e29f91a52c62bb:0xf0116907422b4a7b!8m2!3d13.7675642!4d100.5872421!16s%2Fg%2F11p_4k5s1g",
+      "google_type": "sauna",
+      "notes": "Super local Thai sauna place that Nick and his buddies often go to. He recommended it, but Billy actually took me there once!",
+      "hours": "Open until 12 AM",
+      "tags": [
+        "superlocal"
+      ],
+      "sources": [
+        "https://www.google.com/maps/place/Carnation+Sauna/@13.7675642,100.5872421,17z/data=!4m6!3m5!1s0x30e29f91a52c62bb:0xf0116907422b4a7b!8m2!3d13.7675642!4d100.5872421!16s%2Fg%2F11p_4k5s1g"
+      ],
+      "source": "manual",
+      "status": "visited",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "bloom-bar-sukhumvit-23",
+      "name": "Bloom Bar",
+      "category": "bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "24/3 Soi Sukhumvit 23, Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7397767,
+      "lng": 100.5633146,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/Bloom+Bar/@13.7397767,100.5633146,17z/data=!4m6!3m5!1s0x30e29f6462fa6bf5:0x802c8b960a968123!8m2!3d13.7397767!4d100.5633146!16s%2Fg%2F11v67jr342",
+      "google_type": "bar",
+      "notes": "Bar where I met BB, who chatted with me when I walked by.",
+      "hours": "Opens 6 PM",
+      "tags": [],
+      "sources": [
+        "https://www.google.com/maps/place/Bloom+Bar/@13.7397767,100.5633146,17z/data=!4m6!3m5!1s0x30e29f6462fa6bf5:0x802c8b960a968123!8m2!3d13.7397767!4d100.5633146!16s%2Fg%2F11v67jr342",
+        "https://m.facebook.com/61550645740196/"
+      ],
+      "source": "manual",
+      "status": "visited",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "funkytown-bangkok",
+      "name": "Funkytown (F*nkytown)",
+      "category": "bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "1, 39 Sukhumvit 37 Alley, Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7307175,
+      "lng": 100.5702666,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/npJtdpPkiNaoMxVV7",
+      "google_type": "cocktail bar",
+      "notes": "Place where I met with Nicholas and a bunch of his friends. Very hidden, chill place to meet up with somebody.",
+      "hours": "Opens 5 PM",
+      "tags": [],
+      "sources": [
+        "https://maps.app.goo.gl/npJtdpPkiNaoMxVV7",
+        "https://www.fnkytown.bar/"
+      ],
+      "source": "manual",
+      "status": "visited",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "la-malifeta-vermuteria",
+      "name": "La Malifeta Vermuteria",
+      "category": "restaurant",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "943 Song Wat Rd, Samphanthawong, Bangkok 10100",
+      "lat": 13.7380998,
+      "lng": 100.5077693,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/7dEQRLDKbghKhKWM8",
+      "google_type": "Spanish restaurant",
+      "notes": "Spanish dinner place where Tiwa took us. Todd, Carrie, Tiwa and I had a nice meal and saw the Thai equivalent of opera.",
+      "tags": [],
+      "sources": [
+        "https://maps.app.goo.gl/7dEQRLDKbghKhKWM8",
+        "https://www.instagram.com/la_malifeta_vermuteria"
+      ],
+      "source": "manual",
+      "status": "visited",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "dala38-thonglor-massage",
+      "name": "Dala38 Thonglor Authentic massage",
+      "category": "spa",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "840 Sukhumvit Rd, Phra Khanong, Khlong Toei, Bangkok 10110",
+      "lat": 13.7233365,
+      "lng": 100.5795805,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/qvPRerDeD1EsEo4U9",
+      "google_type": "massage spa",
+      "notes": "One of two massage places recommended by Vivian. At the time of adding this, I have not been here yet.",
+      "hours": "Open until 12 AM",
+      "tags": [],
+      "sources": [
+        "https://maps.app.goo.gl/qvPRerDeD1EsEo4U9",
+        "https://www.thonglordala38massage.com/"
+      ],
+      "source": "manual",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "thonglor-dala-massage",
+      "name": "ThongLor Dala massage",
+      "category": "spa",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "6, 2 Thong Lo, Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7254263,
+      "lng": 100.5796875,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/M6Em9YftbM7C489o6",
+      "google_type": "massage spa",
+      "notes": "Second of two massage places recommended by Billy. This one I've been to and can confirm it was good.",
+      "hours": "Open until 11:39 PM",
+      "tags": [],
+      "sources": [
+        "https://maps.app.goo.gl/M6Em9YftbM7C489o6",
+        "https://www.facebook.com/share/18RzpnD1d4/"
+      ],
+      "source": "manual",
+      "status": "visited",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "queen-bee-bangkok",
+      "name": "Queen Bee",
+      "category": "bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "25/9 Sukhumvit 26, Khlong Tan, Khlong Toei, Bangkok 10110 (opposite the DoubleTree by Hilton)",
+      "lat": 13.7278441,
+      "lng": 100.5704458,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/8eFnkiHwpSf21nfR8",
+      "google_type": "bar",
+      "notes": "The awesome place that has open mic nights and a very family-style setting, a very inclusive experience. I've been there once with Nick and we met some Russian people who were very friendly.\n\nOpen mic: Sundays at 8 PM, weekly and free, per the current Bangkok open-mic listing (checked 23 Nov 2026). Not confirmed by the bar itself: an older guide says Tuesday, so call +66 2 661 3017 before going. Also a jazz jam every Sunday from 4 PM.",
+      "hours": "Open until 2 AM",
+      "tags": [],
+      "sources": [
+        "https://maps.app.goo.gl/8eFnkiHwpSf21nfR8",
+        "http://www.queenbeebangkok.com/",
+        "https://badslava.com/details.php?id=41726",
+        "https://bangkokblonde.com/open-mic-and-jam-nights-in-bangkok/",
+        "https://www.instagram.com/jazzonsukhumvit/"
+      ],
+      "source": "manual",
+      "status": "visited",
+      "starred": false,
+      "added": "2026-11-23",
+      "events": [
+        {
+          "title": "Jazz jam",
+          "days": [
+            "sun"
+          ],
+          "time": "from 4 PM"
+        },
+        {
+          "title": "Open mic",
+          "days": [
+            "sun"
+          ],
+          "time": "8 PM",
+          "note": "free; day unconfirmed, call first"
+        }
+      ]
+    },
+    {
+      "id": "asoke-sports-club",
+      "name": "Asoke Sports Club",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "48 Soi Sukhumvit 16, Khlong Toei, Bangkok 10110 (11th floor, Foodland building)",
+      "lat": 13.7326571,
+      "lng": 100.5608608,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/Asoke+Sports+Club/@13.7326571,100.5608608,17z/data=!4m6!3m5!1s0x30e29fe2a0eabd65:0x8ab31698e0e2695d!8m2!3d13.7326571!4d100.5608608!16s%2Fg%2F11qr2pfgs9",
+      "google_type": "sports complex",
+      "notes": "Great pickleball and beach volleyball spot in the middle of Bangkok. Recommended by Cassandra. We also once met her there, when I sprung a surprise by bringing Tiwa along as well.",
+      "review_note": "Identified from the description (the Maps link sent was Queen Bee's). Confirm this is the right venue.",
+      "tags": [],
+      "sources": [
+        "https://www.google.com/maps/place/Asoke+Sports+Club/@13.7326571,100.5608608,17z/data=!4m6!3m5!1s0x30e29fe2a0eabd65:0x8ab31698e0e2695d!8m2!3d13.7326571!4d100.5608608!16s%2Fg%2F11qr2pfgs9",
+        "https://www.asokesports.club/"
+      ],
+      "source": "manual",
+      "status": "visited",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "m-bike-bang-kachao",
+      "name": "M-BIKE (Bang Kachao bike rental)",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Bang Kachao pier, Phra Pradaeng District, Samut Prakan 10130 (right off the ferry from Khlong Toei Nok Pier)",
+      "lat": 13.7040582,
+      "lng": 100.5627399,
+      "coords_precision": "exact",
+      "google_maps_url": "https://maps.app.goo.gl/m3zdLMupXcSVWGB36",
+      "google_type": "bicycle rental service",
+      "notes": "Bike rental place that lets you ride around the huge park area of this undeveloped part of Bangkok. The original idea of doing this I got from Cassandra.",
+      "hours": "Open until 6 PM",
+      "tags": [
+        "superlocal"
+      ],
+      "sources": [
+        "https://maps.app.goo.gl/m3zdLMupXcSVWGB36"
+      ],
+      "source": "manual",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "blue-lane-swim-club",
+      "name": "Blue Lane Swim Club (Benchasiri Park pool)",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Public Swimming Pool, Khlong Toei Youth Center, inside Benchasiri Park, Sukhumvit Rd, Khlong Toei, Bangkok 10110",
+      "lat": 13.7293053,
+      "lng": 100.5672903,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/Public+Swimming+Pool+Khlong+Toei+Youth+Center/@13.7293053,100.5672903,17z/data=!4m6!3m5!1s0x30e29f03b97308c7:0x6e248c297af559a5!8m2!3d13.7293053!4d100.5672903!16s%2Fg%2F11g6mhc62f",
+      "google_type": "swimming pool",
+      "notes": "Adult swim club, billed in the reel as Bangkok's first swim club. To join, message @bluelaneswimclub on Instagram.\n\nThe pool is the public lap pool in Benchasiri Park. Google reviewers say the pool itself needs a one-time membership (passport copy and two photos).",
+      "review_note": "Pool matched to the reel by look (blue starting blocks, yellow gutter, palms, towers behind), not by a named location. Confirm with the club.",
+      "hours": "Pool open until 7:30 PM",
+      "tags": [],
+      "sources": [
+        "https://www.instagram.com/reel/DgB9XqnzRlq/",
+        "https://www.instagram.com/bluelaneswimclub/",
+        "https://www.google.com/maps/place/Public+Swimming+Pool+Khlong+Toei+Youth+Center/@13.7293053,100.5672903,17z/data=!4m6!3m5!1s0x30e29f03b97308c7:0x6e248c297af559a5!8m2!3d13.7293053!4d100.5672903!16s%2Fg%2F11g6mhc62f"
+      ],
+      "source": "instagram",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "ride-on-park",
+      "name": "Ride On Park (snowboard dry slope)",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "78 Soi Sukhumvit 63 (Ekkamai), Bangkok 10110",
+      "lat": 13.7270393,
+      "lng": 100.5857028,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/RIDE+ON+PARK/@13.7270393,100.5857028,17z/data=!4m6!3m5!1s0x30e29f6b63ec42b1:0xb6972696d682d7bd!8m2!3d13.7270393!4d100.5857028!16s%2Fg%2F11p1_zyh5r",
+      "google_type": "gym",
+      "notes": "Indoor snowboard dry slope on a carpet surface that rides like snow.\n\nNovember 2026 promo (through 30 Nov), for people who can already ride the basics: 990 baht per hour Mon-Fri, 1,190 baht Sat-Sun. Walk-ins fine, no booking. Bring your own gear or rent a full set with pads for 650 baht.",
+      "hours": "Open until 10 PM",
+      "tags": [],
+      "sources": [
+        "https://www.instagram.com/reel/DgC954UBBtw/",
+        "https://www.google.com/maps/place/RIDE+ON+PARK/@13.7270393,100.5857028,17z/data=!4m6!3m5!1s0x30e29f6b63ec42b1:0xb6972696d682d7bd!8m2!3d13.7270393!4d100.5857028!16s%2Fg%2F11p1_zyh5r"
+      ],
+      "source": "instagram",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "inside-out-cloud-11",
+      "name": "INSIDE OUT photo exhibition (Cloud 11)",
+      "category": "museum",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Cloud 11, 2nd floor, 888 Sukhumvit Rd, Phra Khanong, Bangkok 10260 (BTS Punnawithi)",
+      "lat": 13.6845287,
+      "lng": 100.6099455,
+      "coords_precision": "building",
+      "google_maps_url": "https://www.google.com/maps/place/Cloud+11/@13.6845287,100.6099455,17z/data=!4m6!3m5!1s0x30e2a141eb9cb9ad:0x19903dd78ff7f25f!8m2!3d13.6845287!4d100.6099455!16s%2Fg%2F11p_1_5txn",
+      "google_type": "shopping mall",
+      "notes": "Public art project: thousands of face portraits covering the Cloud 11 building, collected from more than 2,500 people.\n\nRuns 11 Nov 2026 to 31 Jan 2027. On the 2nd floor there is a photo booth: fill in a short survey, get your portrait taken for free, and they print it at A1 size for free. The building also has vintage shops and other artwork.",
+      "hours": "Cloud 11 open until 10 PM",
+      "tags": [],
+      "sources": [
+        "https://www.instagram.com/reel/Df3q5PJtS06/",
+        "https://www.google.com/maps/place/Cloud+11/@13.6845287,100.6099455,17z/data=!4m6!3m5!1s0x30e2a141eb9cb9ad:0x19903dd78ff7f25f!8m2!3d13.6845287!4d100.6099455!16s%2Fg%2F11p_1_5txn",
+        "http://www.cloud11bangkok.com/"
+      ],
+      "source": "instagram",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "bachata-on-mondays-hemingways",
+      "name": "Bachata On Mondays (BOM) at Hemingway's",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Hemingway's Bangkok, 19 Sukhumvit Soi 11, Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7429081,
+      "lng": 100.5564524,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/Hemingway/@13.7429081,100.5564524,17z/data=!4m6!3m5!1s0x30e29fcad9406d83:0x748bd697ee3872d!8m2!3d13.7429081!4d100.5564524!16s%2Fg%2F11_rs63gh",
+      "google_type": "Western restaurant",
+      "recurring": {
+        "days": [
+          "mon"
+        ],
+        "text": "Every Monday · workshop 8–9 PM, party 9 PM–midnight"
+      },
+      "notes": "Weekly bachata night run by Bangkok Latin Soul: a one-hour workshop, then a social dance party until midnight.\n\nCheck @bangkoklatinsoul on Instagram before going; they post a schedule each week with the price and any cancellations.",
+      "hours": "Hemingway's open until 2 AM",
+      "tags": [],
+      "sources": [
+        "https://www.instagram.com/reel/DgEOK1YzpL-/",
+        "https://www.instagram.com/bangkoklatinsoul/",
+        "https://www.google.com/maps/place/Hemingway/@13.7429081,100.5564524,17z/data=!4m6!3m5!1s0x30e29fcad9406d83:0x748bd697ee3872d!8m2!3d13.7429081!4d100.5564524!16s%2Fg%2F11_rs63gh"
+      ],
+      "source": "instagram",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "1981-soul-and-sold",
+      "name": "1981 Soul&Sold",
+      "category": "mall",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "49 Ramkhamhaeng Rd, Hua Mak, Bang Kapi, Bangkok 10240",
+      "lat": 13.7523902,
+      "lng": 100.609812,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/1981+Soul%26Sold/@13.7523902,100.609812,17z/data=!4m6!3m5!1s0x30e29fe3e1a58491:0x3e566733b154039c!8m2!3d13.7523902!4d100.609812!16s%2Fg%2F11z0gbc0h8",
+      "google_type": "Shopping mall",
+      "notes": "Vintage-themed mall in the renovated former The Mall Ramkhamhaeng: 1980s decor and music, vintage clothing and collectibles stalls, old cars and a tower of retro TVs.\n\nFrom the reel comments: the food hall downstairs is good and cheap; the cool vintage pieces are pricey.",
+      "hours": "Daily 11 AM–10 PM",
+      "tags": [],
+      "sources": [
+        "https://www.instagram.com/reel/DfmfSVuKW2H/",
+        "https://www.google.com/maps/place/1981+Soul%26Sold/@13.7523902,100.609812,17z/data=!4m6!3m5!1s0x30e29fe3e1a58491:0x3e566733b154039c!8m2!3d13.7523902!4d100.609812!16s%2Fg%2F11z0gbc0h8"
+      ],
+      "source": "instagram",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "hong-sieng-kong",
+      "name": "Hong Sieng Kong (ฮงเซียงกง)",
+      "category": "cafe",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "734, 736 Soi Wanit 2, Talat Noi, Samphanthawong, Bangkok 10100",
+      "lat": 13.7347953,
+      "lng": 100.5115915,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/Hong+Sieng+Kong/@13.7347953,100.5115915,17z/data=!4m6!3m5!1s0x30e299a0160ccde7:0x2b7dafd1bfe99787!8m2!3d13.7347953!4d100.5115915!16s%2Fg%2F11j6dv6qsn",
+      "google_type": "Cafe",
+      "notes": "Riverside cafe in old Chinese buildings in Talat Noi, right on the Chao Phraya: antique furniture, moody corners, plenty of seating by the water. Google reviewers single out the river and sunset views.\n\nYou order as you enter. About 12-15 minutes on foot from Ratchawong Pier.",
+      "hours": "Closed Mondays (Google showed it closed Monday midday, reopening Tue 10 AM)",
+      "tags": [],
+      "sources": [
+        "https://www.instagram.com/reel/Df6j0Ujhdid/",
+        "https://www.google.com/maps/place/Hong+Sieng+Kong/@13.7347953,100.5115915,17z/data=!4m6!3m5!1s0x30e299a0160ccde7:0x2b7dafd1bfe99787!8m2!3d13.7347953!4d100.5115915!16s%2Fg%2F11j6dv6qsn",
+        "http://www.facebook.com/hongsiengkong"
+      ],
+      "source": "instagram",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "punklong-water-bicycle",
+      "name": "Punklong water bicycle (Khlong Bang Luang)",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "17 Phetkasem Sai Kao Rd, Khlong Bang Luang (by the Artist House and Wat Kamphaeng Bang Chak), Phasi Charoen, Bangkok",
+      "lat": 13.7304036,
+      "lng": 100.462979,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/Punklong/data=!4m7!3m6!1s0x30e2998c8cde7487:0x884018e628bc8353!8m2!3d13.7304036!4d100.462979!16s%2Fg%2F11z9vb4f9j",
+      "google_type": "Tourist attraction",
+      "notes": "Pedal a water bicycle along Khlong Bang Luang past old wooden canal houses, snack boats and a century-old banyan tree. About 25-40 minutes; one bike takes up to 2 people.\n\nPrices from the reel (Sept 2026): 250 baht per bike 10 AM-5:30 PM, 350 baht for the sunset slot 5:30-6:30 PM. The sunset ride goes further because the long-tail boats have stopped. Book via @punklong2026 on Instagram.",
+      "hours": "Daily 10 AM–6 PM, sunset slot to 6:30 PM",
+      "tags": [],
+      "sources": [
+        "https://www.instagram.com/reel/DcveGeADP1X/",
+        "https://www.instagram.com/punklong2026/",
+        "https://www.google.com/maps/place/Punklong/data=!4m7!3m6!1s0x30e2998c8cde7487:0x884018e628bc8353!8m2!3d13.7304036!4d100.462979!16s%2Fg%2F11z9vb4f9j",
+        "https://www.timeout.com/bangkok/things-to-do/pedal-a-free-water-bike-through-bang-luang-canal-past-snack-boats-and-banyan-shade"
+      ],
+      "source": "instagram",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "bankhunlek-home-cooking",
+      "name": "Bankhunlek Home Cooking (อาหารบ้านคุณเล็ก)",
+      "category": "restaurant",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "84/1 Rim Khlong Dan Rd, Bang Kho, Chom Thong, Bangkok 10150 (canal side, by BTS Wutthakat)",
+      "lat": 13.711949,
+      "lng": 100.4676156,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/Bankhunlek+Home+Cooking/@13.711949,100.4676156,17z/data=!4m6!3m5!1s0x30e29998b9b28fb1:0x4c0872eeb668540c!8m2!3d13.711949!4d100.4676156!16s%2Fg%2F11s64ptrhr",
+      "google_type": "Thai restaurant",
+      "notes": "Hidden canal-side Thai home-cooking restaurant; Google reviewers mention the canal view, large shrimp and squid in black ink.\n\nGetting there: the restaurant runs a free boat across the canal. The reel says to go to Wat Mai Yai Nui and call them (+66 96 814 3158); a Google reviewer says BTS Wutthakat exit 5, walk down to the water to the boat pick-up point.",
+      "hours": "Closes 6 PM (lunch spot)",
+      "tags": [],
+      "sources": [
+        "https://www.instagram.com/reel/Dfqvy91yp0t/",
+        "https://www.google.com/maps/place/Bankhunlek+Home+Cooking/@13.711949,100.4676156,17z/data=!4m6!3m5!1s0x30e29998b9b28fb1:0x4c0872eeb668540c!8m2!3d13.711949!4d100.4676156!16s%2Fg%2F11s64ptrhr",
+        "https://www.facebook.com/share/1ath3ipXe3/"
+      ],
+      "source": "instagram",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "rsc-ratchaphruek-sports-club",
+      "name": "RSC Ratchaphruek Sports Club (neon pickleball)",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "289/1 Phran Nok-Phutthamonthon Sai 4 Rd, Thonburi side, Bangkok",
+      "lat": 13.7514053,
+      "lng": 100.4295458,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/RSC+Ratchaphruek+Sports+Club/data=!4m7!3m6!1s0x30e2972c9f0d9e51:0xf14320ce19d4714a!8m2!3d13.7514053!4d100.4295458!16s%2Fg%2F11ykxt_85s",
+      "google_type": "Sports club",
+      "notes": "Pickleball and padel club on the Thonburi side. The reel shows its neon glow-in-the-dark pickleball nights.\n\nThe neon nights were a limited run: 30-31 Oct and 1, 6, 7, 8 Nov 2026, so they are over. Regular courts book online or via Line @rsc.th; ask them whether neon nights return.",
+      "hours": "Open until midnight (pickleball courts until 1 AM)",
+      "tags": [],
+      "sources": [
+        "https://www.instagram.com/reel/DfCfeuUTLhO/",
+        "https://www.instagram.com/rsc.th/",
+        "https://www.google.com/maps/place/RSC+Ratchaphruek+Sports+Club/data=!4m7!3m6!1s0x30e2972c9f0d9e51:0xf14320ce19d4714a!8m2!3d13.7514053!4d100.4295458!16s%2Fg%2F11ykxt_85s",
+        "https://www.rsportsclub.com/"
+      ],
+      "source": "instagram",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "chapter-market",
+      "name": "Chapter Market",
+      "category": "market",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "51 Sukhumvit Soi 26, Khlong Tan, Khlong Toei, Bangkok 10110 (5 min walk from BTS Phrom Phong)",
+      "lat": 13.7267504,
+      "lng": 100.5699635,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJa1OTKImf4jARFnh9KgeHUiQ",
+      "google_place_id": "ChIJa1OTKImf4jARFnh9KgeHUiQ",
+      "google_type": "Food court",
+      "notes": "Small food market on Sukhumvit 26 that hosts community meetups most nights (Chapter Community on Meetup: movie club, art and dinner club and more).\n\nBangkok Digital Nomads run their Friday board games night here. A Google reviewer also mentions free karaoke on Fridays and a 150 baht paint-and-sip on Thursdays; those two are not confirmed.",
+      "events": [
+        {
+          "title": "Nomad Board Games Night (Bangkok Digital Nomads)",
+          "days": [
+            "fri"
+          ],
+          "time": "7:30–11 PM",
+          "note": "free, buy a drink"
+        }
+      ],
+      "tags": [],
+      "sources": [
+        "https://www.meetup.com/bangkok-digital-nomads/",
+        "https://www.meetup.com/chapter-community-in-bkk/",
+        "https://www.google.com/maps/place/?q=place_id:ChIJa1OTKImf4jARFnh9KgeHUiQ"
+      ],
+      "source": "manual",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23",
+      "hours": "Daily 11 AM–midnight"
+    },
+    {
+      "id": "true-digital-park",
+      "name": "True Digital Park",
+      "category": "other",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "101 Sukhumvit Rd, Bang Chak, Phra Khanong, Bangkok 10260 (BTS Punnawithi)",
+      "lat": 13.6851839,
+      "lng": 100.6113255,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJsRsYadKe4jARdjyYungxDAY",
+      "google_place_id": "ChIJsRsYadKe4jARdjyYungxDAY",
+      "google_type": "Event venue",
+      "notes": "Tech and startup campus at BTS Punnawithi. Bangkok Digital Nomads hold a weekly co-working Monday here: work alongside other remote workers, low-key and social.\n\nThe same group runs a Thursday evening social at a different venue each week; the venue is posted on their Meetup page.",
+      "events": [
+        {
+          "title": "Co-Working Monday (Bangkok Digital Nomads)",
+          "days": [
+            "mon"
+          ],
+          "time": "daytime",
+          "note": "exact hours on Meetup"
+        }
+      ],
+      "tags": [],
+      "sources": [
+        "https://www.meetup.com/bangkok-digital-nomads/",
+        "https://www.google.com/maps/place/?q=place_id:ChIJsRsYadKe4jARdjyYungxDAY"
+      ],
+      "source": "manual",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23",
+      "hours": "Daily 10 AM–10 PM"
+    },
+    {
+      "id": "eleven-ratio-coffee",
+      "name": "Eleven Ratio (Thai–English exchange)",
+      "category": "cafe",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "20/3 Soi Ratchadamri 2, Lumphini, Pathum Wan, Bangkok 10330 (BTS Chit Lom)",
+      "lat": 13.7472857,
+      "lng": 100.5442116,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJNfvQ3Bef4jARc4vKQ0laMAE",
+      "google_place_id": "ChIJNfvQ3Bef4jARc4vKQ0laMAE",
+      "google_type": "Coffee shop",
+      "notes": "Coffee shop where the Bangkok Cultural Exchange Meetup (Kru Fai) runs its weekly Thai–English language exchange: groups by level, half the time in Thai, half in English. A beginner 'Start Thai from Zero' class runs just before it, 1:30–2:30 PM.\n\nSmall fee, paid at the cafe. Contact: bkkmeetup@gmail.com.",
+      "events": [
+        {
+          "title": "Thai–English language exchange",
+          "days": [
+            "tue"
+          ],
+          "time": "2:15–4 PM",
+          "note": "small fee"
+        }
+      ],
+      "tags": [],
+      "sources": [
+        "https://www.meetup.com/bangkok-cultural-exchange-meetup/",
+        "https://www.google.com/maps/place/?q=place_id:ChIJNfvQ3Bef4jARc4vKQ0laMAE"
+      ],
+      "source": "manual",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23",
+      "hours": "Mon–Fri 7 AM–4 PM, Sat 9 AM–4 PM, closed Sun"
+    },
+    {
+      "id": "gateway-ekkamai",
+      "name": "Gateway Ekkamai (Read Thai classes)",
+      "category": "mall",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "982/22 Sukhumvit Rd, Phra Khanong, Khlong Toei, Bangkok 10110 (BTS Ekkamai)",
+      "lat": 13.7188994,
+      "lng": 100.5853477,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJ1X5ZN6Wf4jAR13roVJNxRBE",
+      "google_place_id": "ChIJ1X5ZN6Wf4jAR13roVJNxRBE",
+      "google_type": "Shopping mall",
+      "notes": "Mall at BTS Ekkamai. The Bangkok Cultural Exchange Meetup (Kru Fai) teaches Saturday 'Read Thai' sessions in the Food Lounge on the 4th floor: beginners 3:45–5 PM, intermediate to advanced 5–6 PM. 150 baht, limited seats, book on Meetup.",
+      "events": [
+        {
+          "title": "Read Thai for beginners",
+          "days": [
+            "sat"
+          ],
+          "time": "3:45–5 PM",
+          "note": "150 baht"
+        },
+        {
+          "title": "Read Thai, intermediate to advanced",
+          "days": [
+            "sat"
+          ],
+          "time": "5–6 PM",
+          "note": "150 baht"
+        }
+      ],
+      "tags": [],
+      "sources": [
+        "https://www.meetup.com/bangkok-cultural-exchange-meetup/",
+        "https://www.google.com/maps/place/?q=place_id:ChIJ1X5ZN6Wf4jAR13roVJNxRBE"
+      ],
+      "source": "manual",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23",
+      "hours": "Daily 10 AM–10 PM"
+    },
+    {
+      "id": "red-door-bkk",
+      "name": "The Red Door BKK",
+      "category": "bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "3rd floor, 89/8 Sukhumvit Soi 24, Khlong Tan, Khlong Toei, Bangkok 10110",
+      "lat": 13.7250156,
+      "lng": 100.5674173,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJY3NYVwCf4jARCqIpU32iQNI",
+      "google_place_id": "ChIJY3NYVwCf4jARCqIpU32iQNI",
+      "google_type": "Cocktail bar",
+      "notes": "Cocktail bar and event venue on Sukhumvit 24. Bangkok Latin Soul (the Bachata On Mondays organisers) run their Tuesday salsa night here: class 8:15–9:15 PM, then a salsa, bachata and kizomba party. 300 baht with the class, 150 baht party only.\n\nThis night has changed venue before, so check @bangkoklatinsoul on Instagram first.",
+      "events": [
+        {
+          "title": "Latin Soul Tuesday (salsa class + party)",
+          "days": [
+            "tue"
+          ],
+          "time": "8:15 PM–midnight",
+          "note": "150–300 baht; confirm venue"
+        }
+      ],
+      "tags": [],
+      "sources": [
+        "https://www.salsavida.com/event/thailand/bangkok/latin-soul-tuesday-party-at-red-door-bkk/",
+        "https://www.instagram.com/bangkoklatinsoul/",
+        "https://www.google.com/maps/place/?q=place_id:ChIJY3NYVwCf4jARCqIpU32iQNI"
+      ],
+      "source": "manual",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23"
+    },
+    {
+      "id": "r-bar-renaissance",
+      "name": "R Bar (Renaissance Bangkok Ratchaprasong)",
+      "category": "bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Renaissance Bangkok Ratchaprasong Hotel, 518/8 Phloen Chit Rd, Lumphini, Pathum Wan, Bangkok 10330 (BTS Chit Lom, exit 2)",
+      "lat": 13.7425439,
+      "lng": 100.5420624,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJl71Ii9qe4jARs4FSwEGjTE0",
+      "google_place_id": "ChIJl71Ii9qe4jARs4FSwEGjTE0",
+      "google_type": "Bar",
+      "notes": "Hotel bar that turns into the 'Salsa On Saturday' Latin party every week: a dance class at 8 PM, then salsa, bachata and kizomba in two rooms until midnight.",
+      "events": [
+        {
+          "title": "Salsa On Saturday (class + Latin party)",
+          "days": [
+            "sat"
+          ],
+          "time": "8 PM–midnight"
+        }
+      ],
+      "tags": [],
+      "sources": [
+        "https://www.meetup.com/bangkok-bachata-salsa-kizomba/",
+        "https://www.google.com/maps/place/?q=place_id:ChIJl71Ii9qe4jARs4FSwEGjTE0"
+      ],
+      "source": "manual",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23",
+      "hours": "Daily 4 PM–midnight"
+    },
+    {
+      "id": "havana-social",
+      "name": "Havana Social",
+      "category": "bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "Sukhumvit Soi 11 (end of the soi, hidden entrance), Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "lat": 13.7455856,
+      "lng": 100.5558721,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJPzDk6BGf4jARIn43300IF4Y",
+      "google_place_id": "ChIJPzDk6BGf4jARIn43300IF4Y",
+      "google_type": "Cocktail bar",
+      "notes": "Speakeasy-style Cuban bar at the end of Sukhumvit 11 with live Latin music. Salsa Sundays: a free salsa class, then social dancing. Listed at 300 baht entry; a Google reviewer paid 500 baht with a drink.\n\nThere is a dress code (long trousers). Google showed it closed Mon–Wed this week.",
+      "events": [
+        {
+          "title": "Salsa Sundays (free class + social)",
+          "days": [
+            "sun"
+          ],
+          "time": "from 7:30 PM",
+          "note": "about 300 baht entry"
+        }
+      ],
+      "tags": [],
+      "sources": [
+        "https://www.salsavida.com/?p=25666",
+        "https://www.google.com/maps/place/?q=place_id:ChIJPzDk6BGf4jARIn43300IF4Y"
+      ],
+      "source": "manual",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23",
+      "hours": "Usually daily 6 PM–2 AM"
+    },
+    {
+      "id": "zero-latency-emquartier",
+      "name": "Zero Latency VR (EmQuartier)",
+      "category": "activity",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "4th floor, The Glass Quartier, EmQuartier (inside Bounce), Sukhumvit Rd, Khlong Tan Nuea, Watthana, Bangkok 10110 (BTS Phrom Phong)",
+      "lat": 13.7313521,
+      "lng": 100.5697053,
+      "coords_precision": "exact",
+      "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJa73kwAmf4jARllLeKNsJqFY",
+      "google_place_id": "ChIJa73kwAmf4jARllLeKNsJqFY",
+      "google_type": "VR arcade",
+      "notes": "Free-roam VR: you wear a headset and walk around an open arena with a group, shooting zombies. The reel is the zombie game; Google reviewers name it 'Outbreak' and call it scary. Each game is about 30 minutes.\n\nBest with friends, glasses fit under the headset, and they email you a video of your game afterwards.",
+      "hours": "Mon–Fri 11 AM–8 PM, Sat–Sun 10 AM–8 PM",
+      "tags": [],
+      "sources": [
+        "https://www.instagram.com/reel/DdbRUWPBLLI/",
+        "https://www.google.com/maps/place/?q=place_id:ChIJa73kwAmf4jARllLeKNsJqFY"
+      ],
+      "source": "instagram",
+      "status": "identified",
+      "starred": false,
+      "added": "2026-11-23"
     },
     {
       "id": "the-penny-black-asoke",
@@ -2345,36 +4807,9 @@
       "added": "2026-11-12",
       "starred": false,
       "google_type": "night_club",
-      "google_maps_url": "https://maps.google.com/?cid=8014656051790792170"
-    },
-    {
-      "id": "bloom-bar-sukhumvit-23",
-      "name": "Bloom Bar",
-      "category": "bar",
-      "city": "Bangkok",
-      "country": "Thailand",
-      "address": "24/3 Soi Sukhumvit 23, Khlong Toei Nuea, Watthana, Bangkok 10110",
-      "lat": 13.7397767,
-      "lng": 100.5633146,
-      "gmaps_query": "Bloom Bar Sukhumvit 23 Bangkok",
-      "coords_precision": "exact",
-      "notes": "Small bar on Sukhumvit Soi 23, a few minutes north of Soi Cowboy. Google rating 4.9 from 48 reviews.",
-      "tags": [
-        "bar",
-        "soi-23",
-        "asok",
-        "sukhumvit"
-      ],
-      "hours": "Daily 18:00-01:00 per Google.",
-      "sources": [
-        "https://maps.google.com/?cid=9235910412369035555"
-      ],
-      "visited": null,
-      "added": "2026-11-12",
-      "starred": false,
-      "google_place_id": "ChIJ9Wv6YmSf4jARI4GWCpaLLIA",
-      "google_type": "bar",
-      "google_maps_url": "https://maps.google.com/?cid=9235910412369035555"
+      "google_maps_url": "https://maps.google.com/?cid=8014656051790792170",
+      "status": "identified",
+      "source": "manual"
     },
     {
       "id": "craft-sukhumvit-23",
@@ -2407,7 +4842,9 @@
       "starred": false,
       "google_place_id": "ChIJOX58TeOe4jARjRv2PZkv3jo",
       "google_type": "beer_garden",
-      "google_maps_url": "https://maps.google.com/?cid=4241880234245626765"
+      "google_maps_url": "https://maps.google.com/?cid=4241880234245626765",
+      "status": "identified",
+      "source": "manual"
     },
     {
       "id": "healthy-massage-sukhumvit-19",
@@ -2437,7 +4874,9 @@
       "starred": false,
       "google_place_id": "ChIJe-yMw8-Iuk0RVkPFQY3eCz4",
       "google_type": "massage_spa",
-      "google_maps_url": "https://maps.google.com/?cid=4470911753370551126"
+      "google_maps_url": "https://maps.google.com/?cid=4470911753370551126",
+      "status": "identified",
+      "source": "manual"
     },
     {
       "id": "health-land-asoke",
@@ -2467,7 +4906,9 @@
       "starred": false,
       "google_place_id": "ChIJNz1Q9OSe4jARTFpSkCWBabw",
       "google_type": "spa",
-      "google_maps_url": "https://maps.google.com/?cid=13576524550020160076"
+      "google_maps_url": "https://maps.google.com/?cid=13576524550020160076",
+      "status": "identified",
+      "source": "manual"
     },
     {
       "id": "apt-101-club",
@@ -2497,7 +4938,9 @@
       "starred": false,
       "google_place_id": "ChIJ30Iy7SOf4jARUh6OGc3sTKI",
       "google_type": "night_club",
-      "google_maps_url": "https://maps.google.com/?cid=11694982698015530578"
+      "google_maps_url": "https://maps.google.com/?cid=11694982698015530578",
+      "status": "identified",
+      "source": "manual"
     },
     {
       "id": "14-place-sukhumvit-suites",
@@ -2527,7 +4970,9 @@
       "starred": false,
       "google_place_id": "ChIJg3uyreOe4jARzVDUSqihjvY",
       "google_type": "lodging",
-      "google_maps_url": "https://maps.google.com/?cid=17766315324205191373"
+      "google_maps_url": "https://maps.google.com/?cid=17766315324205191373",
+      "status": "identified",
+      "source": "manual"
     },
     {
       "id": "w-market",
@@ -2557,7 +5002,9 @@
       "starred": false,
       "google_place_id": "ChIJwSo_1b6f4jARDhTa8nRzUmU",
       "google_type": "food_court",
-      "google_maps_url": "https://maps.google.com/?cid=7301024892048774158"
+      "google_maps_url": "https://maps.google.com/?cid=7301024892048774158",
+      "status": "visited",
+      "source": "manual"
     },
     {
       "id": "wasteland-bkk",
@@ -2589,7 +5036,9 @@
       "starred": false,
       "google_place_id": "ChIJCSlJJRSf4jARBFGVsVbdqfw",
       "google_type": "cocktail_bar",
-      "google_maps_url": "https://maps.google.com/?cid=18206326333038219524"
+      "google_maps_url": "https://maps.google.com/?cid=18206326333038219524",
+      "status": "visited",
+      "source": "manual"
     }
   ]
 }

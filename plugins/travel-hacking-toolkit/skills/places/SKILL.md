@@ -30,6 +30,14 @@ When the user names a place ("add Tichuca", "I went to the bar on the 5th floor 
    `added` (today). Set `gmaps_query` to a short string Google Maps resolves to the real listing
    (e.g. `"TICTACTOE EmSphere Bangkok"`).
 4. **Rebuild:** set `_meta.last_updated` to today, then `python3 places/build.py`.
+   Always set `source` (where the place was found): `manual` for a place the user names or sends a
+   Google Maps link for, `instagram` for a find from an Instagram post (put the post URL in `sources`),
+   `google-import` for the Google saved-lists import, `gps-log` only for places logged in the app.
+   The card shows it as "Source: …", the list can be grouped by it, and the CSV has a `source` column.
+   Always set `status`: `visited` when the user says they went (put a known date in `visited`),
+   `want-to-go` when they say they want to, otherwise `identified`. The card has a three-way
+   Identified / Want to go / Visited switch; the list groups by status, date added and source, and the
+   chip row has a status filter.
 5. **Reply** with a one-row table (name, category, address, coords precision) and the Google Maps
    share link: `https://www.google.com/maps/search/?api=1&query=<url-encoded gmaps_query>`.
 
@@ -54,6 +62,7 @@ kilometres off: never leave them unresolved when the key is available.
   emoji and a few keywords. Then re-check existing places that belong in it and move them.
 - **When nothing fits and the user didn't name one**, use the closest category and say in one
   line which new category you'd suggest. Don't create categories the user didn't ask for.
+- **Closed places:** when Google's `businessStatus` is `CLOSED_PERMANENTLY` or the user says so, set `"closed": "permanent"`. Keep the place; the app shows a badge.
 - **Stars:** `"starred": true`. Set it when the user says star / favourite / must-go.
 
 ## Importing from Google Maps
@@ -76,6 +85,35 @@ The app saves edits on the device. ☰ List → Export… → "My changes" downl
 `new_categories`. To merge: add new categories first (keep their color), apply edits to matching
 ids, append new places (skip ids that already exist), set `_meta.last_updated`, rebuild.
 
+## Recently added (review queue)
+
+Batch imports (e.g. Instagram saved posts) are written with `"review": "pending"`, the post URLs in
+`sources`, a short `notes` description, and an optional `review_note` caveat (uncertain match, pin on
+the building). The app's **Recently added** page (More → Recently added, deep link `index.html#recent`)
+lists them in a table: name, description, source link, address, Google Maps link, **Approve** /
+**Remove**. Choices are saved on the device and travel in Export → My changes;
+`merge_changes.py` then marks approved places and deletes removed ones. Removed places are hidden
+from the map and list right away on that device.
+
+## Tags
+
+`tags[]` holds free labels the user invents ("superlocal"). When the user says "tag this X", append to `tags`.
+The app shows them as tappable `# tag` chips on the card, a tag dropdown in the chip row, a "# tag things" list
+header when filtered, List → Sort → By tag, and a Tags field in Edit (travels in Export → My changes).
+Google list names "Want to go" and "Instagram saved…" stay in `tags` but are hidden from the tag list.
+
+## Regular repeating events
+
+For a weekly night or class ("add this as a repeating event"), add the place with
+`"recurring": {"days": ["mon"], "text": "Every Monday · workshop 8–9 PM, party 9 PM–midnight"}` and pin it at the
+venue. The app shows a 🔁 line on the card and list row, "On today" on matching weekdays, and a
+"🔁 Regular events" filter chip.
+
+For an event held at a venue that is already a place (open mic at a bar), add
+`"events": [{"title": "Open mic", "days": ["sun"], "time": "8 PM", "note": "free"}]` to that place; use
+`"date": "YYYY-MM-DD"` instead of `days` for a one-off. The **Events** tab (deep link `#events`) lists the next
+7 days plus later one-offs; tapping an event opens its place.
+
 ## The app (`places/index.html`)
 
 - Map pins colored by category, starred places get a gold ring. Category chips along the top
@@ -87,7 +125,20 @@ ids, append new places (skip ids that already exist), set `_meta.last_updated`, 
 - Add bar: type a name (OpenStreetMap search near the map view), paste a Google Maps link, or
   "use my current location". The category is pre-filled automatically (keywords, then the
   OpenStreetMap place type) and can be changed before saving.
+- Log the place I'm at (pin button next to ＋, More → Log the place I'm at, deep link `#log`, or
+  `#log@<lat>,<lng>` for given coordinates): takes a GPS fix, looks up named places nearby on
+  OpenStreetMap, asks "Is this where you are?" with a Google Maps link to check, then opens the form
+  with a Dictate button for the comment and an optional field for the exact Google Maps share link.
+  Saved on the device with `source: "gps-log"`; it travels in Export → My changes like any new place.
 - Each place: Open in Google Maps, Directions, Share (native share sheet / copies the link).
+- ✎ Edit on any place card changes name, address, comment (`notes`, with a Dictate button) and the Google Maps
+  link; edits are saved on the device and `merge_changes.py` applies them from Export → My changes.
+- In the List view, swiping a row to the left reveals Remove (with an Undo toast).
+- Trip lists (More → Trip lists, deep link `#trips`, 🧳 Trip list on a place card): temporary per-trip checklists of
+  places and free-text to-dos, saved on the device (`walkabout.trips.v1`) and included in Export → My changes as
+  `trip_lists` (backup only; not merged into data/places.json). Ticking a place off sets its status to visited.
+- Remove on any place card hides it on the device (undo: More → Recently added → Removed); it travels in
+  Export → My changes as `review: "removed"` and `merge_changes.py` then deletes the place.
 - Deep link: `index.html#<place-id>` opens that place.
 - Location needs HTTPS or localhost: `python3 -m http.server -d places 8000`, or host it.
 

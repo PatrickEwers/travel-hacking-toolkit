@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Events worth going to during a trip. Rendered by places/build_events.py into places/events-data.js for the Walkabout Events tab (month calendar + list). Found and refreshed by the events routine in places/EVENTS.md.",
-    "last_updated": "2026-11-12",
+    "last_updated": "2026-12-01",
     "staleness_days": 3650,
     "trip": {
       "city": "Bangkok",
@@ -469,6 +469,37 @@
       "verified": "2026-11-12"
     },
     {
+      "id": "bangkok-entrepreneurs-wantrepreneurs-and-angel-investors-mee",
+      "title": "Bangkok Entrepreneurs, Wantrepreneurs and Angel Investors Meetup",
+      "type": "builders",
+      "goals": [
+        "builders",
+        "travelers",
+        "party"
+      ],
+      "recurring": {
+        "freq": "weekly",
+        "weekdays": [
+          "tue"
+        ],
+        "until": "2026-12-29"
+      },
+      "time": "18:00",
+      "end_time": "22:00",
+      "venue": "Amber Bar (Wyndham, 34th floor)",
+      "area": "Asok",
+      "address": "338 Wyndham Residence, 316 Asok Montri Rd, Khlong Toei, Bangkok 10110",
+      "lat": 13.723271,
+      "lng": 100.56108,
+      "price": "Free (buy a drink)",
+      "organizer": "Bangkok Entrepreneurs, Angel Investors and Wantrepreneurs",
+      "url": "https://www.meetup.com/bangkok-entrepreneurs-angel-investors-and-wantrepreneurs/events/",
+      "notes": "Weekly social networking night for founders, would-be founders and angel investors: no theme, no pitches, just introduce yourself (ask for Bryan Flowers, Jacquie or Patrick). Free; the venue is free to the group, so buy a drink. Meetup lists every Tuesday in December.",
+      "confidence": "confirmed",
+      "added": "2026-12-01",
+      "verified": "2026-12-01"
+    },
+    {
       "id": "rajadamnern-world-series-rws-saturday-night-muay-thai",
       "title": "Rajadamnern World Series (RWS) - Saturday night Muay Thai",
       "type": "sports",
@@ -719,35 +750,6 @@
       "verified": "2026-11-12"
     },
     {
-      "id": "social-games-night-at-coucou",
-      "title": "Social & Games Night at Coucou",
-      "type": "travelers",
-      "goals": [
-        "travelers",
-        "party"
-      ],
-      "recurring": {
-        "freq": "weekly",
-        "weekdays": [
-          "tue"
-        ]
-      },
-      "time": "19:30",
-      "end_time": "23:30",
-      "venue": "Coucou Social Game Bar & Cafe",
-      "area": "Ekkamai",
-      "address": "19/1 Ekkamai 12 Alley, Khlong Tan Nuea, Watthana, Bangkok 10110",
-      "lat": 13.730974,
-      "lng": 100.58867,
-      "price": "Free entry; 80 THB per person to the venue for unlimited board games",
-      "organizer": "Bangkok Expat, Digital Nomads and Thai People Meetup",
-      "url": "https://www.meetup.com/bangkok-digital-nomads-meetup/events/",
-      "notes": "Free Tuesday social with board and card games at Coucou Social Game Bar & Cafe; Meetup lists Tue 24 Nov 2026 as 19:00-21:00, although the description says it starts at 7:30 PM and the 10 and 17 Nov sessions were listed 19:30-23:30. The only cost is 80 THB per person paid to the bar for unlimited games (free snacks; buying a drink is appreciated); sessions are posted individually, so later dates were not yet listed.",
-      "confidence": "confirmed",
-      "added": "2026-11-12",
-      "verified": "2026-12-01"
-    },
-    {
       "id": "bangkok-expats-digital-nomads-thai-people-meetup-sunday-soci",
       "title": "Bangkok Expats & Digital Nomads & Thai People Meetup (Sunday social)",
       "type": "travelers",
@@ -775,6 +777,35 @@
       "confidence": "likely",
       "added": "2026-11-12",
       "verified": "2026-11-12"
+    },
+    {
+      "id": "social-games-night-at-coucou",
+      "title": "Social & Games Night at Coucou",
+      "type": "travelers",
+      "goals": [
+        "travelers",
+        "party"
+      ],
+      "recurring": {
+        "freq": "weekly",
+        "weekdays": [
+          "tue"
+        ]
+      },
+      "time": "19:30",
+      "end_time": "23:30",
+      "venue": "Coucou Social Game Bar & Cafe",
+      "area": "Ekkamai",
+      "address": "19/1 Ekkamai 12 Alley, Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "lat": 13.730974,
+      "lng": 100.58867,
+      "price": "Free entry; 80 THB per person to the venue for unlimited board games",
+      "organizer": "Bangkok Expat, Digital Nomads and Thai People Meetup",
+      "url": "https://www.meetup.com/bangkok-digital-nomads-meetup/events/",
+      "notes": "Free Tuesday social with board and card games at Coucou Social Game Bar & Cafe; Meetup lists Tue 24 Nov 2026 as 19:00-21:00, although the description says it starts at 7:30 PM and the 10 and 17 Nov sessions were listed 19:30-23:30. The only cost is 80 THB per person paid to the bar for unlimited games (free snacks; buying a drink is appreciated); sessions are posted individually, so later dates were not yet listed.",
+      "confidence": "confirmed",
+      "added": "2026-11-12",
+      "verified": "2026-12-01"
     },
     {
       "id": "weekly-nomad-board-games-night",
@@ -831,6 +862,67 @@
       "confidence": "likely",
       "added": "2026-11-12",
       "verified": "2026-11-12"
+    },
+    {
+      "id": "bangkok-owners-club-thursday-owners-social-networking",
+      "title": "Bangkok Owners Club - Thursday owners social & networking",
+      "type": "builders",
+      "goals": [
+        "builders",
+        "travelers",
+        "party"
+      ],
+      "recurring": {
+        "freq": "weekly",
+        "weekdays": [
+          "thu"
+        ],
+        "until": "2026-12-31"
+      },
+      "time": "20:00",
+      "end_time": "22:00",
+      "venue": "Valour Bar",
+      "area": "Silom",
+      "address": "114/14 Soi Silom 4, Suriya Wong, Bang Rak, Bangkok 10500",
+      "lat": 13.728606,
+      "lng": 100.532782,
+      "price": "Free entry",
+      "organizer": "Bangkok Owners Club",
+      "url": "https://www.meetup.com/bangkok-owners-club/events/",
+      "notes": "Relaxed weekly gathering of entrepreneurs, founders, business owners and investors to swap experience and advice. Meetup lists every Thursday in December.",
+      "confidence": "confirmed",
+      "added": "2026-12-01",
+      "verified": "2026-12-01"
+    },
+    {
+      "id": "bangkokevents-social-tuesday-night-digital-nomads-new-friend",
+      "title": "BangkokEvents Social Tuesday Night (digital nomads & new friends)",
+      "type": "travelers",
+      "goals": [
+        "travelers",
+        "party",
+        "builders"
+      ],
+      "recurring": {
+        "freq": "weekly",
+        "weekdays": [
+          "tue"
+        ]
+      },
+      "time": "20:00",
+      "end_time": "23:00",
+      "venue": "Treehouse Cafe and Bar",
+      "area": "Phrom Phong (Sukhumvit 31)",
+      "address": "20 Soi Sukhumvit 31, Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "lat": 13.736509,
+      "lng": 100.567245,
+      "price": "100 THB entry",
+      "organizer": "Bangkokevents (Meetup group)",
+      "url": "https://www.meetup.com/bangkokevents/events/",
+      "notes": "Tuesday social night with games, networking and an international crowd; the description says 8 PM to midnight, 100 THB entry, and asks for advance registration via Line @bangkokevents or WhatsApp. Meetup lists 1 and 8 Dec. The same group also runs weekly pickleball, padel, volleyball, badminton and Muay Thai sessions.",
+      "confidence": "confirmed",
+      "added": "2026-12-01",
+      "verified": "2026-12-01"
     },
     {
       "id": "polyglots-in-bangkok-monthly-meeting",
@@ -1690,6 +1782,54 @@
       "confidence": "confirmed",
       "added": "2026-11-12",
       "verified": "2026-11-12"
+    },
+    {
+      "id": "transform-how-we-connect-networking-workshop-2026-12-14",
+      "title": "Transform How We Connect (networking workshop)",
+      "type": "builders",
+      "goals": [
+        "builders",
+        "mind"
+      ],
+      "date": "2026-12-14",
+      "time": "18:30",
+      "end_time": "21:30",
+      "venue": "Trattoria Delina",
+      "area": "Phloen Chit / Ruamrudee",
+      "address": "11/14 Soi Ruamrudee, Lumphini, Pathum Wan, Bangkok 10330",
+      "lat": 13.740606,
+      "lng": 100.54994,
+      "organizer": "Entrepreneurship Training",
+      "url": "https://www.meetup.com/networking-for-startups/events/317565222/",
+      "notes": "Networking-skills workshop by communications coach Elena Mercado followed by hosted networking; doors 18:30, welcome 19:15. Price is not stated on the listing.",
+      "confidence": "confirmed",
+      "added": "2026-12-01",
+      "verified": "2026-12-01"
+    },
+    {
+      "id": "bangkok-ai-meetup-end-of-year-networking-2026-12-15",
+      "title": "Bangkok AI Meetup: End of Year Networking",
+      "type": "builders",
+      "goals": [
+        "builders",
+        "mind",
+        "party"
+      ],
+      "date": "2026-12-15",
+      "time": "18:00",
+      "end_time": "21:00",
+      "venue": "Amber Rooftop Bar (Wyndham, 34th floor)",
+      "area": "Asok",
+      "address": "316 Asok Montri Rd, Khlong Toei, Bangkok 10110",
+      "lat": 13.72314,
+      "lng": 100.56105,
+      "price": "Free entry",
+      "organizer": "Bangkok Artificial Intelligence Meetup Group",
+      "url": "https://www.meetup.com/bangkok-artificial-intelligence-meetup-group/events/317595345/",
+      "notes": "Christmas and New Year networking cocktail of the Bangkok AI Meetup (16+ meetups so far): no talks this time, just networking. It shares the venue and evening with the Tuesday entrepreneurs meetup.",
+      "confidence": "confirmed",
+      "added": "2026-12-01",
+      "verified": "2026-12-01"
     },
     {
       "id": "white-party-bangkok-2026-27-10th-anniversary-2026-12-29",
