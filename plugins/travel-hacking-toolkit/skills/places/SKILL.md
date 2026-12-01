@@ -160,3 +160,14 @@ many of the owner's six goals it serves). Data lives in `data/events.json`; the 
 the places app (`places/events.js`, `places/events.css`, `places/build_events.py`). To find or refresh
 events ("find events in Bangkok", "what's on this week", "update the events"), follow
 `places/EVENTS.md`, then `python3 places/build_events.py --merge found.json`.
+
+## People at a place
+
+`place.people = [{name, role, note, met:'YYYY-MM-DD', gone:true}]` in `data/places.json` holds the names of
+people the owner met there. `places/people.js` (loaded by `app.html`, otherwise separate) shows them at the
+top of the place card and of the "You are here" card, lets the owner add or edit names in the app (saved on
+the device, exported with My changes, merged by `merge_changes.py`), and adds More → People (`#people`),
+a searchable list across all places. When the owner says "I met X at Y", add X to that place's `people`
+(add the place first if needed), set `met` to the day they said, and rebuild. Mark people who left with
+`gone: true` and a short note. Keep notes to what helps recognise or greet someone; leave out sensitive
+personal details. Names are not written to the KML/CSV exports.
