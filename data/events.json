@@ -433,11 +433,11 @@
       "lng": 100.558624,
       "price": "200 THB with a drink purchase / 400 THB without (includes 1 soft drink)",
       "organizer": "Lian Thai (Wini)",
-      "url": "https://www.meetup.com/lianthai/events/dspzbvyjcpbhc/",
+      "url": "https://www.meetup.com/lianthai/events/",
       "notes": "Thai-English language and culture exchange in small level-matched groups every Wednesday 17:45-20:00; Meetup series runs until 23 Dec 2026 (in-window dates 25 Nov, 2, 9, 16, 23 Dec) at BKK Diner near BTS Asok / MRT Sukhumvit. Reserve with Wini via the LINE/WhatsApp contacts on the page and message ahead if a complete beginner; the venue has moved before (Mezze Farm to Table until 11 Nov) and the 21 Oct session was cancelled.",
       "confidence": "confirmed",
       "added": "2026-11-12",
-      "verified": "2026-11-12"
+      "verified": "2026-12-01"
     },
     {
       "id": "lumpini-running-club-evening-social-runs",
@@ -519,11 +519,11 @@
       "lng": 100.58867,
       "price": "80 THB venue fee (unlimited games + snacks)",
       "organizer": "MEET&PLAY BKK",
-      "url": "https://www.meetup.com/bangkok-meet-play/events/nrtpxtyjcpbhc/",
+      "url": "https://www.meetup.com/bangkok-meet-play/events/",
       "notes": "Weekly icebreaker and light board-games meetup, mainly in English, every Wednesday 18:00-21:00 at Coucou Social Game Bar (Ekkamai Soi 12); Meetup series runs until 27 Jan 2027 with dated instances each week of the window (RSVP cap 45). Free to join, but the venue charges 80 THB per person for unlimited games and snacks and the hosts ask you to buy a drink or food.",
       "confidence": "confirmed",
       "added": "2026-11-12",
-      "verified": "2026-11-12"
+      "verified": "2026-12-01"
     },
     {
       "id": "bangkok-football-meetup-drop-in-7-a-side-games",
@@ -732,8 +732,8 @@
           "tue"
         ]
       },
-      "time": "19:00",
-      "end_time": "21:00",
+      "time": "19:30",
+      "end_time": "23:30",
       "venue": "Coucou Social Game Bar & Cafe",
       "area": "Ekkamai",
       "address": "19/1 Ekkamai 12 Alley, Khlong Tan Nuea, Watthana, Bangkok 10110",
@@ -741,11 +741,11 @@
       "lng": 100.58867,
       "price": "Free entry; 80 THB per person to the venue for unlimited board games",
       "organizer": "Bangkok Expat, Digital Nomads and Thai People Meetup",
-      "url": "https://www.meetup.com/bangkok-digital-nomads-meetup/events/317118143/",
+      "url": "https://www.meetup.com/bangkok-digital-nomads-meetup/events/",
       "notes": "Free Tuesday social with board and card games at Coucou Social Game Bar & Cafe; Meetup lists Tue 24 Nov 2026 as 19:00-21:00, although the description says it starts at 7:30 PM and the 10 and 17 Nov sessions were listed 19:30-23:30. The only cost is 80 THB per person paid to the bar for unlimited games (free snacks; buying a drink is appreciated); sessions are posted individually, so later dates were not yet listed.",
       "confidence": "confirmed",
       "added": "2026-11-12",
-      "verified": "2026-11-12"
+      "verified": "2026-12-01"
     },
     {
       "id": "bangkok-expats-digital-nomads-thai-people-meetup-sunday-soci",
