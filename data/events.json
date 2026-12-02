@@ -266,6 +266,31 @@
       "verified": "2026-11-12"
     },
     {
+      "id": "tk-board-game-club-thai-public-library",
+      "title": "TK Board Game Club (Thai public library)",
+      "type": "thai",
+      "goals": [
+        "thai",
+        "mind"
+      ],
+      "recurring": {
+        "freq": "monthly",
+        "nth": 2,
+        "weekday": "sun"
+      },
+      "time": "11:00",
+      "end_time": "17:00",
+      "venue": "TK Park, 8th floor, centralwOrld",
+      "area": "Chit Lom / Ratchaprasong",
+      "price": "Free; 20 THB day admission without a TK Park membership",
+      "organizer": "TK Park",
+      "url": "https://www.timeout.com/bangkok/things-to-do/hunt-for-treasure-at-novembers-tk-board-game-club",
+      "notes": "Drop-in board-game Sunday at a Thai public library with a Thai-speaking crowd: come alone and join a table. Time Out covered the 8 Nov session; the December date (13 Dec by the pattern) is not confirmed, so check TK Park first.",
+      "confidence": "likely",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
+    },
+    {
       "id": "learn-a-thai-ny-bit-of-thai-class-with-kru-korn",
       "title": "Learn a Thai-ny Bit of Thai (class with Kru Korn)",
       "type": "thai",
@@ -428,7 +453,7 @@
       "end_time": "15:00",
       "venue": "Near Asok BTS (exact spot on lingpingclub.com)",
       "area": "Asok",
-      "price": "300 THB cash; book on lingpingclub.com",
+      "price": "First visit free, then 300 THB a day or 1,000 THB a month; book on lingpingclub.com",
       "organizer": "Lingping Club",
       "url": "https://www.meetup.com/meetup-group-wwwgopyl/events/",
       "notes": "Small level-based Thai discussion groups with native speakers, not a class. Advance booking on lingpingclub.com is required, where the exact location is shown. Meetup lists 5, 12 and 19 Dec.",
@@ -550,6 +575,34 @@
       "confidence": "confirmed",
       "added": "2026-11-12",
       "verified": "2026-11-12"
+    },
+    {
+      "id": "jelly-roll-jazz-club-swing-social-thai-run",
+      "title": "Jelly Roll Jazz Club swing social (Thai-run)",
+      "type": "party",
+      "goals": [
+        "party",
+        "thai",
+        "sports"
+      ],
+      "recurring": {
+        "freq": "weekly",
+        "weekdays": [
+          "sun"
+        ]
+      },
+      "time": "17:30",
+      "end_time": "20:00",
+      "venue": "Jelly Roll Jazz Club",
+      "area": "Ari",
+      "address": "Phahon Yothin Soi 5, Phaya Thai, Bangkok 10400",
+      "price": "200 THB",
+      "organizer": "Jelly Roll Jazz Club",
+      "url": "https://www.bangkok-comedy.com/social-dancing-bangkok",
+      "notes": "Thai-run swing dance club that teaches beginners in Thai and English; no partner needed. A late social also runs Wednesdays 21:00-23:00. Hours come from a third-party guide checked 1 Dec 2026, which says to confirm on LINE @jellyroll.",
+      "confidence": "likely",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
     },
     {
       "id": "lian-thai-language-culture-exchange-practice-thai-with-wini-",
@@ -910,7 +963,7 @@
       "end_time": "20:00",
       "venue": "LOFTER, Central Chidlom",
       "area": "Chit Lom",
-      "price": "300 THB cash; book on lingpingclub.com",
+      "price": "First visit free, then 300 THB a day or 1,000 THB a month; book on lingpingclub.com",
       "organizer": "Lingping Club",
       "url": "https://www.meetup.com/meetup-group-wwwgopyl/events/",
       "notes": "Thursday-evening Thai discussion groups split by level, with native speakers. Advance booking on lingpingclub.com is required. Meetup lists 3, 10 and 17 Dec.",
@@ -1901,6 +1954,51 @@
       "verified": "2026-11-12"
     },
     {
+      "id": "reading-in-the-park-ep6-bangkok-literature-readers-festival-2026-12-05",
+      "title": "Reading in the Park EP6 (Bangkok Literature & Readers Festival)",
+      "type": "mind",
+      "goals": [
+        "mind",
+        "thai"
+      ],
+      "date": "2026-12-05",
+      "time": "15:30",
+      "end_time": "18:00",
+      "venue": "Main Amphitheatre, Benjakitti Park",
+      "area": "Asok / Khlong Toei",
+      "address": "Benjakitti Park, Ratchadaphisek Rd, Khlong Toei, Bangkok 10110",
+      "price": "Free, register on Luma",
+      "organizer": "BKKLITFEST with Bangkok Metropolitan Administration",
+      "url": "https://luma.com/r5gsyhk7",
+      "notes": "Phone-free silent reading, then literature and culture discussions in Thai and English and a book swap; 635 registered, mostly Thai. Last edition of 2026; arrive from 15:00 with a book and a mat.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
+    },
+    {
+      "id": "octane-run-club-x-hong-herbs-cafe-recovery-run-and-cafe-game-2026-12-06",
+      "title": "OCTANE Run Club x Hong Herbs Cafe - recovery run and cafe games",
+      "type": "sports",
+      "goals": [
+        "sports",
+        "thai",
+        "travelers"
+      ],
+      "date": "2026-12-06",
+      "time": "06:30",
+      "end_time": "08:30",
+      "venue": "Hong Herbs Cafe (HHC)",
+      "area": "Sutthisan / Huai Khwang",
+      "address": "175 Soi Pramuan Suk, Samsen Nok, Huai Khwang, Bangkok 10310",
+      "price": "Free, RSVP on Luma (limited spots)",
+      "organizer": "OCTANE Run Club",
+      "url": "https://luma.com/znqafbgj",
+      "notes": "Thai run club's easy 2.6 km loop: you are paired with someone new for the last stretch, then cafe games. All paces welcome; the page is in English. Club calendar at luma.com/octanerunclub.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
+    },
+    {
       "id": "volleyball-english-fun-with-thai-kids-volunteer-2026-12-07",
       "title": "Volleyball & English Fun with Thai Kids (volunteer)",
       "type": "thai",
@@ -1983,6 +2081,28 @@
       "verified": "2026-11-12"
     },
     {
+      "id": "run-for-the-scoop-chinatown-city-run-2026-12-12",
+      "title": "Run for the Scoop! Chinatown city run",
+      "type": "sports",
+      "goals": [
+        "sports",
+        "thai"
+      ],
+      "date": "2026-12-12",
+      "time": "06:00",
+      "end_time": "09:00",
+      "venue": "Chubster Boy by Dek Som Boon",
+      "area": "Yaowarat / Chinatown",
+      "address": "438 Yaowarat Rd, Samphanthawong, Bangkok 10100",
+      "price": "Free, register on Luma (40 runners)",
+      "organizer": "run.ruanruan / Chubster Boy",
+      "url": "https://luma.com/1spws2c3",
+      "notes": "Thai-run 4-5 km fun run with a gelato launch, scoop hunt and lucky draw; small group and a bilingual page.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
+    },
+    {
       "id": "big-mountain-village-big-mountain-music-festival-2026-2026-12-12",
       "title": "Big Mountain Village (Big Mountain Music Festival 2026)",
       "type": "party",
@@ -2061,6 +2181,26 @@
       "confidence": "confirmed",
       "added": "2026-11-12",
       "verified": "2026-11-12"
+    },
+    {
+      "id": "rereadingclub-ep-4-thai-language-book-club-2026-12-13",
+      "title": "rereadingclub ep.4 - Thai-language book club",
+      "type": "thai",
+      "goals": [
+        "thai",
+        "mind"
+      ],
+      "date": "2026-12-13",
+      "time": "15:30",
+      "end_time": "17:30",
+      "venue": "Benjakitti Park",
+      "area": "Asok / Khlong Toei",
+      "price": "Free, register on Luma",
+      "url": "https://luma.com/rvb6ceg7",
+      "notes": "Book-club discussion held in Thai (this episode has a feminist theme). High Thai exposure, but the discussion level will be advanced.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
     },
     {
       "id": "ai-robotics-hackathon-bangkok-2026-mit-media-lab-x-bangkok-b-2026-12-14",
