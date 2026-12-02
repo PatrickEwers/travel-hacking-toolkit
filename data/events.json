@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Events worth going to during a trip. Rendered by places/build_events.py into places/events-data.js for the Walkabout Events tab (month calendar + list). Found and refreshed by the events routine in places/EVENTS.md.",
-    "last_updated": "2026-12-01",
+    "last_updated": "2026-12-02",
     "staleness_days": 3650,
     "trip": {
       "city": "Bangkok",
@@ -266,6 +266,63 @@
       "verified": "2026-11-12"
     },
     {
+      "id": "learn-a-thai-ny-bit-of-thai-class-with-kru-korn",
+      "title": "Learn a Thai-ny Bit of Thai (class with Kru Korn)",
+      "type": "thai",
+      "goals": [
+        "thai",
+        "mind"
+      ],
+      "recurring": {
+        "freq": "weekly",
+        "weekdays": [
+          "sat"
+        ],
+        "until": "2026-12-26"
+      },
+      "time": "12:00",
+      "end_time": "13:00",
+      "venue": "Yellow Lane Ekkamai",
+      "area": "Ekkamai",
+      "address": "17 Soi Phatsana 2, Phra Khanong Nuea, Watthana, Bangkok 10110",
+      "price": "400 THB incl. a 150 THB drink voucher and materials",
+      "organizer": "Bangkok Improv-ing, Lifestyle, Friends (BILF)",
+      "url": "https://www.meetup.com/bangkok-improvisation-language-friends-bilf/events/",
+      "notes": "One-hour Thai lesson right before the language exchange at the same cafe, so the two combine into a Saturday afternoon of Thai.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
+    },
+    {
+      "id": "exchange-languages-board-games-bilf",
+      "title": "Exchange Languages & Board Games (BILF)",
+      "type": "thai",
+      "goals": [
+        "thai",
+        "travelers",
+        "mind"
+      ],
+      "recurring": {
+        "freq": "weekly",
+        "weekdays": [
+          "sat"
+        ],
+        "until": "2026-12-26"
+      },
+      "time": "13:00",
+      "end_time": "15:00",
+      "venue": "Yellow Lane Ekkamai",
+      "area": "Ekkamai",
+      "address": "17 Soi Phatsana 2, Phra Khanong Nuea, Watthana, Bangkok 10110",
+      "price": "150 THB (comes back as a 150 THB voucher)",
+      "organizer": "Bangkok Improv-ing, Lifestyle, Friends (BILF)",
+      "url": "https://www.meetup.com/bangkok-improvisation-language-friends-bilf/events/",
+      "notes": "Language exchange (Thai, English, French, Japanese, Chinese) with board games; 33 people signed up for 5 Dec. Seats are limited and the page asks you to book by bank transfer. A second, smaller session runs Sundays 16:00-18:00 at the same cafe.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
+    },
+    {
       "id": "sp-pickleball-club-weekly-open-play",
       "title": "SP Pickleball Club - weekly open play",
       "type": "sports",
@@ -297,8 +354,8 @@
       "verified": "2026-11-12"
     },
     {
-      "id": "lingping-club-thai-discussions-level-based-groups",
-      "title": "Lingping Club - Thai Discussions (level-based groups)",
+      "id": "start-thai-from-zero-beginner-speaking-session",
+      "title": "Start Thai from Zero (beginner speaking session)",
       "type": "thai",
       "goals": [
         "thai",
@@ -307,21 +364,77 @@
       "recurring": {
         "freq": "weekly",
         "weekdays": [
-          "sat",
-          "sun"
+          "tue"
+        ],
+        "from": "2026-12-08",
+        "until": "2026-12-22"
+      },
+      "time": "13:30",
+      "end_time": "14:30",
+      "venue": "Eleven Ratio coffee shop",
+      "area": "Chit Lom",
+      "address": "3 Soi Ratchadamri 2",
+      "price": "40 THB",
+      "organizer": "Bangkok Cultural Exchange Meetup",
+      "url": "https://www.meetup.com/bangkok-cultural-exchange-meetup/events/",
+      "notes": "Beginner Thai speaking session. It was cancelled through November and is listed again for 8, 15 and 22 Dec.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
+    },
+    {
+      "id": "art-language-exchange",
+      "title": "Art & Language Exchange",
+      "type": "thai",
+      "goals": [
+        "thai",
+        "mind",
+        "travelers"
+      ],
+      "recurring": {
+        "freq": "weekly",
+        "weekdays": [
+          "sat"
         ]
       },
       "time": "14:00",
+      "end_time": "16:00",
+      "venue": "Chapter Market",
+      "area": "Phrom Phong (Sukhumvit 26)",
+      "address": "Chapter Market, 51 Sukhumvit 26, Khlong Tan, Khlong Toei, Bangkok 10110",
+      "organizer": "Chapter Community Bangkok",
+      "url": "https://www.meetup.com/chapter-community-in-bkk/events/",
+      "notes": "Draw or paint while practising languages with locals, expats and travellers; no art skill needed. Meetup lists 5 and 12 Dec. Price is not stated in the part of the listing I read.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
+    },
+    {
+      "id": "lingping-club-thai-discussions-level-based-groups",
+      "title": "Lingping Club - Thai Discussions (Asoke, Saturday)",
+      "type": "thai",
+      "goals": [
+        "thai",
+        "mind"
+      ],
+      "recurring": {
+        "freq": "weekly",
+        "weekdays": [
+          "sat"
+        ],
+        "until": "2026-12-19"
+      },
+      "time": "14:00",
       "end_time": "15:00",
-      "venue": "Asoke-Thong Lo (Sat) / White Cloud Ari (Sun); exact locations on lingpingclub.com",
-      "area": "Asok-Thong Lo / Ari",
-      "price": "300 THB per day / 1000 THB per month (first time free)",
+      "venue": "Near Asok BTS (exact spot on lingpingclub.com)",
+      "area": "Asok",
+      "price": "300 THB cash; book on lingpingclub.com",
       "organizer": "Lingping Club",
       "url": "https://www.meetup.com/meetup-group-wwwgopyl/events/",
-      "notes": "Small level-based Thai discussion groups (max 6 per group, all levels) listed as 'Thai Intermediate+': Saturdays 14:00-15:00 at Asoke-Thong Lo and Sundays 14:00-15:00 at White Cloud Ari, with dated sessions on 21 and 22 Nov 2026; the Thursday slots are now Chinese/English at LOFTER Central Chidlom. Advance booking is required on lingpingclub.com (not Meetup), where exact locations are shown; 300 THB/day or 1000 THB/month, first time free. Later in-window dates were not yet listed.",
+      "notes": "Small level-based Thai discussion groups with native speakers, not a class. Advance booking on lingpingclub.com is required, where the exact location is shown. Meetup lists 5, 12 and 19 Dec.",
       "confidence": "confirmed",
       "added": "2026-11-12",
-      "verified": "2026-11-12"
+      "verified": "2026-12-02"
     },
     {
       "id": "sunday-language-exchange-thai-english",
@@ -351,6 +464,35 @@
       "confidence": "confirmed",
       "added": "2026-11-12",
       "verified": "2026-11-12"
+    },
+    {
+      "id": "exchange-languages-board-games-bilf-sunday",
+      "title": "Exchange Languages & Board Games (BILF, Sunday)",
+      "type": "thai",
+      "goals": [
+        "thai",
+        "travelers",
+        "mind"
+      ],
+      "recurring": {
+        "freq": "weekly",
+        "weekdays": [
+          "sun"
+        ],
+        "until": "2026-12-27"
+      },
+      "time": "16:00",
+      "end_time": "18:00",
+      "venue": "Yellow Lane Ekkamai",
+      "area": "Ekkamai",
+      "address": "17 Soi Phatsana 2, Phra Khanong Nuea, Watthana, Bangkok 10110",
+      "price": "150 THB (voucher)",
+      "organizer": "Bangkok Improv-ing, Lifestyle, Friends (BILF)",
+      "url": "https://www.meetup.com/bangkok-improvisation-language-friends-bilf/events/",
+      "notes": "Sunday edition of the BILF language exchange with board games; smaller than Saturday (7 signed up for 6 Dec). Fee assumed the same as Saturday.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
     },
     {
       "id": "thai-reading-meetup-at-gateway-ekkamai",
@@ -748,6 +890,120 @@
       "confidence": "likely",
       "added": "2026-11-12",
       "verified": "2026-11-12"
+    },
+    {
+      "id": "lingping-club-thai-discussions-chidlom-thursday",
+      "title": "Lingping Club - Thai Discussions (Chidlom, Thursday)",
+      "type": "thai",
+      "goals": [
+        "thai",
+        "mind"
+      ],
+      "recurring": {
+        "freq": "weekly",
+        "weekdays": [
+          "thu"
+        ],
+        "until": "2026-12-17"
+      },
+      "time": "19:00",
+      "end_time": "20:00",
+      "venue": "LOFTER, Central Chidlom",
+      "area": "Chit Lom",
+      "price": "300 THB cash; book on lingpingclub.com",
+      "organizer": "Lingping Club",
+      "url": "https://www.meetup.com/meetup-group-wwwgopyl/events/",
+      "notes": "Thursday-evening Thai discussion groups split by level, with native speakers. Advance booking on lingpingclub.com is required. Meetup lists 3, 10 and 17 Dec.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
+    },
+    {
+      "id": "locals-meet-expats-socialising-night",
+      "title": "Locals Meet Expats socialising night",
+      "type": "travelers",
+      "goals": [
+        "travelers",
+        "thai",
+        "party"
+      ],
+      "recurring": {
+        "freq": "weekly",
+        "weekdays": [
+          "wed"
+        ]
+      },
+      "time": "19:00",
+      "venue": "Bayhouse, Chapter Market",
+      "area": "Phrom Phong (Sukhumvit 26)",
+      "address": "Chapter Market, 51 Sukhumvit 26, Khlong Tan, Khlong Toei, Bangkok 10110",
+      "price": "Free",
+      "organizer": "Chapter Community Bangkok",
+      "url": "https://www.meetup.com/chapter-community-in-bkk/events/",
+      "notes": "Free weekly social aimed at mixing Thai locals and expats. Meetup lists 2 and 9 Dec; the group posts a week or two ahead.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
+    },
+    {
+      "id": "lounge-asia-bangkok-easy-english-social",
+      "title": "Lounge Asia Bangkok (Easy English social)",
+      "type": "travelers",
+      "goals": [
+        "travelers",
+        "thai",
+        "party"
+      ],
+      "recurring": {
+        "freq": "weekly",
+        "weekdays": [
+          "wed"
+        ],
+        "except": [
+          "2026-12-09"
+        ],
+        "until": "2026-12-16"
+      },
+      "time": "19:00",
+      "end_time": "23:00",
+      "venue": "Hemingway's",
+      "area": "Nana (Sukhumvit 11)",
+      "address": "19 Soi Sukhumvit 11, Khlong Toei Nuea, Watthana",
+      "price": "100 THB",
+      "organizer": "Lounge Asia",
+      "url": "https://www.meetup.com/loungeasia/events/317031370/",
+      "notes": "Big Asian-focused social where many Thais come to practise easy English, so it is easy to switch to Thai; 76 signed up for 2 Dec. Listed for 2 and 16 Dec.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
+    },
+    {
+      "id": "mundo-lingo-bangkok",
+      "title": "Mundo Lingo Bangkok",
+      "type": "travelers",
+      "goals": [
+        "travelers",
+        "thai",
+        "party"
+      ],
+      "recurring": {
+        "freq": "weekly",
+        "weekdays": [
+          "wed"
+        ],
+        "from": "2026-12-09"
+      },
+      "time": "19:00",
+      "venue": "Counting Sheep Corner",
+      "area": "Ekkamai (Sukhumvit 61)",
+      "address": "26/1 Sukhumvit 61, Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "price": "Free",
+      "organizer": "Mundo Lingo",
+      "url": "https://www.meetup.com/ml-bangkok/events/",
+      "notes": "Weekly language-exchange social: you wear flag stickers for the languages you speak and mingle with locals and foreigners. Reception at 19:00 for newcomers. Meetup lists every Wednesday from 9 Dec through 20 Jan.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
     },
     {
       "id": "bangkok-expats-digital-nomads-thai-people-meetup-sunday-soci",
@@ -1645,6 +1901,49 @@
       "verified": "2026-11-12"
     },
     {
+      "id": "volleyball-english-fun-with-thai-kids-volunteer-2026-12-07",
+      "title": "Volleyball & English Fun with Thai Kids (volunteer)",
+      "type": "thai",
+      "goals": [
+        "thai",
+        "sports"
+      ],
+      "date": "2026-12-07",
+      "time": "17:30",
+      "end_time": "19:30",
+      "venue": "Phat 2 Sports Complex",
+      "price": "100 THB",
+      "organizer": "Get Lost in Volunteer & Beyond",
+      "url": "https://www.meetup.com/get-lost-in-volunteer-and-beyond/events/317294875/",
+      "notes": "Volunteer session: Thai children practise English with the group and you join their volleyball training. A second date is listed for Sun 27 Dec.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
+    },
+    {
+      "id": "language-exchange-bangkok-2026-12-09",
+      "title": "Language Exchange Bangkok",
+      "type": "thai",
+      "goals": [
+        "thai",
+        "travelers",
+        "party"
+      ],
+      "date": "2026-12-09",
+      "time": "19:30",
+      "end_time": "21:30",
+      "venue": "Scruffy Murphy's Irish Pub",
+      "area": "Asok (Sukhumvit 23)",
+      "address": "10/1 Soi Sukhumvit 23, Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "price": "Free, order at least one drink",
+      "organizer": "Language Exchange Bangkok",
+      "url": "https://www.meetup.com/meetup-group-akskcuiw/events/317657448/",
+      "notes": "Pub language exchange on Soi 23, two minutes from Bloom Bar and CRAFT. Only one date is listed and one person had signed up when checked, so it may be small.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
+    },
+    {
       "id": "christmas-festival-at-bitec-buri-2026-12-10",
       "title": "Christmas Festival at BITEC Buri",
       "type": "travelers",
@@ -1830,6 +2129,47 @@
       "confidence": "confirmed",
       "added": "2026-12-01",
       "verified": "2026-12-01"
+    },
+    {
+      "id": "canal-side-thai-lunch-with-boat-ride-thai-for-expats-2026-12-18",
+      "title": "Canal-side Thai lunch with boat ride (Thai for Expats)",
+      "type": "thai",
+      "goals": [
+        "thai",
+        "travelers"
+      ],
+      "date": "2026-12-18",
+      "time": "11:00",
+      "end_time": "13:00",
+      "venue": "Bankhunlek Home Cooking",
+      "area": "Wutthakat",
+      "organizer": "Thai for Expats - Speak & Connect",
+      "url": "https://www.meetup.com/bangkok-chat-bots-meetup-group/events/317590730/",
+      "notes": "Friday lunch at a canal-side Thai restaurant reached by a free shuttle boat, run by the Thai for Expats group; 7 signed up.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
+    },
+    {
+      "id": "thai-for-expats-speak-connect-last-class-of-2026-2026-12-20",
+      "title": "Thai for Expats - Speak & Connect (last class of 2026)",
+      "type": "thai",
+      "goals": [
+        "thai",
+        "travelers",
+        "mind"
+      ],
+      "date": "2026-12-20",
+      "time": "10:30",
+      "end_time": "12:00",
+      "venue": "CPS Coffee, Terminal 21",
+      "area": "Asok",
+      "organizer": "Thai for Expats - Speak & Connect",
+      "url": "https://www.meetup.com/bangkok-chat-bots-meetup-group/events/317448577/",
+      "notes": "Structured 90-minute Thai speaking meetup for expats, in its second year; 12 signed up. Price is not shown in the part of the listing I read.",
+      "confidence": "confirmed",
+      "added": "2026-12-02",
+      "verified": "2026-12-02"
     },
     {
       "id": "white-party-bangkok-2026-27-10th-anniversary-2026-12-29",
