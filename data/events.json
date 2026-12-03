@@ -797,14 +797,14 @@
       },
       "time": "18:30",
       "end_time": "23:00",
-      "venue": "Rotates weekly: Amber Bar, Wyndham Bangkok Queen Convention Centre (19 Nov); The Gardens of Dinsor Palace, Ekkamai (26 Nov); December locations to be announced",
+      "venue": "Rotates weekly; 3 Dec: W XYZ Bar, Aloft hotel, Sukhumvit 11 (Nana)",
       "area": "Asok / Ekkamai (rotates)",
       "organizer": "Bangkok Digital Nomads (Nomads for Impact)",
       "url": "https://www.meetup.com/bangkok-digital-nomads/events/",
       "notes": "Weekly nomad/expat/local social every Thursday 18:30-23:00 at a different venue each week; Meetup lists dated events through 31 Dec 2026: 19 Nov at Amber Bar (316 Asok Montri Rd, lift to 33F then stairs to the rooftop), 26 Nov at The Gardens of Dinsor Palace, and 3-31 Dec titled 'Location To Be Announced'. Free to attend; guests are asked to order at least one drink or food item.",
       "confidence": "confirmed",
       "added": "2026-11-12",
-      "verified": "2026-11-12"
+      "verified": "2026-12-03"
     },
     {
       "id": "little-bangkok-sangha-monday-meditation-dhamma-talk-english",
@@ -865,29 +865,25 @@
     },
     {
       "id": "ai-beers-every-2-3-weeks-check-the-date",
-      "title": "AI & Beers (every 2-3 weeks: check the date)",
+      "title": "AI & Beers #12 - Real AI Talks",
       "type": "builders",
       "goals": [
         "builders",
         "party"
       ],
-      "recurring": {
-        "freq": "weekly",
-        "weekdays": [
-          "thu"
-        ]
-      },
       "time": "19:00",
       "end_time": "21:00",
       "venue": "W District",
       "area": "Phra Khanong",
       "address": "W District, Sukhumvit Rd, Phra Khanong Nuea, Watthana, Bangkok",
       "organizer": "AI & Beers / The MarTech Collective",
-      "url": "https://www.meetup.com/ai-and-beers-bangkok/",
-      "notes": "Presentation-free evening of AI builders and users over beers, 19:00-21:00 at W District. Not weekly: the Meetup group shows Thursdays 3 Sep, 24 Sep, 15 Oct, 29 Oct and 12 Nov 2026 (#11), i.e. every 2-3 weeks; no later date (#12) was listed on 12 Nov, so check the Meetup group for the next one.",
-      "confidence": "likely",
+      "url": "https://www.meetup.com/ai-and-beers-bangkok/events/317426371/",
+      "notes": "12th edition: people in Bangkok who use and build with AI, no presentations and no pitches. Join the WhatsApp group on the event page to find the table. Runs every 2-3 weeks; the next date is not listed yet.",
+      "confidence": "confirmed",
       "added": "2026-11-12",
-      "verified": "2026-11-12"
+      "verified": "2026-12-03",
+      "date": "2026-12-03",
+      "price": "Free"
     },
     {
       "id": "bangkok-social-and-language-exchange-make-new-friends",
