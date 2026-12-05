@@ -13,6 +13,7 @@
 <Style id="cat-museum"><IconStyle><color>ff86774b</color></IconStyle></Style>
 <Style id="cat-park"><IconStyle><color>ff8a9c5c</color></IconStyle></Style>
 <Style id="cat-spa"><IconStyle><color>ffaebd8d</color></IconStyle></Style>
+<Style id="cat-retreat"><IconStyle><color>ff737f3f</color></IconStyle></Style>
 <Style id="cat-hotel"><IconStyle><color>ff88856c</color></IconStyle></Style>
 <Style id="cat-activity"><IconStyle><color>ff777f2f</color></IconStyle></Style>
 <Style id="cat-sight"><IconStyle><color>ff9c8e63</color></IconStyle></Style>
@@ -544,6 +545,12 @@ https://maps.google.com/?cid=4470911753370551126</description><Point><coordinate
 55 Sukhumvit 21 Soi 1, Khlong Toei Nuea, Watthana, Bangkok 10110
 Asok branch of the Health Land spa and massage chain, in a large standalone building off Sukhumvit 21. Google rating 4.2 from about 8,100 reviews.
 https://maps.google.com/?cid=13576524550020160076</description><Point><coordinates>100.5609251,13.7408647,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>Retreat center</name>
+<Placemark><name>Moonastery Meditation Center (Thung Sang Tham)</name><styleUrl>#cat-retreat</styleUrl><description>Retreat center
+27/2 Tambon Saeng Arun, Amphoe Thap Sakae, Prachuap Khiri Khan 77130
+International meditation centre (ศูนย์ปฏิบัติธรรมนานาชาติทุ่งแสงธรรม) in Prachuap Khiri Khan province. Listed on Temple Stairway for booking a stay.
+https://maps.google.com/?cid=12629353871619196504</description><Point><coordinates>99.641929,11.569753,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Hotel</name>
 <Placemark><name>Hotel Tagawa</name><styleUrl>#cat-hotel</styleUrl><description>Hotel
