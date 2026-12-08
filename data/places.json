@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Personal places database. One entry per place. Rendered by places/build.py into places/index.html (map + location-aware cards) and exported to KML/CSV for Google My Maps.",
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-08",
     "schema": {
       "id": "kebab-case unique id",
       "name": "display name",
@@ -4021,7 +4021,7 @@
       "google_maps_url": "https://maps.app.goo.gl/WKEcUasbiXeyqbYY8",
       "google_type": "beer_hall",
       "notes": "German beer place with a Thai twist, recommended by Nick.",
-      "hours": "Opens 5 PM (verify)",
+      "hours": "Daily 17:00-01:00 per Google.",
       "tags": [],
       "sources": [
         "https://maps.app.goo.gl/WKEcUasbiXeyqbYY8",
@@ -4030,7 +4030,8 @@
       "source": "manual",
       "status": "identified",
       "starred": false,
-      "added": "2026-11-23"
+      "added": "2026-11-23",
+      "google_place_id": "ChIJezBpdluf4jARn7eWl315crw"
     },
     {
       "id": "the-deck-bangkok",
