@@ -5255,6 +5255,32 @@
       "google_place_id": "ChIJuyxkqA6f4jARtdWmevd-IHw",
       "google_type": "community_center",
       "google_maps_url": "https://maps.google.com/?cid=8944288461337580981"
+    },
+    {
+      "id": "black-cabin-bar-bangkok",
+      "name": "Black Cabin Bar Bangkok",
+      "category": "bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "466, Thong Lo 16 (Sukhumvit 55), Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "lat": 13.734005,
+      "lng": 100.583197,
+      "coords_precision": "exact",
+      "notes": "Recommended by Nik.",
+      "tags": [
+        "thonglor"
+      ],
+      "hours": "Daily 19:00-02:00 per Google.",
+      "sources": [
+        "https://maps.app.goo.gl/HRT8ffnQ6wcT1T6d9"
+      ],
+      "source": "manual",
+      "status": "want-to-go",
+      "added": "2026-12-10",
+      "starred": false,
+      "google_place_id": "ChIJnQbbMb2f4jARLfxvJ3HMMaY",
+      "google_type": "bar",
+      "google_maps_url": "https://maps.google.com/?cid=11975577670519880749"
     }
   ]
 }
