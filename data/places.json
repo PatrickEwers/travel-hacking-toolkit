@@ -5282,6 +5282,33 @@
       "google_place_id": "ChIJnQbbMb2f4jARLfxvJ3HMMaY",
       "google_type": "bar",
       "google_maps_url": "https://maps.google.com/?cid=11975577670519880749"
+    },
+    {
+      "id": "salone-ekkamai",
+      "name": "SALONE",
+      "category": "nightclub",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "217, 8 Soi Sukhumvit 63 (Ekkamai), Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "lat": 13.731878,
+      "lng": 100.586157,
+      "coords_precision": "exact",
+      "notes": "Recommended by Nik.",
+      "tags": [
+        "ekkamai",
+        "late-night"
+      ],
+      "hours": "Daily 21:00-03:30 per Google.",
+      "sources": [
+        "https://maps.app.goo.gl/zTLjtTV5tsjXUEZu8"
+      ],
+      "source": "manual",
+      "status": "want-to-go",
+      "added": "2026-12-10",
+      "starred": false,
+      "google_place_id": "ChIJuylzLF6f4jARGDscDL9Kzb0",
+      "google_type": "night_club",
+      "google_maps_url": "https://maps.google.com/?cid=13676669827796450072"
     }
   ]
 }
