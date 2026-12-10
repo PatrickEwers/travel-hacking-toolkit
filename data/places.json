@@ -5266,9 +5266,10 @@
       "lat": 13.734005,
       "lng": 100.583197,
       "coords_precision": "exact",
-      "notes": "Recommended by Nik.",
+      "notes": "Recommended by Nik. Live bands, rock and pop.",
       "tags": [
-        "thonglor"
+        "thonglor",
+        "live-music"
       ],
       "hours": "Daily 19:00-02:00 per Google.",
       "sources": [
