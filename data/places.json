@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Personal places database. One entry per place. Rendered by places/build.py into places/index.html (map + location-aware cards) and exported to KML/CSV for Google My Maps.",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "schema": {
       "id": "kebab-case unique id",
       "name": "display name",
@@ -5228,6 +5228,33 @@
       "google_place_id": "ChIJD5iP1XWT_jARWAaR3G56RK8",
       "google_type": "place_of_worship",
       "google_maps_url": "https://maps.google.com/?cid=12629353871619196504"
+    },
+    {
+      "id": "charter-bangkok",
+      "name": "Charter Bangkok",
+      "category": "other",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "72 Sukhumvit 55 (Thonglor), Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "lat": 13.734782,
+      "lng": 100.583095,
+      "coords_precision": "exact",
+      "notes": "Recommended by Nik. Places open till 4 AM but has a lot of light!",
+      "tags": [
+        "thonglor",
+        "late-night"
+      ],
+      "hours": "Google lists daily 08:00-02:00; Nik says places here are open till 4 AM. Check on the night.",
+      "sources": [
+        "https://maps.app.goo.gl/Fveq21WSPrr5tWvbA"
+      ],
+      "source": "manual",
+      "status": "want-to-go",
+      "added": "2026-12-10",
+      "starred": false,
+      "google_place_id": "ChIJuyxkqA6f4jARtdWmevd-IHw",
+      "google_type": "community_center",
+      "google_maps_url": "https://maps.google.com/?cid=8944288461337580981"
     }
   ]
 }
