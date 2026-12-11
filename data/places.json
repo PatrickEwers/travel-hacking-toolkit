@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Personal places database. One entry per place. Rendered by places/build.py into places/index.html (map + location-aware cards) and exported to KML/CSV for Google My Maps.",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-11",
     "schema": {
       "id": "kebab-case unique id",
       "name": "display name",
@@ -5309,6 +5309,38 @@
       "google_place_id": "ChIJuylzLF6f4jARGDscDL9Kzb0",
       "google_type": "night_club",
       "google_maps_url": "https://maps.google.com/?cid=13676669827796450072"
+    },
+    {
+      "id": "picasso-restaurant-bar-koh-lanta",
+      "name": "Picasso Restaurant Bar",
+      "category": "restaurant",
+      "city": "Koh Lanta",
+      "country": "Thailand",
+      "address": "Sala Dan, Ko Lanta District, Krabi 81150",
+      "lat": 7.634168,
+      "lng": 99.030902,
+      "coords_precision": "exact",
+      "notes": "The restaurant where we always ate and hung out at the beach while we lived on Koh Lanta.",
+      "tags": [
+        "beach",
+        "koh-lanta"
+      ],
+      "sources": [
+        "https://maps.app.goo.gl/TDovZXchNKvheP6h9"
+      ],
+      "source": "manual",
+      "status": "visited",
+      "added": "2026-12-11",
+      "starred": false,
+      "google_place_id": "ChIJLafY8jwDTjARBPST4Jt9rAA",
+      "google_type": "restaurant",
+      "google_maps_url": "https://maps.google.com/?cid=48551804435428356",
+      "people": [
+        {
+          "name": "Cat",
+          "met": "2026-12-11"
+        }
+      ]
     }
   ]
 }
