@@ -187,6 +187,16 @@ https://maps.google.com/?cid=15769494636878029225</description><Point><coordinat
 Klong Khong Beach, Sala Dan, Ko Lanta District, Krabi 81150
 Saturdays are its usual party night, though not every week.
 https://maps.google.com/?cid=7761134719349901252</description><Point><coordinates>99.034014,7.573822,0</coordinates></Point></Placemark>
+<Placemark><name>Free Descent Bar</name><styleUrl>#cat-bar</styleUrl><description>Bar
+641 Long Beach (Phra Ae), Sala Dan, Ko Lanta District, Krabi 81150
+Karaoke bar on Long Beach Road with regular karaoke evenings and a weekly DJ night; two free pool tables and darts. Which nights are karaoke isn't published, so call ahead (+66 81 396 9962).
+
+Same street address as the old Funky Monkey karaoke bar, which one listing marks as permanently closed, so this looks like its successor (not confirmed).
+https://www.google.com/maps/place/?q=place_id:ChIJrxmCqLADTjARxXLDkFU_PMM</description><Point><coordinates>99.036088,7.602193,0</coordinates></Point></Placemark>
+<Placemark><name>Klong Dao Road karaoke strip</name><styleUrl>#cat-bar</styleUrl><description>Bar
+Klong Dao Road (main road behind Klong Dao Beach), Sala Dan, Ko Lanta District, Krabi 81150
+A row of small local karaoke bars along Klong Dao Road, recognisable by their twinkly Christmas lights. No names, nights or times are published.
+https://www.google.com/maps/search/?api=1&amp;query=karaoke%20Klong%20Dao%20Road%20Koh%20Lanta</description><Point><coordinates>99.0338,7.6325,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Rooftop bar</name>
 <Placemark><name>Sky View 360</name><styleUrl>#cat-rooftop-bar</styleUrl><description>Rooftop bar

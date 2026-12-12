@@ -5474,6 +5474,63 @@
       "google_place_id": "ChIJBz6KysgFTjARxEfNMOgWtWs",
       "google_type": "bar",
       "google_maps_url": "https://maps.google.com/?cid=7761134719349901252"
+    },
+    {
+      "id": "free-descent-bar-koh-lanta",
+      "name": "Free Descent Bar",
+      "category": "bar",
+      "city": "Koh Lanta",
+      "country": "Thailand",
+      "address": "641 Long Beach (Phra Ae), Sala Dan, Ko Lanta District, Krabi 81150",
+      "lat": 7.602193,
+      "lng": 99.036088,
+      "coords_precision": "exact",
+      "notes": "Karaoke bar on Long Beach Road with regular karaoke evenings and a weekly DJ night; two free pool tables and darts. Which nights are karaoke isn't published, so call ahead (+66 81 396 9962).\n\nSame street address as the old Funky Monkey karaoke bar, which one listing marks as permanently closed, so this looks like its successor (not confirmed).",
+      "tags": [
+        "koh-lanta",
+        "long-beach",
+        "karaoke"
+      ],
+      "hours": "18:00-02:00 daily per Google.",
+      "sources": [
+        "https://www.google.com/maps/place/?q=place_id:ChIJrxmCqLADTjARxXLDkFU_PMM",
+        "https://horizonjumpers.com/reviews/free-descent-bar-koh-lanta/"
+      ],
+      "source": "manual",
+      "status": "identified",
+      "added": "2026-12-12",
+      "starred": false,
+      "google_place_id": "ChIJrxmCqLADTjARxXLDkFU_PMM",
+      "google_type": "bar",
+      "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJrxmCqLADTjARxXLDkFU_PMM",
+      "gmaps_query": "Free Descent Bar Koh Lanta"
+    },
+    {
+      "id": "klong-dao-road-karaoke-strip-koh-lanta",
+      "name": "Klong Dao Road karaoke strip",
+      "category": "bar",
+      "city": "Koh Lanta",
+      "country": "Thailand",
+      "address": "Klong Dao Road (main road behind Klong Dao Beach), Sala Dan, Ko Lanta District, Krabi 81150",
+      "lat": 7.6325,
+      "lng": 99.0338,
+      "coords_precision": "approximate",
+      "notes": "A row of small local karaoke bars along Klong Dao Road, recognisable by their twinkly Christmas lights. No names, nights or times are published.",
+      "review": "pending",
+      "review_note": "Pin is a rough point on Klong Dao Road, not a confirmed spot; no individual bar identified.",
+      "tags": [
+        "koh-lanta",
+        "klong-dao",
+        "karaoke"
+      ],
+      "sources": [
+        "https://amazinglanta.com/koh-lanta-night-life-wheres-the-party/"
+      ],
+      "source": "manual",
+      "status": "identified",
+      "added": "2026-12-12",
+      "starred": false,
+      "gmaps_query": "karaoke Klong Dao Road Koh Lanta"
     }
   ]
 }
