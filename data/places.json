@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Personal places database. One entry per place. Rendered by places/build.py into places/index.html (map + location-aware cards) and exported to KML/CSV for Google My Maps.",
-    "last_updated": "2026-12-11",
+    "last_updated": "2026-12-12",
     "schema": {
       "id": "kebab-case unique id",
       "name": "display name",
@@ -5350,6 +5350,125 @@
           "met": "2026-12-11"
         }
       ]
+    },
+    {
+      "id": "korner-beach-bar-koh-lanta",
+      "name": "Korner Beach Bar",
+      "category": "bar",
+      "city": "Koh Lanta",
+      "country": "Thailand",
+      "address": "South Long Beach (Phra Ae), Sala Dan, Ko Lanta District, Krabi 81150",
+      "lat": 7.591194,
+      "lng": 99.032336,
+      "coords_precision": "exact",
+      "notes": "Hosts the \"Insomnia Party\": techno and tech house kick off at 21:00.",
+      "tags": [
+        "koh-lanta",
+        "beach-bar",
+        "long-beach",
+        "party",
+        "techno"
+      ],
+      "hours": "Daily 12:00-03:00 per Google (Saturday checked).",
+      "sources": [
+        "https://maps.google.com/?cid=1809608890000298594"
+      ],
+      "source": "manual",
+      "status": "want-to-go",
+      "added": "2026-12-12",
+      "starred": false,
+      "google_place_id": "ChIJ4YrjRKIETjARYlLbnrIFHRk",
+      "google_type": "bar",
+      "google_maps_url": "https://maps.google.com/?cid=1809608890000298594"
+    },
+    {
+      "id": "liberty-beach-bar-koh-lanta",
+      "name": "Liberty Beach Bar",
+      "category": "bar",
+      "city": "Koh Lanta",
+      "country": "Thailand",
+      "address": "Klong Khong Beach, Sala Dan, Ko Lanta District, Krabi 81150",
+      "lat": 7.573762,
+      "lng": 99.033442,
+      "coords_precision": "exact",
+      "notes": "DJs, body painting and fire dancing from 21:00.",
+      "tags": [
+        "koh-lanta",
+        "beach-bar",
+        "klong-khong",
+        "party",
+        "fire-show"
+      ],
+      "hours": "12:00-02:00 per Google (Saturday checked).",
+      "sources": [
+        "https://maps.google.com/?cid=1832164237527435356"
+      ],
+      "source": "manual",
+      "status": "want-to-go",
+      "added": "2026-12-12",
+      "starred": false,
+      "google_place_id": "ChIJP0WtIAAFTjARXEj_s6onbRk",
+      "google_type": "tourist_attraction",
+      "google_maps_url": "https://maps.google.com/?cid=1832164237527435356"
+    },
+    {
+      "id": "koala-bar-koh-lanta",
+      "name": "Koala Bar & Restaurant",
+      "category": "bar",
+      "city": "Koh Lanta",
+      "country": "Thailand",
+      "address": "Klong Dao Beach, Sala Dan, Ko Lanta District, Krabi 81150",
+      "lat": 7.627919,
+      "lng": 99.032677,
+      "coords_precision": "exact",
+      "notes": "Sunset set by the Dynamic band, 18:30 to 21:30.",
+      "tags": [
+        "koh-lanta",
+        "beach-bar",
+        "klong-dao",
+        "live-music",
+        "sunset"
+      ],
+      "hours": "11:30-22:00 per Google (Saturday checked).",
+      "sources": [
+        "https://maps.google.com/?cid=15769494636878029225"
+      ],
+      "source": "manual",
+      "status": "want-to-go",
+      "added": "2026-12-12",
+      "starred": false,
+      "google_place_id": "ChIJf0clTT4DTjARqeGKZtJ_2No",
+      "google_type": "restaurant",
+      "google_maps_url": "https://maps.google.com/?cid=15769494636878029225"
+    },
+    {
+      "id": "freedom-bar-koh-lanta",
+      "name": "Freedom Bar",
+      "category": "bar",
+      "city": "Koh Lanta",
+      "country": "Thailand",
+      "address": "Klong Khong Beach, Sala Dan, Ko Lanta District, Krabi 81150",
+      "lat": 7.573822,
+      "lng": 99.034014,
+      "coords_precision": "exact",
+      "notes": "Saturdays are its usual party night, though not every week.",
+      "tags": [
+        "koh-lanta",
+        "beach-bar",
+        "klong-khong",
+        "party"
+      ],
+      "hours": "09:00-02:00 per Google (Saturday checked).",
+      "sources": [
+        "https://maps.google.com/?cid=7761134719349901252"
+      ],
+      "source": "manual",
+      "status": "want-to-go",
+      "added": "2026-12-12",
+      "starred": false,
+      "google_place_id": "ChIJBz6KysgFTjARxEfNMOgWtWs",
+      "google_type": "bar",
+      "google_maps_url": "https://maps.google.com/?cid=7761134719349901252"
     }
   ]
 }
