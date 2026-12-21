@@ -197,6 +197,10 @@ https://www.google.com/maps/place/?q=place_id:ChIJrxmCqLADTjARxXLDkFU_PMM</descr
 Klong Dao Road (main road behind Klong Dao Beach), Sala Dan, Ko Lanta District, Krabi 81150
 A row of small local karaoke bars along Klong Dao Road, recognisable by their twinkly Christmas lights. No names, nights or times are published.
 https://www.google.com/maps/search/?api=1&amp;query=karaoke%20Klong%20Dao%20Road%20Koh%20Lanta</description><Point><coordinates>99.0338,7.6325,0</coordinates></Point></Placemark>
+<Placemark><name>Old Other Office Bar (Pool &amp; darts)</name><styleUrl>#cat-bar</styleUrl><description>Bar
+37/9 Patpong 2 Alley, Surawong Rd, Suriya Wong, Bang Rak, Bangkok 10120
+Dive bar recommended by Hamish. Pool and darts bar on Patpong Soi 2. Google rating 4.8 from 71 reviews.
+https://maps.google.com/?cid=3274495432863481412</description><Point><coordinates>100.5319469,13.7295102,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Rooftop bar</name>
 <Placemark><name>Sky View 360</name><styleUrl>#cat-rooftop-bar</styleUrl><description>Rooftop bar

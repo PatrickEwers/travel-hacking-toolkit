@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Personal places database. One entry per place. Rendered by places/build.py into places/index.html (map + location-aware cards) and exported to KML/CSV for Google My Maps.",
-    "last_updated": "2026-12-12",
+    "last_updated": "2026-12-21",
     "schema": {
       "id": "kebab-case unique id",
       "name": "display name",
@@ -5531,6 +5531,39 @@
       "added": "2026-12-12",
       "starred": false,
       "gmaps_query": "karaoke Klong Dao Road Koh Lanta"
+    },
+    {
+      "id": "old-other-office-bar",
+      "name": "Old Other Office Bar (Pool & darts)",
+      "category": "bar",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "address": "37/9 Patpong 2 Alley, Surawong Rd, Suriya Wong, Bang Rak, Bangkok 10120",
+      "lat": 13.7295102,
+      "lng": 100.5319469,
+      "gmaps_query": "Old Other Office Bar Patpong 2 Bangkok",
+      "coords_precision": "exact",
+      "notes": "Dive bar recommended by Hamish. Pool and darts bar on Patpong Soi 2. Google rating 4.8 from 71 reviews.",
+      "tags": [
+        "dive-bar",
+        "pool",
+        "darts",
+        "patpong",
+        "silom",
+        "recommended-by-hamish"
+      ],
+      "hours": "Tue-Thu and Sun 17:00-02:00, Fri-Sat 17:00-03:00, closed Monday, per Google.",
+      "sources": [
+        "https://maps.app.goo.gl/u2kGjtUVUYhWyRJz9"
+      ],
+      "source": "manual",
+      "status": "want-to-go",
+      "visited": null,
+      "added": "2026-12-21",
+      "starred": false,
+      "google_place_id": "ChIJXw05JJ-f4jARRH53Rj9YcS0",
+      "google_type": "sports_club",
+      "google_maps_url": "https://maps.google.com/?cid=3274495432863481412"
     }
   ]
 }
